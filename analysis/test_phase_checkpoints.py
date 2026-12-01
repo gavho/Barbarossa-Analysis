@@ -27,6 +27,17 @@ def test_diversity_is_1_for_the_pool_mix_and_0_for_one_formation():
     assert rows["South Minor"]["divisions"] == 0 and rows["South Minor"]["normalized"] is None
 
 
+def test_flow_layout_keeps_every_division_inside_its_node():
+    groups = [{"line": "Start", "group": 0, "divisions": 5, "lonlat": [0, 50]}, {"line": "1", "group": 1, "divisions": 4, "lonlat": [0, 49]},
+              {"line": "1", "group": 0, "divisions": 2, "lonlat": [0, 51]}]
+    flows = [{"from_line": "Start", "from_group": 0, "to_line": "1", "to_group": g, "divisions": sum(f.values()), "formations": f}
+             for g, f in ((0, {"6A": 2}), (1, {"6A": 1, "17A": 1}), (None, {"other": 1}))]
+    nodes, bands = ck.flow_layout(["Start", "1"], groups, flows)
+    assert nodes["1", 0][1] < nodes["1", 1][1] < nodes["1", None][1]  # north first, did-not-cross last
+    assert sum(b[3] for b in bands) == 5 and sorted(b[4] for b in bands) == [0, 2, 3, 4]  # stacked without gaps or overlap
+    assert all(nodes[b[1]][1] <= b[5] and b[5] + b[3] <= sum(nodes[b[1]]) for b in bands)
+
+
 def test_group4_names_clusters_north_to_south():
     df = pd.DataFrame({"along": [0, 2, 300, 302, 600, 602, 900, 902], "day": [1.0, 1.0, 2.0, 2.0, 3.0, 3.0, 4.0, 4.0]})
     assert list(ck.group4(df)) == ["N", "N", "Central", "Central", "South", "South", "South Minor", "South Minor"]

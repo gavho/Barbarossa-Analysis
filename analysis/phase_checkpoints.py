@@ -284,6 +284,7 @@ def main():
     (ROOT / "app" / "src" / "data" / f"{pc.sfx('phase_checkpoints')}.json").write_text(json.dumps(app, separators=(",", ":")), encoding="utf8")
     draw_maps(cr.dropna(subset=["group"]), lines, done)
     draw_diversity(div)
+    draw_flow(done, groups, flows)
     print(f"\n{len(splits)} breakaways; wrote {OUT}")
 
 
@@ -359,6 +360,73 @@ def draw_diversity(div):
     fig.tight_layout()
     for ext in ("png", "pdf"):
         fig.savefig(OUT / f"diversity.{ext}", dpi=200)
+    plt.close(fig)
+
+
+FLOW_FILLS = {"6A": ("0.35", ""), "III PzKo": ("white", "/////"), "PzGp1(-)": ("0.6", ""), "17A": ("0.85", ""), "other": ("white", "....")}
+
+
+def flow_layout(done, groups, flows):
+    """Nodes {(line, group or None): (divisions, top)} and bands [(from, to, unit, n, y_from, y_to)], all in divisions,
+    y downwards. A node is as tall as its group, so divisions first recorded there show as a stretch with no band arriving."""
+    gap, nodes = 3, {}
+    for L in done:
+        col = [(g["group"], g["divisions"]) for g in sorted((g for g in groups if g["line"] == L), key=lambda g: -g["lonlat"][1])]
+        stopped = sum(f["divisions"] for f in flows if f["to_line"] == L and f["to_group"] is None)
+        y = 0
+        for g, n in col + ([(None, stopped)] if stopped else []):
+            nodes[L, g] = (n, y)
+            y += n + gap
+    order = list(FLOW_FILLS).index
+    bands = [((f["from_line"], f["from_group"]), (f["to_line"], f["to_group"]), u, n) for f in flows for u, n in f["formations"].items()]
+    offset, ends = {}, {}
+    for side in (0, 1):  # stack each node's bands in the order of the nodes at their other end
+        for b in sorted(bands, key=lambda b: (nodes[b[1 - side]][1], order(b[2]))):
+            at = (side, b[side])
+            ends[side, b[:3]] = nodes[b[side]][1] + offset.get(at, 0)
+            offset[at] = offset.get(at, 0) + b[3]
+    return nodes, [(*b, ends[0, b[:3]], ends[1, b[:3]]) for b in bands]
+
+
+def draw_flow(done, groups, flows):
+    """Paper figure, black and grey on white: the app's flow chart, with each phase line's planned date."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch, PathPatch
+    from matplotlib.path import Path as MplPath
+    from phase_distributions import PLANNED
+
+    nodes, bands = flow_layout(done, groups, flows)
+    width = 0.05
+    fig, ax = plt.subplots(figsize=(10, 6))
+    plt.rcParams["hatch.linewidth"] = 0.5
+    for (a, ga), (b, gb), unit, n, ya, yb in sorted(bands, key=lambda x: -x[3]):  # thin bands on top
+        x0, x1 = done.index(a) + width, done.index(b)
+        xm = (x0 + x1) / 2
+        path = MplPath([(x0, ya), (xm, ya), (xm, yb), (x1, yb), (x1, yb + n), (xm, yb + n), (xm, ya + n), (x0, ya + n), (x0, ya)],
+                       [1, 4, 4, 4, 2, 4, 4, 4, 79])
+        fill, hatch = FLOW_FILLS[unit]
+        ax.add_patch(PathPatch(path, fc=fill, hatch=hatch, ec="0.4" if hatch else "white", lw=0.4))
+    for (L, g), (n, y) in nodes.items():
+        x = done.index(L)
+        ax.add_patch(plt.Rectangle((x, y), width, n, fc="white" if g is None else "black", ec="black", lw=0.8, zorder=3))
+        ax.text(x + width + 0.02, y + n / 2, str(n), va="center", fontsize=9, weight="bold", zorder=4,
+                bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none"))
+    bottom = max(y + n for n, y in nodes.values())
+    for i, L in enumerate(done):
+        label = "Start\n22 Jun" if L == START else f"Phase {L}\nplanned {date((pd.Timestamp(PLANNED[L], tz='UTC') - DAY0).days)}"
+        ax.text(i + width / 2, -2, label, ha="center", va="bottom", fontsize=9)
+    ax.set(xlim=(-0.2, len(done) - 1 + 0.35), ylim=(bottom + 1, -8))
+    ax.axis("off")
+    handles = [Patch(fc=f, hatch=h, ec="0.4", lw=0.5, label=u) for u, (f, h) in FLOW_FILLS.items()]
+    handles += [Patch(fc="black", label="crossed together"), Patch(fc="white", ec="black", label="did not cross this line")]
+    fig.legend(handles=handles, loc="lower center", ncol=len(handles), fontsize=8, frameon=False, bbox_to_anchor=(0.5, 0.02))
+    # Drop the first sentence once PLANNED holds the author's dates for the OKH lines.
+    fig.text(0.5, 0.005, "Planned dates are provisional. Numbers are divisions; north at the top. A bar taller than the bands reaching it includes divisions with no crossing of the line before.", ha="center", fontsize=7)
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.98, bottom=0.09)
+    for ext in ("png", "pdf"):
+        fig.savefig(OUT / f"flow_chart.{ext}", dpi=200, facecolor="white")
     plt.close(fig)
 
 

@@ -20,6 +20,7 @@ Shown in the app's Phases tab (map layers "Checkpoint ·", a flow chart, and one
 - `groups.csv` — per line and group: divisions, sector, first / median / last crossing date, members
 - `flows.csv` — divisions from each group at one line to each group at the next (or not reaching it)
 - `breakaways.csv`
+- `flow_chart.png`, `.pdf` — the flow chart in black and grey on white, with the planned dates (`PLANNED` in `phase_distributions.py`)
 
 ## Caveats
 - Positions are daily, so a crossing day is good to about a day; the lines are hand-drawn (±5–10 km).
