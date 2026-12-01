@@ -45,7 +45,7 @@ with the small cell counts here where the chi-square approximation is not.
 | Test | Statistic | Observed | Expected by chance | p | p (Holm) | n |
 |---|---|---|---|---|---|---|
 | Groups follow the planned formations — Published 5 (DV) | Cramér's V | 0.56 | 0.29 | < 0.001 | 0.006 | 34 |
-| Groups follow the planned formations — Published 5 (geometric) | Cramér's V | 0.47 | 0.29 | 0.028 | 0.222 | 34 |
+| Groups follow the planned formations — Published 5 (geometric) | Cramér's V | 0.47 | 0.29 | 0.028 | 0.167 | 34 |
 | Groups follow the planned formations — One per line 4 (DV4) | Cramér's V | 0.56 | 0.29 | < 0.001 | 0.002 | 34 |
 
 - Published 5 (DV): adjusted Rand 0.26 (p = 0.0001); exact test by 10000 permutations of the formation labels
@@ -95,14 +95,14 @@ kept their places along the front.
 
 | Test | Statistic | Observed | Expected by chance | p | p (Holm) | n |
 |---|---|---|---|---|---|---|
-| Front shifted across the advance at phase 1 | median shift per division (km, + NNE) | -16.7 | 0.0 | 0.003 | 0.023 | 46 |
+| Front shifted across the advance at phase 1 | median shift per division (km, + NNE) | -16.7 | 0.0 | 0.003 | 0.021 | 46 |
 | Divisions kept their order along the front at phase 1 | Spearman rho | 0.81 | -0.0 | < 0.001 | 0.002 | 46 |
 | Front shifted across the advance at phase 2 | median shift per division (km, + NNE) | -1.6 | 0.0 | 0.876 | 1.000 | 45 |
 | Divisions kept their order along the front at phase 2 | Spearman rho | 0.96 | -0.0 | < 0.001 | 0.002 | 45 |
 | Front shifted across the advance at phase 3 | median shift per division (km, + NNE) | 2.9 | 0.0 | 0.302 | 1.000 | 39 |
 | Divisions kept their order along the front at phase 3 | Spearman rho | 0.8 | 0.0 | < 0.001 | 0.002 | 39 |
 | Front shifted across the advance at phase 4 | median shift per division (km, + NNE) | -29.6 | 0.0 | < 0.001 | 0.011 | 16 |
-| Divisions kept their order along the front at phase 4 | Spearman rho | 0.46 | 0.0 | 0.039 | 0.273 | 16 |
+| Divisions kept their order along the front at phase 4 | Spearman rho | 0.46 | 0.0 | 0.039 | 0.195 | 16 |
 
 - Front shifted across the advance at phase 1: Wilcoxon signed-rank, paired by division; 95% bootstrap CI -27.33 to -4.61 km
 - Divisions kept their order along the front at phase 1: 10000 permutations
@@ -141,15 +141,15 @@ bins; one-sided p. The goodness of variance fit itself is no test: scattered pos
 
 | Test | Statistic | Observed | Expected by chance | p | p (Holm) | n |
 |---|---|---|---|---|---|---|
-| Natural breaks are real gaps on the phase 1 date | share of the stretch empty at the 3 breaks | 0.14 | 0.2 | 0.916 | 1.000 | 40 |
-| Natural breaks are real gaps on the phase 2 date | share of the stretch empty at the 3 breaks | 0.19 | 0.19 | 0.573 | 1.000 | 42 |
-| Natural breaks are real gaps on the phase 3 date | share of the stretch empty at the 3 breaks | 0.15 | 0.17 | 0.653 | 1.000 | 48 |
-| Natural breaks are real gaps on the phase 4 date | share of the stretch empty at the 2 breaks | 0.1 | 0.11 | 0.533 | 1.000 | 50 |
+| Natural breaks are real gaps on the phase 1 date | share of the stretch empty at the 3 breaks | 0.39 | 0.21 | 0.003 | 0.021 | 39 |
+| Natural breaks are real gaps on the phase 2 date | share of the stretch empty at the 3 breaks | 0.22 | 0.19 | 0.293 | 1.000 | 43 |
+| Natural breaks are real gaps on the phase 3 date | share of the stretch empty at the 3 breaks | 0.4 | 0.17 | < 0.001 | 0.013 | 48 |
+| Natural breaks are real gaps on the phase 4 date | share of the stretch empty at the 3 breaks | 0.12 | 0.16 | 0.869 | 1.000 | 50 |
 
-- Natural breaks are real gaps on the phase 1 date: 1941-06-30; 4 bins over 235 km, fit 0.91; 1000 random scatters; past 30%, on the line 38%, short 32% of divisions
-- Natural breaks are real gaps on the phase 2 date: 1941-07-07; 4 bins over 367 km, fit 0.92; 1000 random scatters; past 55%, on the line 0%, short 45% of divisions
-- Natural breaks are real gaps on the phase 3 date: 1941-07-22; 4 bins over 447 km, fit 0.92; 1000 random scatters; past 44%, on the line 48%, short 8% of divisions
-- Natural breaks are real gaps on the phase 4 date: 1941-07-25; 3 bins over 285 km, fit 0.9; 1000 random scatters; past 0%, on the line 20%, short 80% of divisions
+- Natural breaks are real gaps on the phase 1 date: 1941-06-26; 4 bins over 222 km, fit 0.94; 1000 random scatters; past 0%, on the line 26%, short 74% of divisions
+- Natural breaks are real gaps on the phase 2 date: 1941-07-02; 4 bins over 315 km, fit 0.94; 1000 random scatters; past 0%, on the line 26%, short 74% of divisions
+- Natural breaks are real gaps on the phase 3 date: 1941-07-10; 4 bins over 450 km, fit 0.91; 1000 random scatters; past 4%, on the line 54%, short 42% of divisions
+- Natural breaks are real gaps on the phase 4 date: 1941-07-29; 4 bins over 285 km, fit 0.94; 1000 random scatters; past 0%, on the line 16%, short 84% of divisions
 
 ## Limits — please keep with the results
 - **Small n.** 44–51 divisions; tests have little power, so "not significant" is weak evidence of no effect.

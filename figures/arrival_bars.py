@@ -3,8 +3,8 @@
 Same rule and data as the app's Plan vs Actual tab (app/src/lib/crossing.ts share()), so the numbers match what the
 dashboard shows: of that day's Frontier points inside the phase line's span (latitudes; longitudes for a west-east line),
 the share past the line (east of it; south of a west-east one) or no more than REACH_KM short of it. Lines: the OKH
-22 III 41 set, or the historian's a-e with PHASE_SET=ags (writes arrival_ags.*). Planned dates as agreed with Sorin on 11-6-2026 (phase 3 "mid-July" = 22 Jul, the middle of
-15-30 Jul). Writes figures/arrival/arrival_bars.{pdf,png} and arrival.csv. Usage: python figures/arrival_bars.py
+22 III 41 set, or the historian's a-e with PHASE_SET=ags (writes arrival_ags.*). Planned dates: the
+author's of 2026-12-01 for the OKH lines; for a-e as agreed with Sorin on 11-6-2026 (phase 3 "mid-July" = 22 Jul). Writes figures/arrival/arrival_bars.{pdf,png} and arrival.csv. Usage: python figures/arrival_bars.py
 """
 import json
 import math
@@ -23,7 +23,10 @@ APPDATA = ROOT / "app" / "src" / "data"
 OUT = ROOT / "figures" / "arrival"
 PHASE_SET = os.environ.get("PHASE_SET", "okh")  # as analysis/phase_clusters.py
 REACH_KM = 10
-PLANNED = {"1": "1941-06-30", "2": "1941-07-07", "3": "1941-07-22", "4": "1941-07-25", "5": "1941-07-30"}
+PLANNED = {
+    "okh": {"1": "1941-06-26", "2": "1941-07-02", "3": "1941-07-10", "4": "1941-07-29"},  # from the author, 2026-12-01
+    "ags": {"1": "1941-06-30", "2": "1941-07-07", "3": "1941-07-22", "4": "1941-07-25", "5": "1941-07-30"},  # agreed 11-6-2026
+}[PHASE_SET]
 EAST, SOUTH = 60, 40  # same polygon closures as the app
 
 plt.rcParams.update({"font.family": ["Arial", "DejaVu Sans"], "font.size": 8, "pdf.fonttype": 42, "axes.linewidth": 0.6})
@@ -64,6 +67,7 @@ def arrival():
         L, g = f["properties"]["line_id"], f["geometry"]
         line = g["coordinates"] if g["type"] == "LineString" else [c for part in g["coordinates"] for c in part]
         day = PLANNED[L]
+        assert PHASE_SET != "okh" or f["properties"]["date_end"] == day, f"line {L}: the map layer and PLANNED disagree; rerun build_okh_lines.py and export_data.py"
         pts = [p["geometry"]["coordinates"] for p in points if p["geometry"] and str(p["properties"]["Date"])[:10] == day]
         s, n = share(line, pts)
         rows.append({"phase": L, "planned_date": day, "points_in_band": n, "arrived_pct": round(100 * s) if s is not None else None})

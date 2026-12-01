@@ -422,8 +422,7 @@ def draw_flow(done, groups, flows):
     handles = [Patch(fc=f, hatch=h, ec="0.4", lw=0.5, label=u) for u, (f, h) in FLOW_FILLS.items()]
     handles += [Patch(fc="black", label="crossed together"), Patch(fc="white", ec="black", label="did not cross this line")]
     fig.legend(handles=handles, loc="lower center", ncol=len(handles), fontsize=8, frameon=False, bbox_to_anchor=(0.5, 0.02))
-    # Drop the first sentence once PLANNED holds the author's dates for the OKH lines.
-    fig.text(0.5, 0.005, "Planned dates are provisional. Numbers are divisions; north at the top. A bar taller than the bands reaching it includes divisions with no crossing of the line before.", ha="center", fontsize=7)
+    fig.text(0.5, 0.005, "Numbers are divisions; north at the top (phase 4: west above east). A bar taller than the bands reaching it includes divisions with no crossing of the line before.", ha="center", fontsize=7)
     fig.subplots_adjust(left=0.02, right=0.98, top=0.98, bottom=0.09)
     for ext in ("png", "pdf"):
         fig.savefig(OUT / f"flow_chart.{ext}", dpi=200, facecolor="white")

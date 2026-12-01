@@ -257,7 +257,10 @@ def draw(profiles, positions, bins, towns):
     plt.close(fig)
 
 
-PLANNED = {"1": "1941-06-30", "2": "1941-07-07", "3": "1941-07-22", "4": "1941-07-25", "5": "1941-07-30"}  # agreed 11-6-2026
+PLANNED = {
+    "okh": {"1": "1941-06-26", "2": "1941-07-02", "3": "1941-07-10", "4": "1941-07-29"},  # from the author, 2026-12-01
+    "ags": {"1": "1941-06-30", "2": "1941-07-07", "3": "1941-07-22", "4": "1941-07-25", "5": "1941-07-30"},  # agreed 11-6-2026
+}[pc.PHASE_SET]
 
 
 LINK_KM = 30  # a group: divisions within 30 km of a neighbour (1.5x the 20 km mapping error), about corps-sized

@@ -392,7 +392,7 @@ simpler 10 km rule:</p>
      f"breaks (from the last division before each break to the first after it), against {meta['n_perm'] // 10:,} random scatters of as many "
      "positions over the same range, cut into the same number of bins. The goodness of variance fit is no test here: scattered positions "
      "reach about 0.95 with four bins too.",
-     "Dates for phases 3–5 read vague planning dates: 22 July for mid-July, 25 July for after mid-July, 30 July for late July.")}
+     "The dates are the author's for the OKH lines (2026-12-01): 26 June, 2 July, 10 July and 29 July.")}
 </section>
 
 <section id="described"><h2>Described, not tested</h2>

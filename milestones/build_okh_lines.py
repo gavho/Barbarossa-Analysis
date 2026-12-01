@@ -19,7 +19,7 @@ import pandas as pd
 from pyproj import Transformer
 from shapely.geometry import LineString, Point
 
-from build_milestones import GDB, HERE, PHASE_LINES, read_shapes, xfrm
+from build_milestones import GDB, HERE, read_shapes, xfrm
 
 AEQD = "+proj=aeqd +lat_0=50 +lon_0=29 +datum=WGS84 +units=km"  # same as analysis/compare_loa.py
 MAX_RESIDUAL_KM = 10  # ~2x the 4.7 km RMS reading error; the slide's symbols are themselves ~10 km across
@@ -66,6 +66,8 @@ CONTROL = {
 }
 LINES = {"star5": ("a", "1st line"), "diamond": ("b", "2nd line"), "pentagon": ("c", "3rd line"), "hexagon": ("d", "4th line")}
 MARKER = {"star5": "star", "diamond": "diamond", "pentagon": "pentagon", "hexagon": "hexagon"}
+# Planned dates from the author, 2026-12-01; each window runs from the day after the previous line's date.
+DATES = {"a": ("1941-06-22", "1941-06-26"), "b": ("1941-06-27", "1941-07-02"), "c": ("1941-07-03", "1941-07-10"), "d": ("1941-07-11", "1941-07-29")}
 SOURCE = "OKH 'Revision of Tasks' 22 III 41 (T311 R260 #146); AGS DD Planning Map 15 II 41"
 
 
@@ -159,9 +161,9 @@ def main():
         km = ordered(poly(marks[prst]) @ coef)
         curve = catmull_rom(km)
         towns_on = [nearest_town(p, towns) or "{:.2f}N {:.2f}E".format(*to_ll.transform(*p)[::-1]) for p in km]
-        src = PHASE_LINES[f"Freeform: Shape {'abcd'.index(lid) + 5}"]  # the historian's line with the same letter
+        start, end = DATES[lid]
         lines.append(dict(line_id=lid, name=name, towns=" - ".join(towns_on), marker=MARKER[prst],
-                          planned_date=src["planned_date"], date_start=src["date_start"], date_end=src["date_end"],
+                          planned_date=f"{int(end[-2:])} {pd.Timestamp(end):%b %Y}", date_start=start, date_end=end,
                           source=SOURCE, geometry=LineString([to_ll.transform(*p) for p in curve])))
         points += [dict(line_id=lid, marker=MARKER[prst], order=i + 1, geometry=Point(to_ll.transform(*p))) for i, p in enumerate(km)]
         print(f"  {name}: {len(km)} markers, {LineString(curve).length:.0f} km: {lines[-1]['towns']}")
