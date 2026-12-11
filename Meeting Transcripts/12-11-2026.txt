@@ -1,0 +1,397 @@
+Barbarossa — Meeting Transcript
+December 11, 2026 (34:06)
+Participants: Sorin Adam Matei, Gavin Broderic Ho
+
+—   Sorin Adam Matei started transcription —
+[0:03] Sorin Adam Matei: Here with this chapter is, can we define design an analytic procedure which, looking at up a typhoon?
+[0:19] Sorin Adam Matei: tells us if the Germans did these four, five things right, simultaneity, timing, tempo, phasing, and depth. Okay? Now, let's go one by one, simultaneity. Parallel employment of forces and capabilities throughout the theater's depth to overwhelm
+[0:38] Sorin Adam Matei: The enemy's ability to respond across strategic operational and tactical levels now.
+[0:45] Sorin Adam Matei: We have.
+[0:47] Sorin Adam Matei: A very limited period of time. We only have two weeks, actually.
+[0:53] Sorin Adam Matei: All right, we only have two weeks to work with, unfortunately.
+[0:56] Gavin Broderic Ho: Okay.
+[1:00] Sorin Adam Matei: Don't ask me why Rob decided to do it the way he did. We have a moment frustration here because, you know, now he says that he wants to analyze a range of operations using Typhoon. And then he told me that he stopped Typhoon on October 13, which is 2 days before the big day, which was October 15 when the Russians were about to evacuate Moscow.
+[1:20] Sorin Adam Matei: Right, actually, we should have pushed this until at very least November 15th, right, when, you know, the Russians decided to push back.
+[1:29] Gavin Broderic Ho: Yeah.
+[1:30] Sorin Adam Matei: All right. So in a way, we're looking at what they did, you know, for the first two weeks of the operation in an operation that lasted about a month plus. But I am a loyal combatant here and I'll work with whatever, you know, he gave us for these two weeks.
+[1:49] Sorin Adam Matei: I might want to do this type of analysis for one other box, probably for a small lens, because that is a little bit more.
+[2:00] Sorin Adam Matei: comprehensive. And that gives us what we need to really make the point that we need to make. But that being said, let's start Samilton 80, right? So parallel employment forces capabilities to overwhelm the enemy's ability. Now here, the question is this, you know, it's clear that they do employ forces
+[2:01] Gavin Broderic Ho: Yeah.
+[2:20] Sorin Adam Matei: parallel. And actually in my view, they are a little bit too parallel for anybody's comfort, right? You know, these things should, at the very least, indicate some sort of pincer kind of movement, but they are not pincer at all. You know, they are just kind of four trains running in parallel to see, you know, which one will get there first.
+[2:40] Sorin Adam Matei: You know what I mean? There's no way to conduct war. And that this should be an observation that we should make. But one thing we can determine here is if these things ran on, you know, kind of if they ran on parallel courses that.
+[2:41] Gavin Broderic Ho: Yeah, yeah.
+[3:01] Sorin Adam Matei: In such a way that they were aligned right throughout, right?
+[3:07] Sorin Adam Matei: One thing we could do is to look at equal distant periods, right? And kind of draw some lines, right? And see if those lines are, you know, kind of broken up or if they kind of cut across, you know, in a regular way.
+[3:24] Sorin Adam Matei: So one thing we could do is to look at, you know, how many days we have here, like we have again, you know, like three day, three, four day intervals.
+[3:35] Sorin Adam Matei: Three day intervals, right?
+[3:38] Sorin Adam Matei: You know, just, you know, kind of draw lines, like the side, you know, just have every other third day, right? And then just connect the dots for every other third day.
+[3:40] Gavin Broderic Ho: Yeah.
+[3:48] Gavin Broderic Ho: Mm-hmm.
+[3:50] Sorin Adam Matei: That would be one way to do it, right? And whatever that picture will tell us, you know, we'll, you know, we'll look at it and say, well, you know, they're kind of going to say, well, oh no, you know, look at this, they are trailing, well, these are leading, right?
+[3:53] Gavin Broderic Ho: Yeah.
+[4:04] Gavin Broderic Ho: Yeah.
+[4:05] Gavin Broderic Ho: So one question I have, well I guess it's a concern. So typhoon, the end of our period was where we were missing dates from the Library of Congress and we filled them with the glance maps.
+[4:19] Sorin Adam Matei: That's OK.
+[4:20] Gavin Broderic Ho: So, I mean, some of the glance maps, we couldn't fully fill the whole box with data. Like, I mean, if you open up the...
+[4:31] Gavin Broderic Ho: the dashboard and go to like October 7th versus like October 9th on Typhoon. Like there are some serious...
+[4:40] Sorin Adam Matei: So, did you interpolate?
+[4:43] Gavin Broderic Ho: Well, I don't, we didn't interpolate new positions for...
+[4:45] Sorin Adam Matei: Or not, not even.
+[4:49] Sorin Adam Matei: You just, no, you did not, but you know, whatever you had data, you put data, right? So if a division showed on October 1st and then it only showed again on October 13th, you know, just accepted that and you know, you work with it.
+[4:51] Gavin Broderic Ho: No.
+[4:54] Gavin Broderic Ho: Yeah.
+[5:06] Gavin Broderic Ho: Okay, I just think it might really...
+[5:10] Gavin Broderic Ho: Because typhoon's so short of a time frame.
+[5:10] Sorin Adam Matei: No, but that's not it.
+[5:15] Sorin Adam Matei: Yeah.
+[5:16] Sorin Adam Matei: Yeah, well, let's just do this and see what we get in a very quick, you know, dirty manner, right? And I get you. I hear you. I don't think this, technically, this is not a big deal that I'm asking, right? You know, just this, you know, just kind of, you know, slicing it that way.
+[5:22] Gavin Broderic Ho: Okay, okay.
+[5:29] Gavin Broderic Ho: Okay, yeah.
+[5:35] Sorin Adam Matei: And then we need a table to show, right, how many, you know what?
+[5:45] Sorin Adam Matei: Yeah, we need the table to show.
+[5:48] Sorin Adam Matei: Just a simple table to show.
+[5:52] Sorin Adam Matei: First of all, globally, what was the division of labor? What was the balance of the forces across these one, two, three, 4, 5 advanced lines?
+[6:04] Sorin Adam Matei: I just need the, I need the count. Or is it here already?
+[6:10] Gavin Broderic Ho: Cross.
+[6:12] Gavin Broderic Ho: or form.
+[6:15] Gavin Broderic Ho: Areas.
+[6:16] Sorin Adam Matei: One second, let me let me show you what I'm talking about.
+[6:22] Sorin Adam Matei: Here, I'm looking at this, yeah.
+[6:24] Gavin Broderic Ho: Mhm.
+[6:25] Sorin Adam Matei: These are the five advanced lines.
+[6:28] Sorin Adam Matei: Access of advance, right?
+[6:29] Gavin Broderic Ho: Oh, yes, yes.
+[6:32] Sorin Adam Matei: Yeah. So question is, how many units do we have in each?
+[6:35] Gavin Broderic Ho: Oh yeah, yeah, so I don't know if that's...
+[6:39] Gavin Broderic Ho: Set displayed.
+[6:44] Sorin Adam Matei: If you can generate me a picture, a chart, a bar chart.
+[6:46] Gavin Broderic Ho: Yeah, yeah, it's already in there. I might just need to, yeah, I can pop up a chart.
+[6:50] Sorin Adam Matei: Just snip it out from wherever it is, right?
+[6:53] Gavin Broderic Ho: Yeah.
+[6:54] Sorin Adam Matei: Okay.
+[6:56] Sorin Adam Matei: All right, now let me see here. So we have September 28th through October 13. That's 13 dates, one, two, three, 4, 5. 13 plus three, that's 16 days. If you do every three days, that's five. All right, then that should be fine.
+[7:15] Gavin Broderic Ho: Mhm.
+[7:16] Sorin Adam Matei: Okay. All right. Okay, so first of all, let's do this simultaneity analysis, right? You know, calculate and also a bar chart with the numbers. How about we also do the flow chart using these three-day intervals?
+[7:24] Gavin Broderic Ho: Mhm.
+[7:36] Gavin Broderic Ho: Okay.
+[7:39] Sorin Adam Matei: But, obviously, for that, we would need...
+[7:44] Sorin Adam Matei: Ohh.
+[7:46] Sorin Adam Matei: What we would need, what we need.
+[7:49] Gavin Broderic Ho: We would have to rerun like the cluster groupings per three-day segment.
+[7:57] Sorin Adam Matei: Yeah, yeah, but...
+[7:58] Gavin Broderic Ho: To see where the divisions.
+[8:01] Sorin Adam Matei: Yeah, but you know what you need to do here?
+[8:04] Sorin Adam Matei: You don't need to do the order of battle and all that, right? You just start with the seeds, you know, the groupings of units, right, at the beginning.
+[8:14] Gavin Broderic Ho: Yeah.
+[8:15] Sorin Adam Matei: whatever they are, and then every three days, right, you look how the units switched.
+[8:24] Sorin Adam Matei: Places, if possible.
+[8:25] Gavin Broderic Ho: Okay, yeah, no, that's possible. I still...
+[8:32] Gavin Broderic Ho: I'm still worried about the end.
+[8:35] Sorin Adam Matei: Mmh.
+[8:35] Gavin Broderic Ho: where we're just missing a lot of divisions because I mean it starts with 72 divisions and then there's days where there's like counts of like only 29 so more than half of the divisions
+[8:48] Sorin Adam Matei: I get it. Well, again, let's see what we get, and then we, once we have the code right, we just run it for another box.
+[8:55] Gavin Broderic Ho: Okay, okay.
+[8:56] Sorin Adam Matei: So, we'll just run the same exact code for another box.
+[8:59] Gavin Broderic Ho: Yeah, sounds good.
+[9:01] Sorin Adam Matei: Yeah, now let's, let me see here. Should we do three or four days? You know, we can probably do four days, you know, four days, because I don't want it to generate a million lines. Actually, a million lines are not good. Too many lines confuse the mind. So if we do every four days, it'll be 24, 28, 29, 31.
+[9:13] Gavin Broderic Ho: Mhm.
+[9:16] Gavin Broderic Ho: Mhm.
+[9:24] Sorin Adam Matei: Yeah, let's do it every or even 5 days.
+[9:30] Gavin Broderic Ho: I can, uh, I'll try like 3 days, four days, five days, and I will see what kind of...
+[9:38] Sorin Adam Matei: See which one, you know, kind of looks more kind of convincing.
+[9:42] Gavin Broderic Ho: Yeah, yeah.
+[9:43] Sorin Adam Matei: You know what I mean? So let's do this, you know, let's do this, you know, kind of lines, a simultaneity lines would call them. These are like, you know, ISO lines, if you know what I mean, for time.
+[9:45] Gavin Broderic Ho: Yeah.
+[9:51] Gavin Broderic Ho: Mm-hmm.
+[10:00] Sorin Adam Matei: You know what I mean?
+[10:03] Gavin Broderic Ho: Kind of like, like, almost like, what do they call them?
+[10:08] Sorin Adam Matei: We have a common metric here as days, right? So, and these are features, you know, these like geographic features which we divide into standard units, right? If these were, you know, you know, mountains, right, you know, it'd be like every 300 meters, right? You know what I mean?
+[10:10] Gavin Broderic Ho: Yeah, yeah.
+[10:26] Gavin Broderic Ho: Oh yeah, yeah, okay, I know what you mean, like...
+[10:28] Sorin Adam Matei: That's why I call them iso lines. The iso lines are the terrain lines that follow the same altitude.
+[10:30] Gavin Broderic Ho: Yeah.
+[10:34] Gavin Broderic Ho: Yeah, yeah, OK.
+[10:36] Sorin Adam Matei: Yeah, so...
+[10:39] Sorin Adam Matei: Yeah, you know what, you know, do four or five days. You know, actually, I think 3 days is too many, you know, because that would be almost like 6 lines. And with not having enough data toward the end, it will be, you know, problematic. So let's do these ISO lines by day, and then let's do this.
+[10:45] Gavin Broderic Ho: Okay.
+[10:54] Gavin Broderic Ho: Mhm.
+[10:59] Sorin Adam Matei: a flow chart, you know, for the period that seems to make more sense, maybe four or five days, right? And then a bar chart that simply shows the balance of forces for each line of advance, right? Globally, first, I don't think you can do it every three days.
+[11:06] Gavin Broderic Ho: Mhm.
+[11:15] Gavin Broderic Ho: Mm-hmm.
+[11:20] Sorin Adam Matei: Because actually that doesn't change unless you do calculations about the con.
+[11:24] Gavin Broderic Ho: Yeah.
+[11:26] Sorin Adam Matei: Right, OK.
+[11:27] Gavin Broderic Ho: Correct, yeah.
+[11:28] Sorin Adam Matei: Yeah, now timing, so let me see, simultaneity, right? Timing, selecting the most advantageous moment to act, exploit opportunities, and disrupt the end of the timing. Okay, well, actually, it's a different type of issue.
+[11:46] Sorin Adam Matei: Ohh.
+[11:50] Sorin Adam Matei: You know what? You know what we can do?
+[11:53] Sorin Adam Matei: For timing, can we calculate the day or the interval when the units were the most concentrated?
+[12:03] Sorin Adam Matei: when their dispersion in space as a whole for everything was minimal.
+[12:10] Gavin Broderic Ho: Okay, yeah.
+[12:13] Gavin Broderic Ho: And then use that for...
+[12:19] Sorin Adam Matei: Say, you know, this was the time when they should have attacked.
+[12:23] Sorin Adam Matei: But they should have done something, right?
+[12:28] Sorin Adam Matei: So you give me the date when they were the most concentrated, then based on that, you know, I will make the claim based on his point.
+[12:34] Gavin Broderic Ho: Would that date not be like a point where most of them are in combat and they're kind of getting slowed down and grouped up and then that's when they would be concentrating? Like they might be stuck in like...
+[12:52] Sorin Adam Matei: Yeah, you know, that's a good question, but we'll just assume that this being...
+[12:59] Sorin Adam Matei: a war of movement, you know, they were prime to attack. Now, I will also look at this chart, by the way, you know, which is very good, which shows that they kind of peaked on October 6th.
+[13:03] Gavin Broderic Ho: Okay.
+[13:09] Gavin Broderic Ho: Mmh.
+[13:12] Gavin Broderic Ho: Yeah.
+[13:14] Sorin Adam Matei: You know what I mean? And I mean, actually, I'll compare it with this. I mean, when they peaked, were they primed to do anything? You know, were like, you know, terminated? You know, did they achieve another point of concentration as they advanced toward the 13th? What the heck was going on there?
+[13:15] Gavin Broderic Ho: Mhm.
+[13:21] Gavin Broderic Ho: Yeah.
+[13:30] Gavin Broderic Ho: Yeah, but some of those days are going down because there were less divisions on the map. Yeah, but no, that makes sense. I can...
+[13:35] Sorin Adam Matei: Yeah, then that's the business I get.
+[13:39] Sorin Adam Matei: Thank you.
+[13:42] Gavin Broderic Ho: Run that.
+[13:43] Sorin Adam Matei: Yeah, maybe this, you know, if this total Posture chart should probably be represented in a normalized manner.
+[13:53] Gavin Broderic Ho: For typhoon, yeah, I think it should. I mean, do you want to do that?
+[13:57] Sorin Adam Matei: Yeah, please do it. See if you can normalize this.
+[14:00] Gavin Broderic Ho: OK.
+[14:06] Sorin Adam Matei: Because obviously, you know, we have a major confound here.
+[14:09] Gavin Broderic Ho: Yeah.
+[14:14] Sorin Adam Matei: Now, I like what I see here, however, and I would like to use this too, but I don't know how to use it because I don't understand what I'm looking at.
+[14:25] Gavin Broderic Ho: So, right now, this...
+[14:28] Sorin Adam Matei: I'm switching topics, but you finish your thought.
+[14:31] Gavin Broderic Ho: Yeah, yeah, no, you just mean the uh...
+[14:35] Gavin Broderic Ho: Because right now you have enabled the...
+[14:38] Gavin Broderic Ho: the distance, like the speed. So like as the day, as from the start, the lines kind of build out in the direction they were going. So like if you hit play, you kind of see them advance through time.
+[14:52] Sorin Adam Matei: Oh, no, no, no, no, I understand that. You know, it's a different, I spoke without forewarning, you know, that's, I'll tell you in a second. So let's try to normalize this. Next, next issue, question. This center of mass ellipses, is this the center of the total center of maps of mass? It is. Interesting.
+[15:01] Gavin Broderic Ho: Mhm.
+[15:08] Gavin Broderic Ho: Yes, yes.
+[15:11] Gavin Broderic Ho: On the day, but that's why, like, so October 3rd.
+[15:15] Sorin Adam Matei: But that's because we are losing divisions, you are.
+[15:17] Gavin Broderic Ho: Yeah, it's mainly the southern divisions that are just completely cut. Like if you enable the division locations on the left side, you see that under, like you could see where we're really missing data.
+[15:25] Sorin Adam Matei: Yeah.
+[15:30] Sorin Adam Matei: Screw it, yeah, I get it.
+[15:33] Sorin Adam Matei: Yeah, so I cannot use this. Oh, darn it. Because, you know, this would have been ideal for also for timing, you know, for looking at timing, you know, because, you know, they've said, well, look, you know, in terms of timing, you know, you know, there was a point where, you know, they really got constant, but it's not the same.
+[15:41] Gavin Broderic Ho: Mhm.
+[15:53] Sorin Adam Matei: Anyway, all right. Well, you know, it's sufficient. What we said is sufficient. Now, in terms of tempo, right? We have this tempo, we have the tempo figured out, right? The question is, how do we synthesize this information, right? How do we compare these things, right?
+[16:01] Gavin Broderic Ho: Mhm.
+[16:09] Sorin Adam Matei: Now, obviously, the tempo here is elevated and consistent, right? Which is very good, right? So, this, this, you know, I think this is Gudarian, you know, reaching out to Tula, you know, that's good.
+[16:16] Gavin Broderic Ho: Mhm.
+[16:24] Gavin Broderic Ho: Yeah, that might just be like a day where some of the main units were being, because sometimes you'll see it where there's these giant spikes and it's because divisions were being like transported in via like train or something to the front line. Yeah.
+[16:38] Sorin Adam Matei: Yeah.
+[16:40] Sorin Adam Matei: Which is okay. I mean, I have nothing against being transported. It just shows that they are moving, right? So rather than not moving, they are moving more than not moving, right? But, well, one thing we could probably say, I think we can...
+[16:47] Gavin Broderic Ho: Yeah.
+[16:56] Sorin Adam Matei: Yeah, we can use something simple, something like something. I mean, we can use a simple ratio of green over everything else. So green, orange, right? So these colors represent what? Do you remember? How do we?
+[17:13] Gavin Broderic Ho: It's just distance over time. So like the green means they traveled more, yeah, essentially speed.
+[17:16] Sorin Adam Matei: Just like SIG.
+[17:20] Sorin Adam Matei: So, okay, but you know, how do we break up these speeds into colors, right?
+[17:30] Sorin Adam Matei: Uh, do we use like a natural breaks method of defining what's fast and what's slow, or...
+[17:30] Gavin Broderic Ho: Yeah, it.
+[17:37] Gavin Broderic Ho: Yeah, we just right now it's kind of just roughly like, yeah, it's essentially natural breaks, but we can, it's not like actually defined. We can define that, but
+[17:43] Sorin Adam Matei: One tiles.
+[17:52] Sorin Adam Matei: Yeah, let's define these speeds a little bit now that, you know, we've learned more about handling continuous data, right?
+[17:54] Gavin Broderic Ho: It's.
+[18:02] Gavin Broderic Ho: Mm-hmm.
+[18:04] Sorin Adam Matei: I would prefer actual natural breaks, right? You know, and have like 4 bins fast.
+[18:11] Gavin Broderic Ho: Yeah.
+[18:12] Sorin Adam Matei: You know, the fastest.
+[18:15] Sorin Adam Matei: Fast, slower, slowest.
+[18:20] Gavin Broderic Ho: Yeah, yeah.
+[18:21] Sorin Adam Matei: You know what I mean?
+[18:23] Gavin Broderic Ho: Niche.
+[18:23] Sorin Adam Matei: And then divide fast over everything else, you know what I mean?
+[18:28] Gavin Broderic Ho: Mhm.
+[18:30] Sorin Adam Matei: So that we then we can say, you know, this thing, you know, kind of moved, you know, a lot faster than this sort of thing, right?
+[18:37] Gavin Broderic Ho: Yeah.
+[18:38] Sorin Adam Matei: That's one thing, right? So, you know, it kind of, you know, we want to see which segments had the most, the highest number of days where they moved at the fastest speed, right?
+[18:51] Gavin Broderic Ho: Mhm.
+[18:51] Sorin Adam Matei: compared with the entire period, that's one thing, right?
+[18:55] Sorin Adam Matei: And then, let's do just some simple calculation, like average speed.
+[19:03] Gavin Broderic Ho: Okay.
+[19:04] Sorin Adam Matei: And, and also segment length, right?
+[19:09] Gavin Broderic Ho: Mhm.
+[19:12] Sorin Adam Matei: So, let's, you know, just simple bar charts, simple.
+[19:14] Gavin Broderic Ho: Because, yeah, so you see next to units, there's that other icon that you're on the left, yeah, there. So if you click the draw, you see the arrow on directional vector cluster paths. If you scroll to the bottom a little more, do you see...
+[19:23] Sorin Adam Matei: God, they are.
+[19:34] Gavin Broderic Ho: You can click that, yeah, and you could, that's how the speeds are aligned and that's based on kilometers per day. So that's what you're looking at. I don't know if there's something.
+[19:35] Sorin Adam Matei: What?
+[19:43] Sorin Adam Matei: Mhm.
+[19:46] Gavin Broderic Ho: specific you want to define for like what is slow versus what is fast.
+[19:52] Sorin Adam Matei: Well, again, you know, we can do natural breaks, you know, so you know, we can ask the whatever the system and to tell you, you know, because you have 15 days, right?
+[19:55] Gavin Broderic Ho: Yeah, yeah.
+[20:02] Gavin Broderic Ho: Yeah, I'm pretty sure it is already set up like that.
+[20:09] Gavin Broderic Ho: Yeah.
+[20:10] Sorin Adam Matei: Ohh, right.
+[20:11] Gavin Broderic Ho: Okay, I will check that.
+[20:12] Sorin Adam Matei: So, so this is speed kilometers per day, then we have...
+[20:19] Gavin Broderic Ho: Yeah, that's just...
+[20:20] Sorin Adam Matei: Cumulative kilometers.
+[20:23] Sorin Adam Matei: Right.
+[20:25] Sorin Adam Matei: Right.
+[20:27] Sorin Adam Matei: And yeah.
+[20:30] Gavin Broderic Ho: Yeah.
+[20:32] Sorin Adam Matei: Ups.
+[20:34] Gavin Broderic Ho: Oh yeah, the bottom one is how many divisions make up those groups.
+[20:42] Gavin Broderic Ho: in that field, but that's what I was going to turn into a pie chart for you.
+[20:47] Sorin Adam Matei: Greg.
+[20:49] Gavin Broderic Ho: Oh yeah, that's what the width is set on these. So like the fatter the...
+[20:53] Sorin Adam Matei: Those are those are the number of divisions.
+[20:55] Gavin Broderic Ho: Yeah, the wider the line, but for Typhoon, most of them were clustered pretty equally.
+[21:02] Sorin Adam Matei: Yeah, although you have, yeah, we have this, this unit here, right?
+[21:02] Gavin Broderic Ho: Besides maybe that...
+[21:07] Gavin Broderic Ho: Yeah.
+[21:08] Sorin Adam Matei: OK, alright, so, so for tempo, OK, let's try to deal with the tempo that way.
+[21:16] Gavin Broderic Ho: Yeah.
+[21:17] Sorin Adam Matei: Oh.
+[21:19] Sorin Adam Matei: Dividing the operation to discrete segments. Actually, the phasing, I need to ask Robert what he meant. What if he has phases again? I'm waiting for him to come out of his funk and depth extending operations beyond the enemy's.
+[21:27] Gavin Broderic Ho: Yeah.
+[21:31] Gavin Broderic Ho: Okay.
+[21:34] Gavin Broderic Ho: This.
+[21:39] Sorin Adam Matei: immediate defenses to disrupt reserves.
+[21:44] Gavin Broderic Ho: See, would this not require Soviet data or at least locations on specific days?
+[21:49] Sorin Adam Matei: Yes.
+[21:51] Sorin Adam Matei: Yes.
+[21:53] Sorin Adam Matei: Yeah, but extending operations beyond the enemy's immediate defenses. Well, here we can do something, though. We can do a projection, right?
+[22:06] Sorin Adam Matei: We can project for the next week.
+[22:11] Sorin Adam Matei: So, we can say, based on what we've seen so far, right, for the next 5.
+[22:19] Sorin Adam Matei: For 10 days, they would have.
+[22:22] Sorin Adam Matei: You know, gotten here.
+[22:25] Sorin Adam Matei: Using the same bearing, right? We can use the same bearing.
+[22:26] Gavin Broderic Ho: Mm-hmm.
+[22:32] Sorin Adam Matei: as the general bearing of the thing.
+[22:35] Sorin Adam Matei: So, we can say...
+[22:41] Sorin Adam Matei: Yeah, we can use the average speed, just the average speed for the entire path. So just for that, just expand the...
+[22:45] Gavin Broderic Ho: Yeah.
+[22:51] Sorin Adam Matei: Actually expand this to, you know what, do this for me.
+[23:00] Sorin Adam Matei: So, we stop at, yeah, whatever, so expand this in segments to...
+[23:12] Sorin Adam Matei: Or I'd say.
+[23:16] Sorin Adam Matei: Ohh.
+[23:21] Sorin Adam Matei: Let me see here, where should I do it? No, actually expand the same segments we would have used for the AIS lines. You know, if we decide on 4, then expand it in segments of four days, right?
+[23:37] Gavin Broderic Ho: Okay.
+[23:38] Sorin Adam Matei: And the same bearing, you don't change the direction 'cause we don't have the data, but you know, basically kind of add, you know, you know, multiple four-day segments, right? Four.
+[23:52] Sorin Adam Matei: For the next...
+[23:56] Sorin Adam Matei: Actually, six weeks until December 5th.
+[24:02] Gavin Broderic Ho: December 5th, okay.
+[24:05] Sorin Adam Matei: Yup.
+[24:09] Gavin Broderic Ho: Okay.
+[24:11] Sorin Adam Matei: Which is very simple. You just, sure, we can draw one line to December 5th and then multiply, you know, and then calculate the, you know, the length of the line based on the average speed, right? Considering the number of days between October 13th and December, you know, which is what, you know, the line should be.
+[24:23] Gavin Broderic Ho: Yeah.
+[24:30] Sorin Adam Matei: But then, let's divide that into, you know, four-day kind of four-day kind of.
+[24:30] Gavin Broderic Ho: Mm-hmm.
+[24:39] Sorin Adam Matei: whatever, you know, segments.
+[24:40] Gavin Broderic Ho: Yeah, yeah.
+[24:42] Sorin Adam Matei: You know what I mean?
+[24:43] Gavin Broderic Ho: Yeah, yeah, I got you.
+[24:45] Sorin Adam Matei: And we can connect those with lines too, because that will make it a little bit more visible.
+[24:50] Gavin Broderic Ho: Okay.
+[24:52] Sorin Adam Matei: Yeah, I like that.
+[24:55] Sorin Adam Matei: And then we'll figure out. Now, from here on, if you do not mind, so that we make this simple and direct, use a black on white with topo maps on the background, right?
+[25:05] Gavin Broderic Ho: Okay.
+[25:10] Gavin Broderic Ho: Mhm.
+[25:12] Sorin Adam Matei: And use some sort of the grays, right?
+[25:17] Gavin Broderic Ho: Yeah, yeah.
+[25:18] Sorin Adam Matei: I know that it'll be hard to figure out what's what, but that doesn't matter that much because we it's not about
+[25:23] Gavin Broderic Ho: Yeah.
+[25:27] Sorin Adam Matei: Visual inspection, it's about the numbers, right?
+[25:30] Gavin Broderic Ho: Yeah, you'll be able to click on anything. It'll tell you all its information anyways.
+[25:33] Sorin Adam Matei: Yeah, yeah.
+[25:35] Sorin Adam Matei: Yeah, yeah, I mean, or when you generate the picture, you don't even have to worry about this much. You know, just when you generate the picture, tell the agent to use grayscale, right? And to differentiate mostly between the green areas and the red areas, basically.
+[25:44] Gavin Broderic Ho: Mhm.
+[25:54] Gavin Broderic Ho: Mm-hmm. Yep.
+[25:54] Sorin Adam Matei: Yeah.
+[25:55] Sorin Adam Matei: Yeah, then this is it for now. That's this, this is it for now. So, so with this, with this extended, you know, lines, we will tell where the depth is, how deep it is, what their depth capacity was.
+[26:06] Gavin Broderic Ho: Okay.
+[26:10] Gavin Broderic Ho: Yeah, yeah.
+[26:11] Sorin Adam Matei: If everything stayed the same.
+[26:14] Gavin Broderic Ho: Mhm.
+[26:15] Sorin Adam Matei: But obviously not everything did not stay the same because Rob decided to stop on October 13 because of Rasputica, because of the rains, right? And so well, I guess everything was a mess.
+[26:19] Gavin Broderic Ho: Yeah.
+[26:26] Gavin Broderic Ho: Yeah, yeah.
+[26:29] Sorin Adam Matei: It's like, okay, everything goes about, if they didn't, where would they've been right in six weeks, right?
+[26:37] Sorin Adam Matei: Because, as we see here, you know, actually it's not as simple as it seems, right?
+[26:42] Gavin Broderic Ho: Yeah.
+[26:47] Sorin Adam Matei: All right, that's about it.
+[26:48] Gavin Broderic Ho: Okay, no, that makes sense. I mean, I think we have, like we've kind of been doing this the whole time for a lot of these, like the tempo and timing of everything. So I don't think it'll be too difficult.
+[27:01] Sorin Adam Matei: Yeah, yeah, just run this, and after we run this, we'll probably do the same, exactly the same thing for Smolensk for the...
+[27:11] Sorin Adam Matei: No, what do you call it?
+[27:14] Sorin Adam Matei: Small bucket, whatever we call that, right?
+[27:16] Gavin Broderic Ho: Yeah.
+[27:18] Gavin Broderic Ho: Yeah, I think Smolensk will turn out better just because the data is a little more robust.
+[27:21] Sorin Adam Matei: Yeah, yes, correct, correct, correct, correct, correct.
+[27:27] Sorin Adam Matei: I don't know why I don't see the paths.
+[27:31] Gavin Broderic Ho: It's the...
+[27:34] Sorin Adam Matei: Do I have to go now?
+[27:34] Gavin Broderic Ho: When you're on instant, you have to enable them, or when you were back on progressive, you need to move the time.
+[27:41] Gavin Broderic Ho: Because you're starting at the beginning.
+[27:41] Sorin Adam Matei: Yeah.
+[27:44] Gavin Broderic Ho: And you can disable the Loo VM.
+[27:44] Sorin Adam Matei: Yeah.
+[27:45] Sorin Adam Matei: Okay, yes, yes. Well, you see, I mean here we have a lot of stuff to work with, right?
+[27:50] Gavin Broderic Ho: Mhm.
+[27:52] Sorin Adam Matei: Right. And actually, here we can ask a much more consequential question: if everything worked the way they wanted, you know, in terms of depth, would that where would they have been right by December 5th, right? Actually, and use the same logic here, you know.
+[28:03] Gavin Broderic Ho: Mhm.
+[28:10] Sorin Adam Matei: Well, you know what, let's do this for now.
+[28:15] Sorin Adam Matei: Well, it depends how much time you have and how fast you know this moves. If you are done with this relatively fast now, because here we have July, August, July, August, July, August, August, we have two months here, right? Right here, you know, probably what we would like to do is to use kind of two week intervals.
+[28:18] Gavin Broderic Ho: Yeah.
+[28:32] Gavin Broderic Ho: Mhm.
+[28:38] Sorin Adam Matei: Write for ISO lines.
+[28:38] Gavin Broderic Ho: Mhm.
+[28:42] Sorin Adam Matei: Let's use two weak intervals for eyes aligns, right? And then, and same for depth.
+[28:44] Gavin Broderic Ho: Yeah.
+[28:49] Gavin Broderic Ho: Okay.
+[28:51] Sorin Adam Matei: Let's do for both, let's do the same analysis for both in the same way, only here using instead of four or five days, let's use two weeks, right?
+[29:00] Gavin Broderic Ho: Okay.
+[29:04] Sorin Adam Matei: And let's draw the same lines to December, again to December 5th. I understand it's, but here, you know, the bigger question is,
+[29:16] Sorin Adam Matei: How far would they have gotten by December 5th if things went the same way and they did not have to stop and go south and north? Because remember, you know, they stopped here by, actually they stopped by July, if I, you see, they, by August.
+[29:33] Gavin Broderic Ho: They slowed down a lot.
+[29:35] Sorin Adam Matei: So, by August 15th, they stop, right?
+[29:40] Gavin Broderic Ho: Mmh.
+[29:41] Sorin Adam Matei: I mean, they, by August, they kind of stop. They advance, but they stop, right? And then they start again at the end of September.
+[29:47] Gavin Broderic Ho: Yeah.
+[29:54] Sorin Adam Matei: Right, so if they did not take this break, you know how far would they've got?
+[29:55] Gavin Broderic Ho: Mhm.
+[29:59] Gavin Broderic Ho: Yeah.
+[30:03] Sorin Adam Matei: Alright, that's it.
+[30:05] Gavin Broderic Ho: OK, so I will, yeah, I will.
+[30:06] Sorin Adam Matei: Thank you so very much, Gavin.
+[30:20] Sorin Adam Matei: Okay, thank you.
+[30:21] Gavin Broderic Ho: I think ideally everything should be good for the two weeks.
+[30:28] Gavin Broderic Ho: Is that one, do you want to set up?
+[30:33] Gavin Broderic Ho: So, by next Friday, I should have...
+[30:37] Gavin Broderic Ho: I will try and have all the typhoon stuff done for you. Get your feedback from it. I assume everything there can be replicated in Smolensk. I think it will go better because there's not missing data.
+[30:41] Sorin Adam Matei: Okay.
+[30:51] Gavin Broderic Ho: But I guess...
+[30:53] Gavin Broderic Ho: Um...
+[30:55] Gavin Broderic Ho: I don't know. I will try and get stuff out just slowly over time. I will send you messages when I do, but I think maybe next Friday. Wait, let me see. I should be good to meet.
+[31:10] Gavin Broderic Ho: Yeah, I could do a meeting next Friday and we can kind of go over the typhoon stuff. Because once we iron out everything that you don't like there, I think Smolinsk will be easy to just replicate.
+[31:16] Sorin Adam Matei: Okay.
+[31:23] Sorin Adam Matei: Okay.
+[31:24] Gavin Broderic Ho: And then we should be able to be wrapped up two weeks from today.
+[31:31] Sorin Adam Matei: All right, so when do you want to meet on the 18th?
+[31:31] Gavin Broderic Ho: Unless you...
+[31:35] Gavin Broderic Ho: Probably just around the same time.
+[31:39] Sorin Adam Matei: Like 1:00.
+[31:40] Gavin Broderic Ho: Yeah, just put it on the calendar. Yeah, put it on the calendar. I am.
+[31:41] Sorin Adam Matei: 2 o'clock.
+[31:47] Gavin Broderic Ho: I should be good. I'll have it on my calendar, so I should be fine, but I'll let you know if we need to move it a different time that day.
+[31:56] Gavin Broderic Ho: So...
+[31:56] Sorin Adam Matei: Okay.
+[31:58] Gavin Broderic Ho: Everything needs to be done by the 25th, like as in the book wise.
+[32:04] Sorin Adam Matei: Uh, no, no, we have time. Don't worry about it. We have time. Don't stress about it. Don't stress about it, because you know, there's Christmas and all that. I don't want to kill you.
+[32:07] Gavin Broderic Ho: Okay, okay, but yeah, I will try and... Okay.
+[32:15] Gavin Broderic Ho: Yeah.
+[32:16] Sorin Adam Matei: I don't want to murder you. No, we have time. So let's try to see how much we can squeeze out of this so that we are in good shape.
+[32:19] Gavin Broderic Ho: Okay.
+[32:24] Gavin Broderic Ho: Okay, I will.
+[32:28] Gavin Broderic Ho: I should have more free time coming up in the next two weeks since finally I've moved in and everything. So I can probably put in a decent amount more hours than I've been in the last couple weeks because I've been really busy. So I don't, I'm not really worried about not getting everything done, just...
+[32:44] Sorin Adam Matei: IAM.
+[32:50] Sorin Adam Matei: Yeah.
+[32:51] Gavin Broderic Ho: When I get stuff, I will send you updates and emails, so...
+[32:55] Gavin Broderic Ho: You can quickly glance and let me know.
+[32:58] Sorin Adam Matei: Okay.
+[33:01] Gavin Broderic Ho: But.
+[33:01] Sorin Adam Matei: All right, good, good.
+[33:04] Gavin Broderic Ho: Yeah, I would say just book the meeting for next Friday. We could see where I'm at then, and then probably another meeting the week following, but...
+[33:17] Gavin Broderic Ho: I don't know, it's kind of crazy seeing how far this has gone since the very beginning.
+[33:26] Sorin Adam Matei: All right, very good, Gavin. This is awesome. Thank you so very much.
+[33:30] Gavin Broderic Ho: Yeah, no, thank you guys. This has been this has been really cool seeing how this has been evolving, being able to see you guys write the book and everything. That's really cool.
+[33:43] Sorin Adam Matei: Yeah, yeah, yeah, and our chapter for the book is coming along fine, so we'll be done with that that soon.
+[33:48] Gavin Broderic Ho: Mhm.
+[33:51] Gavin Broderic Ho: Okay, awesome.
+[33:53] Sorin Adam Matei: All right, good. I'll send you a summary of the conversation and we'll talk. All right? Enjoy. Enjoy the weekend. Bye.
+[33:59] Gavin Broderic Ho: All right, sounds good. Thank you.
+[34:02] Gavin Broderic Ho: Yeah, bye.

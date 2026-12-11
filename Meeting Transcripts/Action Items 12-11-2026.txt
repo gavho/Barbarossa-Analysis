@@ -1,0 +1,62 @@
+ACTION ITEMS - Gavin / Sorin meeting, 12-11-2026
+Source: Meeting Transcripts/12-11-2026.txt (complete, 34:06)
+
+GOAL: for the chapter (Ch 9, Arranging Operations), design an analytic procedure that tests whether the Germans got
+five things right in TYPHOON: simultaneity, timing, tempo, phasing, depth (0:03-0:19).
+Window: 28 Sep - 13 Oct 1941 (Rob stops Typhoon on 13 Oct; Sorin would have preferred mid-Nov, but works with it).
+Build it quick and dirty on Typhoon first; once the code is right, rerun it unchanged on SMOLENSK (better data).
+
+NEXT MEETING: Friday 18 Dec, around 1-2 PM (Sorin to put it on the calendar). Review the Typhoon results there.
+No hard deadline: Sorin said not to stress about the 25th ("we have time"). Send updates by email as pieces land.
+
+=====================================================================
+A. ACTION ITEMS
+=====================================================================
+
+1. [GAVIN] SIMULTANEITY: "ISO lines" of time (2:20-11:27)
+   - Draw lines connecting all divisions' positions every N days (like contour lines, but for time) and see whether
+     they cut across evenly or break up (who leads, who trails).
+   - Try 3, 4 and 5 day intervals; keep the one that looks most convincing. Sorin leans to 4 or 5 (3 gives too
+     many lines, and the late-period data is thin).
+   - Sorin's observation for the text: the four groups run too parallel, "four trains" with no pincer movement.
+   - Do NOT interpolate missing positions; use whatever data exists (4:49).
+
+2. [GAVIN] SIMULTANEITY: balance of forces (5:35-6:53, 10:59)
+   - Simple table + bar chart: how many divisions in each of the 5 axes of advance, overall (not per interval).
+   - Gavin: it's already in the app; snip it out.
+
+3. [GAVIN] SIMULTANEITY: flow chart on the same intervals (7:16-8:24)
+   - Start from the initial groupings (seeds) and show every N days how units switched groups. No need to redo the
+     order of battle.
+
+4. [GAVIN] TIMING: the day of greatest concentration (11:53-13:30)
+   - Find the day/interval when dispersion of all units was smallest; Sorin will argue that is when they should
+     have struck. (Gavin's caveat: concentration may mean units stuck in combat; Sorin assumes a war of movement.)
+   - Compare with the posture chart that peaks on 6 Oct.
+
+5. [GAVIN] NORMALIZE the total posture chart (13:43-14:06)
+   - The division count drops toward the end (72 -> ~29 some days), a major confound.
+   - Note: the centre-of-mass ellipses are unusable for Typhoon for the same reason (southern divisions missing).
+
+6. [GAVIN] TEMPO: define speed classes with real natural breaks (16:56-19:12)
+   - 4 Jenks bins on km/day: fastest, fast, slower, slowest. Check how the current vector-path colours are binned.
+   - Ratio: days at the fastest speed / all days, per segment, to say which segments moved fastest.
+   - Plus simple bar charts: average speed and segment length per segment.
+
+7. [GAVIN] DEPTH: projection to 5 December (21:53-26:29)
+   - Extend each path on its general bearing at its own average speed from 13 Oct to 5 Dec (no change of
+     direction: there is no data), cut into segments of the same interval as the ISO lines (e.g. 4 days),
+     connected with lines. Answers: how far would they have gotten if nothing changed?
+
+8. [GAVIN] Figure style from now on (24:55-25:54)
+   - Black on white over a topo basemap, greys; separate mainly the green (fast) from the red (slow).
+     It's about the numbers, not visual inspection.
+
+9. [GAVIN] Then SMOLENSK, same analysis (27:01-29:54)
+   - Same code, but 2-week intervals for ISO lines and depth (Jul-Aug, about 2 months).
+   - Project to 5 December too: how far would they have gotten without the August stop and the turn south/north?
+
+10. [SORIN] Ask Rob what he means by PHASING (21:19). Depth proper (beyond enemy defenses) would need Soviet
+    positions, which we don't have, hence the projection.
+
+11. [SORIN] Book the 18 Dec meeting; send his summary of this conversation.
