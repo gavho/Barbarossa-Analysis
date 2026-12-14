@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { ResponsiveContainer, Sankey, Tooltip } from "recharts";
 import type { Point } from "geojson";
 import { Segmented } from "@/ui/Segmented";
 import { FORMATION_COLORS } from "@/config/presets";
@@ -9,6 +8,7 @@ import { mapRef } from "@/map/MapView";
 import { set, setStyle, showOnly, styleOf, useStore } from "@/state/store";
 import { Help } from "@/ui/Help";
 import { cn } from "@/lib/utils";
+import { Flow, type FlowNode } from "./Flow";
 import { color, separation, Swatch } from "./Phases";
 
 const LAYERS = ["checklines", "checkpaths", "checkdots"] as const;
@@ -17,10 +17,8 @@ const northFirst = (a: CheckGroup, b: CheckGroup) => b.lonlat[1] - a.lonlat[1];
 /** "Start" is the 22 June line-up before phase 1; everything else is a phase line. */
 const lineName = (L: string) => (L === "Start" ? "Start" : `Phase ${L}`);
 const UNITS = [...Object.keys(FORMATION_COLORS), "other"];
-/** A block's divisions per greater unit, in legend order. */
-const parts = (counts: Record<string, number>) => UNITS.filter((u) => counts[u]).map((u) => [u, counts[u]] as [string, number]);
-
-interface FlowNode { name: string; fill: string; parts: [string, number][] }
+/** A block's divisions per greater unit, in legend order and colour. */
+const parts = (counts: Record<string, number>) => UNITS.filter((u) => counts[u]).map((u) => [FORMATION_COLORS[u] ?? STOPPED, counts[u]] as [string, number]);
 
 /** Columns = phase lines, blocks = groups north to south, plus a grey "did not reach" block per phase.
  * Bands are split by formation (one colour per greater unit), so the structure is the battle and the colour is who fought in it. */
@@ -47,31 +45,6 @@ function flowData() {
   })));
   return { nodes, links };
 }
-
-interface NodeProps { x: number; y: number; width: number; height: number; payload: FlowNode & { value: number } }
-/** A block split by greater unit (the colours of the bands leaving it), with its group's map colour as a strip on the left. */
-const FlowBlock = ({ x, y, width, height, payload }: NodeProps) => {
-  const total = payload.parts.reduce((n, [, k]) => n + k, 0) || 1;
-  let top = y;
-  return (
-    <g>
-      <rect x={x} y={y} width={2.5} height={height} fill={payload.fill} />
-      {payload.parts.map(([unit, k]) => {
-        const h = (k / total) * height, r = <rect key={unit} x={x + 3} y={top} width={width - 3} height={h} fill={FORMATION_COLORS[unit] ?? STOPPED} />;
-        top += h;
-        return r;
-      })}
-      {height >= 11 && <text x={x + width + 3} y={y + height / 2 + 3.5} fontSize={10} fill="var(--foreground)">{payload.value}</text>}
-    </g>
-  );
-};
-
-interface LinkProps { sourceX: number; targetX: number; sourceY: number; targetY: number; sourceControlX: number; targetControlX: number;
-  linkWidth: number; payload: { fill: string } }
-const FlowBand = ({ sourceX, targetX, sourceY, targetY, sourceControlX, targetControlX, linkWidth, payload }: LinkProps) => (
-  <path d={`M${sourceX},${sourceY} C${sourceControlX},${sourceY} ${targetControlX},${targetY} ${targetX},${targetY}`}
-    fill="none" stroke={payload.fill} strokeOpacity={0.55} strokeWidth={Math.max(1, linkWidth)} />
-);
 
 /** Who crossed each AGS phase line together, where and when; how the groups carried on, divided or stopped. */
 export function Checkpoints() {
@@ -112,13 +85,7 @@ export function Checkpoints() {
 
       <section className="frame p-2" aria-label="Flow between phase lines">
         <h4 className="mb-1 flex items-center gap-1.5 text-[12px]">How the groups carried on from phase to phase <Help id="flowChart" /></h4>
-        <ResponsiveContainer width="100%" height={230}>
-          <Sankey data={flow} sort={false} align="left" nodePadding={12} nodeWidth={9} iterations={0}
-            margin={{ top: 4, right: 18, bottom: 4, left: 2 }} node={FlowBlock as never} link={FlowBand as never}>
-            <Tooltip contentStyle={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 4, fontSize: 11, color: "var(--foreground)" }}
-              itemStyle={{ color: "var(--foreground)" }} />
-          </Sankey>
-        </ResponsiveContainer>
+        <Flow {...flow} />
         <div className="flex justify-between pr-4 font-mono text-[10px] text-muted-foreground">
           {PHASE_CHECKS.lines.map((L) => <span key={L}>{lineName(L)}</span>)}
         </div>

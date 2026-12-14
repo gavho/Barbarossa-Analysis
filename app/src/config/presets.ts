@@ -5,6 +5,7 @@ export type Mode = "instant" | "progressive";
 export type LayerKind = "circle" | "line" | "fill" | "heatmap";
 export type LayerId =
   | "areas" | "ellipses" | "heat" | "geo" | "dv" | "geovec" | "dvvec" | "phaseavg" | "phasepieces" | "checklines" | "checkpaths" | "checkdots" | "spreadsurface" | "spreadgroups" | "breakdots" | "jenksdots" | "jenkslines" | "divspans" | "divdots" | "matchplan" | "matchreal" | "paths" | "points"
+  | "isopaths" | "isolines" | "isodots" | "tempopaths" | "depthpaths" | "depthlines" | "depthdots"
   | "plan_phase" | "plan_advance" | "plan_pocket" | "plan_alt";
 
 /** How the timeline filters a layer: by mode (day), always one day (exact), a start..end span, started-by, or not at all. */
@@ -92,16 +93,35 @@ export const PHASE_LAYERS: LayerDef[] = [
     fields: ["division", "phase", "date", "group", "km", "formation"] },
 ];
 
+/** The five tests of the operation (Ch. 9) and the map layers each owns. All are built; only those in SHOWN_METRICS
+ * appear in the app, so showing another means adding its name there. */
+export type Metric = "simultaneity" | "timing" | "tempo" | "phasing" | "depth";
+export const SHOWN_METRICS: Metric[] = ["simultaneity", "tempo"];
+export const METRIC_MAP: Record<Metric, LayerId[]> = {
+  simultaneity: ["isopaths", "isolines", "isodots"], timing: [], tempo: ["tempopaths"], phasing: [], depth: ["depthpaths", "depthlines", "depthdots"],
+};
+export const hasMetrics = (page: PageId) => page === "typhoon" || page === "smolensk";
+const METRIC_LAYERS: LayerDef[] = [
+  { id: "tempopaths", title: "Tempo · Group Paths by Speed", kind: "line", time: "none", cluster: "dv", fields: ["Cluster_ID", "date", "km_day", "speed", "averaged"] },
+  { id: "isopaths", title: "Simultaneity · Group Tracks", kind: "line", time: "none", cluster: "dv", fields: ["Cluster_ID"] },
+  { id: "isolines", title: "Simultaneity · Lines of Equal Time", kind: "line", time: "none", cluster: "none", fields: ["date", "gap_km"] },
+  { id: "isodots", title: "Simultaneity · Group Positions", kind: "circle", time: "none", cluster: "dv", fields: ["Cluster_ID", "date", "km", "divisions_seen", "divisions"] },
+  { id: "depthpaths", title: "Depth · Projected Advance", kind: "line", time: "none", cluster: "dv", fields: ["Cluster_ID", "basis", "km"] },
+  { id: "depthlines", title: "Depth · Projected Lines of Equal Time", kind: "line", time: "none", cluster: "none", fields: ["date"] },
+  { id: "depthdots", title: "Depth · Projected End Points", kind: "circle", time: "none", cluster: "dv", fields: ["Cluster_ID", "date", "basis", "km"] },
+];
+const SHOWN_LAYERS = METRIC_LAYERS.filter((d) => SHOWN_METRICS.some((m) => METRIC_MAP[m].includes(d.id)));
+
 /** Which tab of the left bar a layer is listed under. */
 export type LayerGroup = "units" | "clusters" | "phases" | "plan";
 export const groupOf = (id: string): LayerGroup =>
-  id === "dv" || id === "geo" || id.endsWith("vec") ? "clusters"
+  id === "dv" || id === "geo" || id.endsWith("vec") || id.startsWith("iso") || id === "tempopaths" || id.startsWith("depth") ? "clusters"
     : id.startsWith("plan_") || id.startsWith("match") ? "plan"
     : id.startsWith("phase") || id.startsWith("check") || id.startsWith("spread") || id.startsWith("jenks") || id.startsWith("div") || id === "breakdots" ? "phases" : "units";
 
 export const layersFor = (page: PageId, plan: boolean): LayerDef[] =>
   page === "home" ? HOME_LAYERS
-    : [...REGION_LAYERS, ...(page === "frontier" ? PHASE_LAYERS : []), ...(page === "frontier" && plan ? PLAN_LAYERS : [])];
+    : [...REGION_LAYERS, ...(page === "frontier" ? PHASE_LAYERS : []), ...(hasMetrics(page) ? SHOWN_LAYERS : []), ...(page === "frontier" && plan ? PLAN_LAYERS : [])];
 
 export const BRANCH_COLORS: Category[] = [
   { value: "Armored", color: "#B55454" },
@@ -142,6 +162,8 @@ export const POSTURE_COLORS: Record<string, string> = {
 export const SPEED_RAMP: [number, string][] = [
   [45, "#D7191C"], [61, "#FDAE61"], [77, "#FFFFBF"], [94, "#A6D96A"], [110, "#1A9641"],
 ];
+/** Tempo classes, slow to fast: the ends of the speed ramp. */
+export const SPEED_CLASS_COLORS: Record<string, string> = { slowest: "#D7191C", slower: "#FDAE61", fast: "#A6D96A", fastest: "#1A9641" };
 export const HEAT_RAMP: [number, string][] = [
   [0, "rgba(0,34,200,0)"], [0.1, "#0022c8"], [0.3, "#2b1ca7"], [0.5, "#7a1fa2"], [0.7, "#d1205f"], [0.85, "#ff7a00"], [1, "#ffef3a"],
 ];
@@ -217,6 +239,20 @@ export function preset(page: PageId, mode: Mode, id: LayerId): LayerStyle {
         categories: Object.entries(FORMATION_COLORS).map(([value, color]) => ({ value, color })) }; // grey = other
     case "jenkslines":
       return { ...base, color: "#7d8899", size: [2, 2], dash: true }; // mid grey-blue: visible on light and dark basemaps
+    case "tempopaths":
+      return { ...base, colorMode: "category", colorField: "speed", size: [5, 5], categories: Object.entries(SPEED_CLASS_COLORS).map(([value, color]) => ({ value, color })) };
+    case "isopaths":
+      return { ...base, opacity: 0.7, colorMode: "category", colorField: "Cluster_ID", categories: CLUSTER_COLORS, size: [2.5, 2.5] };
+    case "isolines":
+      return { ...base, color: "#7d8899", size: [2, 2], labels: true, dash: true }; // visible on light and dark basemaps
+    case "isodots":
+      return { ...base, colorMode: "category", colorField: "Cluster_ID", categories: CLUSTER_COLORS, size: [5, 5], outline: "rgba(0,0,0,0.7)" };
+    case "depthpaths":
+      return { ...base, colorMode: "category", colorField: "Cluster_ID", categories: CLUSTER_COLORS, size: [3, 3] };
+    case "depthlines":
+      return { ...base, opacity: 0.8, color: "#7d8899", size: [1.2, 1.2], labels: true, dash: true };
+    case "depthdots":
+      return { ...base, colorMode: "category", colorField: "Cluster_ID", categories: CLUSTER_COLORS, size: [5, 5], outline: "rgba(0,0,0,0.7)" };
     case "spreadsurface":
       return { ...base, opacity: 0.45, colorMode: "ramp", colorField: "level", ramp: [[0.35, "#5d6f88"], [1, "#9aae5a"], [2, "#e0b52b"], [4, "#ffe27a"]],
         outline: "rgba(0,0,0,0)" };
@@ -225,6 +261,16 @@ export function preset(page: PageId, mode: Mode, id: LayerId): LayerStyle {
     case "plan_pocket":
       return { ...base, visible: true, color: "#1c1c1c", size: [2.5, 2.5], dash: true };
   }
+}
+
+/** Paper figures: black on greyscale topo. Speed reads by tone and width, dark and thick = fast. Other layers are untouched. */
+const PAPER_SPEED: Category[] = [{ value: "slowest", color: "#b8b8b8" }, { value: "slower", color: "#8a8a8a" }, { value: "fast", color: "#3d3d3d" }, { value: "fastest", color: "#000000" }];
+export function paperStyle(id: LayerId, st: LayerStyle): LayerStyle {
+  if (id === "tempopaths") return { ...st, categories: PAPER_SPEED, sizeField: "rank", sizeDomain: [0, 3], size: [3, 8] };
+  if (id === "isodots" || id === "depthdots") return { ...st, colorMode: "single", color: "#ffffff", outline: "#000000", labels: true };
+  if (id === "isolines" || id === "depthlines") return { ...st, color: "#4a4a4a" };
+  if (id === "isopaths" || id === "depthpaths") return { ...st, colorMode: "single", color: "#000000", opacity: 1 };
+  return st;
 }
 
 /** Styles are stored per page and mode so Instant and Progressive keep their own symbology. */

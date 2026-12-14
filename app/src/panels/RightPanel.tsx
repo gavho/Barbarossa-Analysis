@@ -1,5 +1,6 @@
-import { BarChart3, CalendarDays, GitBranch, Info, Network, Route, Spline, Table2, Users } from "lucide-react";
-import { get, set, showDefaults, useStore, type RightTab } from "@/state/store";
+import { BarChart3, CalendarDays, Gauge, GitBranch, Info, Network, Route, Spline, Table2, Users } from "lucide-react";
+import { get, set, setPaper, showDefaults, useStore, type RightTab } from "@/state/store";
+import { hasMetrics } from "@/config/presets";
 import { FluidTabs, type TabItem } from "@/ui/FluidTabs";
 import { AttrTable } from "./AttrTable";
 import { Charts } from "./Charts";
@@ -10,9 +11,10 @@ import { PlanVsActual } from "./PlanVsActual";
 import { Vectors } from "./Vectors";
 import { Phases } from "./Phases";
 import { Groups } from "./Groups";
+import { Metrics } from "./Metrics";
 
 /** Tabs whose map layers belong to them alone (see showOnly). */
-const ANALYSIS: RightTab[] = ["vectors", "phases", "groups"];
+const ANALYSIS: RightTab[] = ["vectors", "phases", "groups", "metrics"];
 
 export function RightPanel() {
   const page = useStore((s) => s.page);
@@ -31,13 +33,14 @@ export function RightPanel() {
       { id: "phases" as const, label: "Phases", icon: <GitBranch size={15} /> },
       { id: "groups" as const, label: "Groups", icon: <Users size={15} /> },
     ] : []),
+    ...(hasMetrics(page) ? [{ id: "metrics" as const, label: "Metrics", icon: <Gauge size={15} /> }] : []),
   ];
   const active = tabs.some((t) => t.id === tab) ? tab : "charts";
 
   return (
     <div className="flex h-full flex-col gap-2 p-3">
       <FluidTabs tabs={tabs} active={active} onChange={(t) => {
-        if (ANALYSIS.includes(get().rightTab) && t !== get().rightTab) showDefaults(); // an analysis view's layers leave with it
+        if (ANALYSIS.includes(get().rightTab) && t !== get().rightTab) { showDefaults(); setPaper(false); } // an analysis view's layers leave with it
         set({ rightTab: t });
       }} />
       <div className={active === "table" ? "min-h-0 flex-1" : "scroll-thin min-h-0 flex-1 overflow-x-hidden overflow-y-auto pr-1"}>
@@ -50,6 +53,7 @@ export function RightPanel() {
         {active === "vectors" && <Vectors />}
         {active === "phases" && <Phases />}
         {active === "groups" && <Groups />}
+        {active === "metrics" && <Metrics />}
       </div>
     </div>
   );

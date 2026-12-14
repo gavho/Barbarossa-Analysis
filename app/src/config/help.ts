@@ -257,4 +257,47 @@ export const HELP: Record<string, { title: string; body: string }> = {
     title: "Reach distance",
     body: "How far short of a phase line a unit can be and still count as having reached it. The default, 20 km, matches the mapping-error band: the hand-drawn lines (±5–10 km), georeferencing (3–4 km inland) and the ~17 km position merging mean a unit closer than that cannot be told apart from one on the line. Set 0 to count only units past the line; move it to see how sensitive the dates are.",
   },
+  isolines: {
+    title: "Lines of equal time",
+    body: "Each line joins where the groups stood on the same day, like a contour line with days instead of height. The last line is the last day of the period, so its step can be shorter than the others. A straight line across the fronts means they advanced together; a bend shows who led and who trailed. A group's position is the mean of its divisions drawn that day, shown only when at least half of them were; nothing is interpolated. Km advanced is the mean distance those divisions had moved from their own first position, measured along the general axis (the mean first-to-last movement of all grouped divisions). Gap = leader minus trailer.",
+  },
+  isodots: { title: "Group positions", body: "The mean position of a group's divisions on that day. Click one for the date and how many of its divisions were drawn." },
+  isopaths: { title: "Group tracks", body: "Straight lines joining a group's positions on the chosen days. Where a day is missing the line runs on to the next one." },
+  groupFlow: {
+    title: "How divisions changed groups",
+    body: "On each date every division drawn is counted with the group whose position (the dots on the map) it stands nearest to. The positions come from the published groups' own members, so the groups themselves do not change; what changes is which one a division is closest to. Grey = not on that day's map, or its group had under half its divisions drawn; going grey and back is a gap in the maps, not a switch. A switch is counted against the last date the division could be placed. Colour is the group the divisions came from.",
+  },
+  timing: {
+    title: "Day of greatest concentration",
+    body: "Spread is the standard distance: the root mean square distance of the divisions from their common centre. It depends on which divisions are on the map, so it is measured on one fixed set (the divisions drawn on every full day) and only on full days, when every group had at least half its divisions drawn. The other days are greyed and never chosen: there the raw spread is small only because part of the front is missing. 'Whole front' measures around one centre; 'within groups' averages each group's spread around its own.",
+  },
+  postureShare: { title: "Posture, as a share", body: "Division records by posture as a share of all records with a posture that day, so a day with fewer divisions on the map can be compared with a fuller one. The marked day has the largest share attacking among the full days." },
+  phasing: {
+    title: "Candidate phases (provisional)",
+    body: "The full days are split into three consecutive stretches so that the posture shares and the mean group speed vary least within each. Three is an assumption, not a finding. Doctrine ties a change of phase to conditions being met, not to a date, so these are only places to look until the historians define the phases.",
+  },
+  depth: {
+    title: "Projected depth to 5 December",
+    body: "Each group is carried on from its last position along its own overall heading, with no pauses. The far end uses its average speed, which counts every turn its divisions made, so it overstates the ground gained. The near end uses its net advance per day: the straight-line distance really gained, divided by the days. Dashed lines join equal dates at average speed. This shows what the pace implied; it is not a forecast, and it ignores weather, supply and the enemy.",
+  },
+  depthpaths: { title: "Projected advance", body: "From a group's last position to 5 December: first to the point its net advance per day would reach, then on to the point its average speed would reach." },
+  depthlines: { title: "Projected lines of equal time", body: "Where the groups would stand together on later dates at their average speeds, at the same interval as the lines of equal time." },
+  depthdots: { title: "Projected end points", body: "Each group's projected position on 5 December, at net advance (near) and at average speed (far)." },
+  paper: { title: "Paper style", body: "Draws the metric layers in black and grey over a greyscale topographic basemap, for print. Groups are told apart by number instead of colour; on Tempo, darker and thicker means faster. Export the map from the menu to save the figure." },
+  parallel: {
+    title: "Parallel courses",
+    body: "A group's heading is the mean first-to-last movement of its divisions, in degrees clockwise from north. Left or right is how far that lies from the general axis. Similar headings mean parallel advances; northern groups turning right while southern ones turn left means they converged, as in a pincer.",
+  },
+  balance: {
+    title: "Balance of forces",
+    body: "How many divisions belong to each directional-vector group (cluster settings apply). Each division is counted once, whatever its strength. These counts are higher than the division count stored on the published cluster paths (CID_div_total), which does not include every member.",
+  },
+  tempo: {
+    title: "Tempo",
+    body: "A group's speed on a day is the median over its divisions of the straight-line distance between their positions either side of that day, divided by the days between them. A day counts only when at least half the group's divisions have a speed. The median keeps one misplaced or rail-moved division from setting the group's speed. Every group's days are then split together into four classes by Jenks natural breaks. This is not the Speed_km_day colour of the cluster paths in Progressive mode: that field holds one member division's speed, in Web Mercator km.",
+  },
+  tempopaths: { title: "Group paths by speed", body: "The published average path of each group, each dated segment coloured by the group's speed class on that day (see Tempo). Some days have no segment on the published path." },
+  fastShare: { title: "Share of days at the fastest speed", body: "Days a group spent in the fastest class, divided by the days in the whole period. Days averaged over a gap in the maps, and blank days, count in the period but can hide a fast day, so the share is a minimum for groups with faded or blank days." },
+  avgSpeed: { title: "Average speed", body: "The mean of the group's daily speeds over the period (blank days left out), in ground km per day." },
+  pathLength: { title: "Path length", body: "Length of the group's average path as drawn, in ground km. The published Cumulative_Distance_km is in Web Mercator, which stretches distances about 1.7 times at 54°N." },
 };

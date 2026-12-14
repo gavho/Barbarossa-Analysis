@@ -1,13 +1,13 @@
 import { create } from "zustand";
 import type { FC } from "@/data";
 import { EMBEDDED, type Dataset } from "@/data";
-import { layersFor, preset, styleKey, type LayerId, type LayerStyle, type Mode } from "@/config/presets";
+import { hasMetrics, layersFor, paperStyle, preset, styleKey, type LayerId, type LayerStyle, type Metric, type Mode } from "@/config/presets";
 import { timeWindow, type PageId, type RegionId } from "@/config/regions";
 import type { Filters } from "@/map/expressions";
 import type { ClusterSettings } from "@/lib/cluster";
 
 export type Theme = "tactical" | "period";
-export type RightTab = "charts" | "table" | "info" | "days" | "plan" | "oob" | "vectors" | "phases" | "groups";
+export type RightTab = "charts" | "table" | "info" | "days" | "plan" | "oob" | "vectors" | "phases" | "groups" | "metrics";
 export interface PhaseView { method: "DV" | "GEO"; stretch: string } // stretch "all" or a name like "1-2"
 export type LineKind = "phase" | "advance";
 
@@ -54,6 +54,9 @@ export interface State {
   drawing: { kind: LineKind; id: string } | null; // map clicks add points to this line
   drawCursor: number[] | null; // the pointer while drawing, for the dashed segment from the last point
   groupsSection: "crossing" | "local"; // which Groups-tab view owns the map
+  metric: Metric; // which Metrics-tab view owns the map
+  isoDays: number; // Typhoon: days between the lines of equal time (Smolensk is fixed, see everyOf)
+  paper: string | null; // paper-figure style on; holds the basemap to go back to
   clusters: Partial<Record<RegionId, ClusterSettings>>; // live cluster settings per theatre; missing = published
   layerTab: string; // left bar: units / clusters / phases / plan / mine
   planFocus: string | null; // planned line shown alone on the map, or all
@@ -93,6 +96,9 @@ export const initialState: State = {
   drawing: null,
   drawCursor: null,
   groupsSection: "crossing",
+  metric: "simultaneity",
+  isoDays: 4,
+  paper: null,
   clusters: {},
   layerTab: "units",
   planFocus: null,
@@ -106,6 +112,15 @@ export const get = useStore.getState;
 
 export function styleOf(s: Pick<State, "page" | "mode" | "styles">, id: LayerId): LayerStyle {
   return s.styles[styleKey(s.page, s.mode, id)] ?? preset(s.page, s.mode, id);
+}
+
+/** The style as drawn on the map and in exports: the paper look over the chosen one. */
+export const drawnStyle = (s: State, id: LayerId) => (s.paper === null ? styleOf(s, id) : paperStyle(id, styleOf(s, id)));
+/** Black on greyscale topo for the paper; turning it off brings the earlier basemap back. */
+export function setPaper(on: boolean) {
+  const s = get();
+  if (on === (s.paper !== null)) return;
+  set(on ? { paper: s.basemap, basemap: "topo" } : { paper: null, basemap: s.paper! });
 }
 
 export function setStyle(id: LayerId, patch: Partial<LayerStyle>) {
@@ -139,6 +154,7 @@ export function resetStyle(id?: LayerId) {
 }
 
 export function goTo(page: PageId) {
+  if (!hasMetrics(page)) setPaper(false); // its switch is only on the Metrics tab
   const s = get();
   const { start, end } = timeWindow(page);
   const date = s.date < start || s.date > end ? start : s.date;

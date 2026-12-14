@@ -4,7 +4,7 @@ import { region, HOME } from "@/config/regions";
 import { mapRef } from "@/map/MapView";
 import { visibleFeatures } from "@/lib/query";
 import { fmtDate } from "@/lib/dates";
-import { get, styleOf, toast } from "@/state/store";
+import { drawnStyle, get, toast } from "@/state/store";
 
 const cssVar = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
@@ -65,7 +65,7 @@ export async function renderMapImage(scale = 2): Promise<HTMLCanvasElement> {
   y += 18 * scale;
   g.font = `${11 * scale}px Inter, sans-serif`;
   for (const def of layersFor(s.page, s.showPlan).slice().reverse()) {
-    const st = styleOf(s, def.id);
+    const st = drawnStyle(s, def.id);
     if (!st.visible) continue;
     g.fillStyle = ink;
     g.font = `600 ${11 * scale}px Inter, sans-serif`;

@@ -14,7 +14,7 @@ A. ACTION ITEMS
 =====================================================================
 
 1. [GAVIN] SIMULTANEITY: "ISO lines" of time (2:20-11:27)
-   - Draw lines connecting all divisions' positions every N days (like contour lines, but for time) and see whether
+   - Draw lines connecting the groups' positions (the dots on the group paths) every N days (like contour lines, but for time) and see whether
      they cut across evenly or break up (who leads, who trails).
    - Try 3, 4 and 5 day intervals; keep the one that looks most convincing. Sorin leans to 4 or 5 (3 gives too
      many lines, and the late-period data is thin).
