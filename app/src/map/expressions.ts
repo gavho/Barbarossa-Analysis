@@ -21,6 +21,13 @@ export function colorExpr(s: LayerStyle): Expr | string {
   return s.color;
 }
 
+/** The colour a two-ended ramp gives at `t`, for legends outside the map. */
+export function rampAt(s: LayerStyle, t: number): string {
+  if (s.colorMode !== "ramp" || !s.ramp?.length) return s.color;
+  const i = Math.max(1, s.ramp.findIndex(([v]) => v >= t)), [v0, a] = s.ramp[i - 1], [v1, b] = s.ramp[i] ?? s.ramp[i - 1];
+  return `color-mix(in srgb, ${b} ${v1 === v0 ? 100 : Math.round(((t - v0) / (v1 - v0)) * 100)}%, ${a})`;
+}
+
 /** Size by field (radius for circles, width for lines); the circle variant also grows with zoom. */
 export function sizeExpr(s: LayerStyle, kind: "circle" | "line"): Expr | number {
   const [lo, hi] = s.size;

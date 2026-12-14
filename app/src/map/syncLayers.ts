@@ -121,7 +121,8 @@ function specs(def: LayerDef, st: LayerStyle, s: State, src: string): LayerSpeci
         "line-color": colorExpr(st) as never,
         "line-width": ["*", ["case", SELECTED, 2, 1], sizeExpr(st, "line"), widthScale] as never,
         "line-opacity": st.opacity,
-        ...(st.dash ? { "line-dasharray": [3, 2] } : {}),
+        ...(st.dash ? { "line-dasharray": [3, 2] }
+          : def.id === "isolines" ? { "line-dasharray": ["case", ["get", "partial"], ["literal", [2, 2]], ["literal", [1, 0]]] as never } : {}), // dashed = a group is missing
       } });
       break;
     case "fill":
@@ -141,9 +142,9 @@ function specs(def: LayerDef, st: LayerStyle, s: State, src: string): LayerSpeci
   const label = labelText(def.id);
   if (label && st.labels !== false && (st.labels || def.id === "areas")) {
     out.push({ ...base, id: `${def.id}-labels`, type: "symbol",
-      layout: { ...layout, "symbol-placement": def.kind === "circle" || def.id === "spreadgroups" ? "point" : def.id === "divspans" || def.id === "isolines" || def.id === "depthlines" ? "line-center" : "line", "text-field": label as never, "text-font": FONT, "text-size": 11, "text-letter-spacing": 0.05,
+      layout: { ...layout, "symbol-placement": def.kind === "circle" || def.id === "spreadgroups" || def.id === "isolines" ? "point" : def.id === "divspans" || def.id === "depthlines" ? "line-center" : "line", "text-field": label as never, "text-font": FONT, "text-size": 11, "text-letter-spacing": 0.05,
         ...(def.id.endsWith("vec") || def.id === "phaseavg" || def.id === "checkpaths" || def.id === "matchreal" ? { "text-size": 22, "symbol-spacing": 70, "text-keep-upright": false, "text-allow-overlap": true } : {}),
-        ...(def.id === "isolines" ? { "text-size": 13, "text-allow-overlap": true, "text-offset": ["match", ["%", ["id"], 3], 0, ["literal", [-8, 0]], 1, ["literal", [0, 0]], ["literal", [8, 0]]] as never } : {}), // staggered: the lines run side by side
+        ...(def.id === "isolines" ? { "text-size": 13, "text-allow-overlap": true, "text-radial-offset": 0.6, "text-variable-anchor": ["right", "bottom", "left", "bottom-left", "top"] } : {}), // upright at the northern end (the first point), on whichever side is free
         ...(def.kind === "circle" ? { "text-offset": [0.9, 0.9], "text-allow-overlap": true } : {}) },
       paint: s.paper !== null ? { "text-color": "#000000", "text-halo-color": "#ffffff", "text-halo-width": 1.8 } : { "text-color": cssVar("--foreground"), "text-halo-color": cssVar("--background"), "text-halo-width": 1.5 } });
   }

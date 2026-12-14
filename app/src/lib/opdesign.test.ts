@@ -21,6 +21,10 @@ describe("operational design", () => {
     expect(s.rows.map((r) => r.date)).toEqual(["1941-10-01", "1941-10-04", "1941-10-05"]); // the last day always closes the period
     expect([s.rows[1].lead, s.rows[1].trail]).toEqual([7, 3]);
     expect(s.rows[1].gap!).toBeCloseTo(40, 0);
+    expect(s.lines.features[0].properties).toMatchObject({ progress: 0, partial: false });
+    const typhoon = simultaneity(EMBEDDED.regions.typhoon.points, "1941-09-28", "1941-10-13", 4).lines.features;
+    expect(typhoon.filter((f) => f.properties!.partial).map((f) => f.properties!.date)).toEqual(["1941-10-10"]); // the only dashed line
+    expect(typhoon[typhoon.length - 1].properties!.progress).toBe(1);
   });
 
   it("breaks the line at a group with under half its divisions seen, and invents no position", () => {

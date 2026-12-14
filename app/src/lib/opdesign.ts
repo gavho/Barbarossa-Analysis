@@ -79,7 +79,8 @@ export function simultaneity(points: FC, start: string, end: string, every: numb
   const lines = rows.flatMap((r) => {
     const runs: Pt[][] = [[]];
     for (const c of ids) r.cells[c] ? runs[runs.length - 1].push(r.cells[c]!.at) : runs.push([]);
-    return runs.filter((x) => x.length > 1).map((x) => line(x, { date: r.date, label: label(r.date), gap_km: r.gap === null ? null : Math.round(r.gap) }));
+    return runs.filter((x) => x.length > 1).map((x) => line(x, { date: r.date, label: label(r.date), gap_km: r.gap === null ? null : Math.round(r.gap),
+      progress: daysBetween(start, r.date) / daysBetween(start, end), partial: ids.some((c) => !r.cells[c]) }));
   });
   const dots = rows.flatMap((r) => ids.filter((c) => r.cells[c]).map((c): Feature => ({ type: "Feature", geometry: { type: "Point", coordinates: r.cells[c]!.at },
     properties: { Cluster_ID: c, date: r.date, km: Math.round(r.cells[c]!.km), divisions_seen: r.cells[c]!.seen, divisions: by.get(c)!.length } })));

@@ -5,6 +5,8 @@ import { mapRef } from "@/map/MapView";
 import { visibleFeatures } from "@/lib/query";
 import { fmtDate } from "@/lib/dates";
 import { drawnStyle, get, toast } from "@/state/store";
+import { simultaneityOf } from "@/state/metrics";
+import { rampAt } from "@/map/expressions";
 
 const cssVar = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
@@ -73,6 +75,7 @@ export async function renderMapImage(scale = 2): Promise<HTMLCanvasElement> {
     y += 14 * scale;
     g.font = `${10.5 * scale}px Inter, sans-serif`;
     const rows: [string, string][] =
+      def.id === "isolines" && s.page !== "home" ? simultaneityOf(s, s.page).lines.features.map((f) => [rampAt(st, f.properties!.progress), `${f.properties!.label}${f.properties!.partial ? " (dashed: incomplete)" : ""}`]) :
       st.colorMode === "category" && st.categories ? st.categories.map((c) => [c.color, String(c.value)])
         : st.colorMode === "ramp" && st.ramp ? st.ramp.map(([v, c]) => [c, `${v} ${st.colorField ?? ""}`])
         : def.kind === "heatmap" ? [["#7a1fa2", "Density (weighted by strength)"]]

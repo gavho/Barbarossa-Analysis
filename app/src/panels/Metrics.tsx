@@ -7,9 +7,11 @@ import { pageBounds, timeWindow, type RegionId } from "@/config/regions";
 import { daysBetween, fmtShort } from "@/lib/dates";
 import { isoDates, SPEED_CLASSES, type PostureShare } from "@/lib/opdesign";
 import { cn } from "@/lib/utils";
+import { rampAt } from "@/map/expressions";
 import { mapRef } from "@/map/MapView";
+import { sourceData } from "@/map/syncLayers";
 import { depthOf, everyOf, flowOf, phasingOf, simultaneityOf, tempoOf, timingOf } from "@/state/metrics";
-import { set, setPaper, showDefaults, showOnly, styleOf, useStore, type State } from "@/state/store";
+import { drawnStyle, set, setPaper, showDefaults, showOnly, styleOf, useStore, type State } from "@/state/store";
 import { Help } from "@/ui/Help";
 import { Segmented } from "@/ui/Segmented";
 import { Flow, type FlowNode } from "./Flow";
@@ -24,24 +26,33 @@ export function Metrics() {
   const s = useStore();
   if (s.page === "home" || !hasMetrics(s.page)) return null;
   const layers = METRIC_MAP[s.metric], visible = layers.length > 0 && styleOf(s, layers[0]).visible, View = VIEWS[s.metric];
-  const open = (metric: Metric) => {
-    set({ metric });
-    if (METRIC_MAP[metric].length) showOnly(METRIC_MAP[metric]); else showDefaults();
+  const region = s.page;
+  /** The test's layers alone on the map, zoomed to what they draw. */
+  const show = (metric: Metric) => {
+    const ids = METRIC_MAP[metric];
+    if (!ids.length) return showDefaults();
+    showOnly(ids);
+    const p = ids.flatMap((id) => sourceData(s, id)?.features ?? []).flatMap((f) => (f.geometry.type === "LineString" ? f.geometry.coordinates : []));
+    if (!p.length) return;
+    const xs = p.map((c) => c[0]), ys = p.map((c) => c[1]);
+    mapRef?.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: 70, duration: 800 });
   };
+  const hide = () => { showDefaults(); mapRef?.fitBounds(pageBounds(region), { padding: 30, duration: 800 }); };
+  const open = (metric: Metric) => { set({ metric }); show(metric); };
   const button = (on: boolean) => cn("flex items-center gap-1 rounded-[var(--radius)] border px-2 py-1 text-[12px]", on ? "border-primary bg-primary/15" : "border-border hover:bg-muted");
   return (
     <div className="flex flex-col gap-2.5">
       <Segmented<Metric> size="sm" value={s.metric} onChange={open} items={ITEMS} className="flex-wrap" />
       {layers.length > 0 && (
         <div className="flex items-center gap-1.5">
-          <button onClick={() => (visible ? showDefaults() : showOnly(layers))} aria-pressed={visible} className={button(visible)}>
+          <button onClick={() => (visible ? hide() : show(s.metric))} aria-pressed={visible} className={button(visible)}>
             {visible ? <Eye size={13} /> : <EyeOff size={13} />} {visible ? "On map" : "Show on map"}
           </button>
           <button onClick={() => setPaper(s.paper === null)} aria-pressed={s.paper !== null} className={button(s.paper !== null)}><Printer size={13} /> Paper style</button>
           <Help id="paper" />
         </div>
       )}
-      <View s={s} region={s.page} />
+      <View s={s} region={region} />
     </div>
   );
 }
@@ -75,6 +86,7 @@ function Bars({ rows }: { rows: { cid: number; value: number; text: string }[] }
 function Simultaneity({ s, region }: { s: State; region: RegionId }) {
   const r = simultaneityOf(s, region), worst = r.rows.reduce<(typeof r.rows)[number] | null>((a, x) => (x.gap !== null && x.gap > (a?.gap ?? -1) ? x : a), null);
   const n = r.groups.length, last = r.rows[r.rows.length - 1], step = daysBetween(r.rows[r.rows.length - 2].date, last.date), every = everyOf(s, region);
+  const iso = drawnStyle(s, "isolines"), period = daysBetween(r.rows[0].date, last.date);
   const off = (h: number) => Math.round(((h - r.axis + 540) % 360) - 180);
   return (
     <>
@@ -99,7 +111,7 @@ function Simultaneity({ s, region }: { s: State; region: RegionId }) {
               const seen = r.groups.filter((g) => x.cells[g.cid]).length;
               return (
                 <tr key={x.date} className="border-t border-border">
-                  <th scope="row" className="py-1 text-left font-normal">{fmtShort(x.date)}</th>
+                  <th scope="row" className="py-1 text-left font-normal"><span aria-hidden className="mr-1.5 inline-block w-4 align-middle" style={{ borderTop: `3px ${seen < n ? "dashed" : "solid"} ${rampAt(iso, daysBetween(r.rows[0].date, x.date) / period)}`, boxShadow: s.paper !== null ? "0 0 0 2px #fff" : undefined }} />{fmtShort(x.date)}</th>
                   {r.groups.map((g) => {
                     const c = x.cells[g.cid];
                     return <td key={g.cid} className={cn("py-1 text-right font-mono", x.lead === g.cid && "font-bold text-primary", x.trail === g.cid && "underline")}
@@ -111,7 +123,7 @@ function Simultaneity({ s, region }: { s: State; region: RegionId }) {
             })}
           </tbody>
         </table>
-        <Note>Bold = leading, underlined = trailing. "–" = fewer than half the group's divisions were drawn that day, so it has no position and the line breaks. A gap marked "{n - 2} of {n}" covers only the groups with a position, so it cannot be compared with the full rows.{step < every && <> The last line is the last day of the period, {step} days after the one before.</>}</Note>
+        <Note>The mark beside each date is its line on the map. Bold = leading, underlined = trailing. "–" = fewer than half the group's divisions were drawn that day, so it has no position and the line breaks. A gap marked "{n - 2} of {n}" covers only the groups with a position, so it cannot be compared with the full rows.{step < every && <> The last line is the last day of the period, {step} days after the one before.</>}</Note>
       </Card>
       <GroupFlowCard s={s} region={region} />
       <Card title="Parallel courses" help="parallel">

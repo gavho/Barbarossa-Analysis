@@ -259,7 +259,7 @@ export const HELP: Record<string, { title: string; body: string }> = {
   },
   isolines: {
     title: "Lines of equal time",
-    body: "Each line joins where the groups stood on the same day, like a contour line with days instead of height. The last line is the last day of the period, so its step can be shorter than the others. A straight line across the fronts means they advanced together; a bend shows who led and who trailed. A group's position is the mean of its divisions drawn that day, shown only when at least half of them were; nothing is interpolated. Km advanced is the mean distance those divisions had moved from their own first position, measured along the general axis (the mean first-to-last movement of all grouped divisions). Gap = leader minus trailer.",
+    body: "Each line joins where the groups stood on the same day, like a contour line with days instead of height. The last line is the last day of the period, so its step can be shorter than the others. Later lines are brighter and thicker (darker in the paper style); a dashed line is missing at least one group, so it cannot be compared with the solid ones. A straight line across the fronts means they advanced together; a bend shows who led and who trailed. A group's position is the mean of its divisions drawn that day, shown only when at least half of them were; nothing is interpolated. Km advanced is the mean distance those divisions had moved from their own first position, measured along the general axis (the mean first-to-last movement of all grouped divisions). Gap = leader minus trailer.",
   },
   isodots: { title: "Group positions", body: "The mean position of a group's divisions on that day. Click one for the date and how many of its divisions were drawn." },
   isopaths: { title: "Group tracks", body: "Straight lines joining a group's positions on the chosen days. Where a day is missing the line runs on to the next one." },
@@ -283,7 +283,7 @@ export const HELP: Record<string, { title: string; body: string }> = {
   depthpaths: { title: "Projected advance", body: "From a group's last position to 5 December: first to the point its net advance per day would reach, then on to the point its average speed would reach." },
   depthlines: { title: "Projected lines of equal time", body: "Where the groups would stand together on later dates at their average speeds, at the same interval as the lines of equal time." },
   depthdots: { title: "Projected end points", body: "Each group's projected position on 5 December, at net advance (near) and at average speed (far)." },
-  paper: { title: "Paper style", body: "Draws the metric layers in black and grey over a greyscale topographic basemap, for print. Groups are told apart by number instead of colour; on Tempo, darker and thicker means faster. Export the map from the menu to save the figure." },
+  paper: { title: "Paper style", body: "Draws the metric layers in black and grey over a greyscale topographic basemap, for print. Groups are told apart by number instead of colour; on Simultaneity, darker and thicker means later; on Tempo, faster. Export the map from the menu to save the figure." },
   parallel: {
     title: "Parallel courses",
     body: "A group's heading is the mean first-to-last movement of its divisions, in degrees clockwise from north. Left or right is how far that lies from the general axis. Similar headings mean parallel advances; northern groups turning right while southern ones turn left means they converged, as in a pincer.",

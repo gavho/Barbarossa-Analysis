@@ -242,9 +242,9 @@ export function preset(page: PageId, mode: Mode, id: LayerId): LayerStyle {
     case "tempopaths":
       return { ...base, colorMode: "category", colorField: "speed", size: [5, 5], categories: Object.entries(SPEED_CLASS_COLORS).map(([value, color]) => ({ value, color })) };
     case "isopaths":
-      return { ...base, opacity: 0.7, colorMode: "category", colorField: "Cluster_ID", categories: CLUSTER_COLORS, size: [2.5, 2.5] };
-    case "isolines":
-      return { ...base, color: "#7d8899", size: [2, 2], labels: true, dash: true }; // visible on light and dark basemaps
+      return { ...base, opacity: 0.45, colorMode: "category", colorField: "Cluster_ID", categories: CLUSTER_COLORS, size: [1.5, 1.5] };
+    case "isolines": // one hue no group uses, stronger and thicker with time (progress: 0 = first day, 1 = last)
+      return { ...base, colorMode: "ramp", colorField: "progress", ramp: ISO_RAMP, sizeField: "progress", size: [2, 4.5], labels: true };
     case "isodots":
       return { ...base, colorMode: "category", colorField: "Cluster_ID", categories: CLUSTER_COLORS, size: [5, 5], outline: "rgba(0,0,0,0.7)" };
     case "depthpaths":
@@ -263,13 +263,16 @@ export function preset(page: PageId, mode: Mode, id: LayerId): LayerStyle {
   }
 }
 
+const ISO_RAMP: [number, string][] = [[0, "#7d7580"], [1, "#ff8ae0"]];
 /** Paper figures: black on greyscale topo. Speed reads by tone and width, dark and thick = fast. Other layers are untouched. */
 const PAPER_SPEED: Category[] = [{ value: "slowest", color: "#b8b8b8" }, { value: "slower", color: "#8a8a8a" }, { value: "fast", color: "#3d3d3d" }, { value: "fastest", color: "#000000" }];
 export function paperStyle(id: LayerId, st: LayerStyle): LayerStyle {
   if (id === "tempopaths") return { ...st, categories: PAPER_SPEED, sizeField: "rank", sizeDomain: [0, 3], size: [3, 8] };
   if (id === "isodots" || id === "depthdots") return { ...st, colorMode: "single", color: "#ffffff", outline: "#000000", labels: true };
-  if (id === "isolines" || id === "depthlines") return { ...st, color: "#4a4a4a" };
-  if (id === "isopaths" || id === "depthpaths") return { ...st, colorMode: "single", color: "#000000", opacity: 1 };
+  if (id === "isolines") return { ...st, colorMode: "ramp", colorField: "progress", ramp: [[0, "#a0a0a0"], [1, "#000000"]] };
+  if (id === "depthlines") return { ...st, color: "#4a4a4a" };
+  if (id === "isopaths") return { ...st, colorMode: "single", color: "#000000", opacity: 0.6 };
+  if (id === "depthpaths") return { ...st, colorMode: "single", color: "#000000", opacity: 1 };
   return st;
 }
 
