@@ -163,7 +163,7 @@ footer{font-size:14px;color:var(--soft)}
 
 <section class="band" id="asked" style="border-top:1px solid var(--rule)"><div class="wrap">
   <h2>Every Typhoon request from 11 December is built</h2>
-  <p>Each request from the meeting transcript, checked against the app on 18 December. Normalization, average speed and the natural-break colours were fixed on 16 December; the line numbers and the Timing and Phasing map layers on 18 December.</p>
+  <p>Each request from the meeting transcript, checked against the app on 18 December. Normalization, average speed and the natural breaks were fixed on 16 December; phasing was reworked and Timing and Phasing were given map layers on 17 December; the line numbers followed on 18 December.</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Asked</th><th>When</th><th>Built</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
 </div></section>
 
@@ -171,7 +171,7 @@ footer{font-size:14px;color:var(--soft)}
   <h2>To settle on Friday</h2>
   <ul class="qs">
     <li><b>4 or 5 days</b>The lines use 4 days because 5-day lines land on days with the south missing. Keep 4?</li>
-    <li><b>What phasing means</b>The phases now come from the data, but how coarse a phase should be is open: Smolensk, computed but not shown yet, always takes the most phases allowed.</li>
+    <li><b>What phasing means</b>The phases now come from the data, but how coarse a phase should be is open: Smolensk always takes the most phases allowed.</li>
     <li><b>Half the divisions or no position</b>A group is placed only when half its divisions are on the map. Is that the right bar for the thin maps of 8–12 Oct?</li>
     <li><b>Chapter figures</b>"Paper style" now turns both the map and the panel black and grey. Which charts go in the chapter, and which are the "circle charts"?</li>
     <li><b>Smolensk next</b>Same code with 2-week intervals, including depth to 5 Dec: how far without the August stop?</li>
@@ -196,8 +196,7 @@ footer{font-size:14px;color:var(--soft)}
     ["Depth: same bearing, average speed, 4-day lines to 5 Dec", "22:06–24:45", "Projection with net advance as the lower bound", "ok"],
     ["Black on white, greys, topo basemap", "24:55–25:54", "Paper style for the map and the panel", "ok"],
     ["Lines numbered 1–5 north to south", "email, 17 Dec", "Every Metrics card and map label; cluster ID on hover", "fixed"],
-    ["Every test visible on the map, not only in charts", "18 Dec (ours)", "Timing: daily spread rings; Phasing: paths by phase and lines where each began", "fixed"],
-    ["Smolensk: 2-week lines and depth to 5 Dec", "28:15–29:54", "Lines and tempo shown; the rest after this review", "next"],
+    ["Smolensk: 2-week lines and depth to 5 Dec", "28:15–29:54", "Same code as Typhoon; still being worked on", "next"],
   ];
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const label = { ok: "Built", fixed16: "Fixed 16 Dec", fixed: "Fixed 18 Dec", next: "Next" };

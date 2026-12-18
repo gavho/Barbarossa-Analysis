@@ -69,7 +69,7 @@ These confirm the arithmetic. They do not confirm that a measure is the right re
 - **Phasing (provisional).** Three phases, chosen by the data: 28-30 Sep (11.3 km/day, 9% attacking), 1-7 Oct (16.1 km/day,
   35% attacking), 8-12 Oct (9.0 km/day, 18% attacking, but only about 43 divisions a day on the map). Method below.
 
-## Phasing without complete days (18 December)
+## Phasing without complete days (17 December)
 The first version used only days with all five groups at half strength and always split them in three: 8 days for Typhoon,
 only 4 of 63 for Smolensk, although Smolensk has 46-63 of 85 divisions on the map every day. Groups go missing; the front does
 not. So phasing now reads the front as a whole, and no group has to be present:
