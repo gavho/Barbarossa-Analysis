@@ -4,7 +4,7 @@ import { HEAT_RAMP, layersFor, type LayerDef, type LayerId, type LayerStyle } fr
 import { drawnStyle, styleOf, type State } from "@/state/store";
 import { regionOf } from "@/state/clusters";
 import { breaksOf, linesOf } from "@/state/lines";
-import { classedDvOf, depthOf, simultaneityOf, tempoOf } from "@/state/metrics";
+import { classedDvOf, depthOf, phasingMapOf, simultaneityOf, tempoOf, timingOf } from "@/state/metrics";
 import { TOWNS } from "@/config/towns";
 import { BASEMAPS, FONT } from "./basemaps";
 import { colorExpr, layerFilter, sizeExpr } from "./expressions";
@@ -89,6 +89,10 @@ export function sourceData(s: State, id: LayerId): FC | null {
   if (id === "plan_alt") return ALT_PHASE_LINES;
   if (s.page === "home") return id === "areas" ? s.data.areas : id === "heat" ? s.data.overview : null;
   if (id === "tempopaths") return tempoOf(s, s.page).paths;
+  if (id === "timingrings") return timingOf(s, s.page).rings;
+  if (id === "timingcentres") return timingOf(s, s.page).centres;
+  if (id === "phasepaths") return phasingMapOf(s, s.page).paths;
+  if (id === "phaselines") return phasingMapOf(s, s.page).lines;
   if (id === "isolines" || id === "isodots" || id === "isopaths") return simultaneityOf(s, s.page)[({ isolines: "lines", isodots: "dots", isopaths: "paths" } as const)[id]];
   if (id === "depthpaths" || id === "depthlines" || id === "depthdots") return depthOf(s, s.page)[({ depthpaths: "paths", depthlines: "lines", depthdots: "dots" } as const)[id]];
   if (id === "dv" && s.page === "typhoon") return classedDvOf(s, "typhoon"); // speed classes for the Progressive colours
@@ -143,7 +147,7 @@ function specs(def: LayerDef, st: LayerStyle, s: State, src: string): LayerSpeci
   const label = labelText(def.id);
   if (label && st.labels !== false && (st.labels || def.id === "areas")) {
     out.push({ ...base, id: `${def.id}-labels`, type: "symbol",
-      layout: { ...layout, "symbol-placement": def.kind === "circle" || def.id === "spreadgroups" || def.id === "isolines" ? "point" : def.id === "divspans" || def.id === "depthlines" ? "line-center" : "line", "text-field": label as never, "text-font": FONT, "text-size": 11, "text-letter-spacing": 0.05,
+      layout: { ...layout, "symbol-placement": def.kind === "circle" || def.id === "spreadgroups" || def.id === "isolines" ? "point" : def.id === "divspans" || def.id === "depthlines" || def.id === "phaselines" ? "line-center" : "line", "text-field": label as never, "text-font": FONT, "text-size": 11, "text-letter-spacing": 0.05,
         ...(def.id.endsWith("vec") || def.id === "phaseavg" || def.id === "checkpaths" || def.id === "matchreal" ? { "text-size": 22, "symbol-spacing": 70, "text-keep-upright": false, "text-allow-overlap": true } : {}),
         ...(def.id === "isolines" ? { "text-size": 13, "text-allow-overlap": true, "text-radial-offset": 0.6, "text-variable-anchor": ["right", "bottom", "left", "bottom-left", "top"] } : {}), // upright at the northern end (the first point), on whichever side is free
         ...(def.kind === "circle" ? { "text-offset": [0.9, 0.9], "text-allow-overlap": true } : {}) },
@@ -160,7 +164,7 @@ function labelText(id: LayerId): unknown {
   if (id === "plan_alt") return PHASE_SET === "okh" ? ["concat", "AGS ", ["upcase", ["get", "line_id"]]] : ["upcase", ["get", "name"]];
   if (id === "areas") return ["upcase", ["get", "Region"]];
   if (id === "isodots" || id === "depthdots") return ["to-string", ["get", "line"]]; // only in the paper style, which has no group colours: lines 1–5 north to south
-  if (id === "spreadgroups" || id === "divspans" || id === "isolines" || id === "depthlines") return ["get", "label"];
+  if (id === "spreadgroups" || id === "divspans" || id === "isolines" || id === "depthlines" || id === "timingrings" || id === "phaselines") return ["get", "label"];
   if (id === "dvvec" || id === "geovec" || id === "phaseavg" || id === "checkpaths" || id === "matchreal") return "›"; // arrowheads show the direction of travel
   return null;
 }
@@ -331,6 +335,6 @@ export function syncLayers(map: MLMap, s: State) {
 
 /** Layer ids that respond to clicks, top-most first. */
 export function clickableLayers(map: MLMap): string[] {
-  const ids = ["unit-points", "points", "paths", "isodots", "depthdots", "isolines", "depthlines", "depthpaths", "isopaths", "tempopaths", "matchreal", "matchplan", "jenksdots", "divdots", "divspans", "breakdots", "spreadgroups", "checkdots", "checkpaths", "checklines", "phaseavg", "phasepieces", "dvvec", "geovec", "dv", "geo", "ellipses", "plan_phase", "plan_alt", "plan_advance", "plan_pocket", "areas"];
+  const ids = ["unit-points", "points", "paths", "isodots", "depthdots", "isolines", "depthlines", "depthpaths", "isopaths", "tempopaths", "phaselines", "timingcentres", "timingrings", "phasepaths", "matchreal", "matchplan", "jenksdots", "divdots", "divspans", "breakdots", "spreadgroups", "checkdots", "checkpaths", "checklines", "phaseavg", "phasepieces", "dvvec", "geovec", "dv", "geo", "ellipses", "plan_phase", "plan_alt", "plan_advance", "plan_pocket", "areas"];
   return ids.filter((id) => map.getLayer(id) && map.getLayoutProperty(id, "visibility") !== "none");
 }

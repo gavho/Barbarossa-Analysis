@@ -1,6 +1,6 @@
 import type { FC } from "@/data";
 import { timeWindow, type RegionId } from "@/config/regions";
-import { depth, groupFlow, phasing, simultaneity, tempo, timing } from "@/lib/opdesign";
+import { depth, groupFlow, phasing, phasingMap, simultaneity, tempo, timing } from "@/lib/opdesign";
 import { regionOf } from "./clusters";
 import type { State } from "./store";
 
@@ -39,6 +39,10 @@ export function timingOf(s: In, region: RegionId) {
 export function phasingOf(s: In, region: RegionId) {
   const { points, dv, start, end } = at(s, region);
   return once(points, "phasing", () => phasing(points, dv, start, end));
+}
+export function phasingMapOf(s: In, region: RegionId) {
+  const { points, dv, start, end } = at(s, region);
+  return once(points, "phasingMap", () => phasingMap(points, dv, start, end));
 }
 export function depthOf(s: Iso, region: RegionId) {
   const { points, dv, start, end } = at(s, region), n = everyOf(s, region);

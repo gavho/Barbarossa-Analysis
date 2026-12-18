@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { Feature } from "geojson";
+import type { Feature, LineString, Point as GeoPoint } from "geojson";
 import { EMBEDDED, type FC } from "@/data";
-import { depth, dispersion, groupFlow, isoDates, phasing, simultaneity, splitSeries, step, tempo, timing, travel } from "./opdesign";
+import { depth, dispersion, groupFlow, isoDates, phasing, phasingMap, simultaneity, splitSeries, step, tempo, timing, travel } from "./opdesign";
 
 const E1 = 1 / (111.195 * Math.cos(54 * Math.PI / 180)); // degrees of longitude per km at 54N
 const at = (n: number, cid: number | null, day: number, km: number, lat = 54): Feature => ({ type: "Feature", geometry: { type: "Point", coordinates: [30 + km * E1, lat] },
@@ -87,6 +87,12 @@ describe("operational design", () => {
     expect(day.front).toBeNull();
     expect([t.tightest, t.tightestWithin, t.attackPeak, t.fixed]).toEqual(["1941-10-07", "1941-10-02", "1941-10-06", 65]);
     for (const d of t.days) expect(Object.values(d.shares).reduce((a, b) => a + b, 0)).toBeCloseTo(1, 5);
+    // one ring per comparable day, its radius the day's spread, and only the tightest day flagged
+    expect(t.rings.features).toHaveLength(t.days.filter((d) => d.front !== null).length);
+    expect(t.rings.features.filter((f) => f.properties?.tightest).map((f) => f.properties?.date)).toEqual(["1941-10-07"]);
+    const ring = t.rings.features[0], c = t.centres.features[0].geometry as GeoPoint, edge = (ring.geometry as LineString).coordinates[10];
+    const [x, y] = step(c.coordinates as [number, number], edge as [number, number]);
+    expect(Math.hypot(x, y)).toBeCloseTo(ring.properties?.km, -1);
   });
 
   it("projects the stated distance on the stated bearing", () => {
@@ -102,5 +108,9 @@ describe("operational design", () => {
     expect(splitSeries([[0], [0], [0], [5], [5], [9], [9], [9]], 3)).toEqual([3, 5]);
     const r = EMBEDDED.regions.typhoon;
     expect(phasing(r.points, r.dv, "1941-09-28", "1941-10-13")).toHaveLength(3);
+    const m = phasingMap(r.points, r.dv, "1941-09-28", "1941-10-13");
+    expect(new Set(m.paths.features.map((f) => f.properties?.phase))).toEqual(new Set([0, 1, 2, 3]));
+    expect(m.lines.features.map((f) => f.properties?.date)).toEqual(["1941-09-30", "1941-10-02"]);
+    for (const l of m.lines.features) for (const p of (l.geometry as LineString).coordinates) expect(p.every(Number.isFinite)).toBe(true);
   });
 });

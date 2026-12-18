@@ -5,7 +5,7 @@ export type Mode = "instant" | "progressive";
 export type LayerKind = "circle" | "line" | "fill" | "heatmap";
 export type LayerId =
   | "areas" | "ellipses" | "heat" | "geo" | "dv" | "geovec" | "dvvec" | "phaseavg" | "phasepieces" | "checklines" | "checkpaths" | "checkdots" | "spreadsurface" | "spreadgroups" | "breakdots" | "jenksdots" | "jenkslines" | "divspans" | "divdots" | "matchplan" | "matchreal" | "paths" | "points"
-  | "isopaths" | "isolines" | "isodots" | "tempopaths" | "depthpaths" | "depthlines" | "depthdots"
+  | "isopaths" | "isolines" | "isodots" | "tempopaths" | "timingrings" | "timingcentres" | "phasepaths" | "phaselines" | "depthpaths" | "depthlines" | "depthdots"
   | "plan_phase" | "plan_advance" | "plan_pocket" | "plan_alt";
 
 /** How the timeline filters a layer: by mode (day), always one day (exact), a start..end span, started-by, or not at all. */
@@ -100,7 +100,7 @@ const ALL_METRICS: Metric[] = ["simultaneity", "timing", "tempo", "phasing", "de
 const SHOWN: Partial<Record<PageId, Metric[]>> = { typhoon: ALL_METRICS, smolensk: ["simultaneity", "tempo"] };
 export const SHOWN_METRICS = (page: PageId): Metric[] => SHOWN[page] ?? [];
 export const METRIC_MAP: Record<Metric, LayerId[]> = {
-  simultaneity: ["isopaths", "isolines", "isodots"], timing: [], tempo: ["tempopaths"], phasing: [], depth: ["depthpaths", "depthlines", "depthdots"],
+  simultaneity: ["isopaths", "isolines", "isodots"], timing: ["timingrings", "timingcentres"], tempo: ["tempopaths"], phasing: ["phasepaths", "phaselines"], depth: ["depthpaths", "depthlines", "depthdots"],
 };
 export const hasMetrics = (page: PageId) => SHOWN_METRICS(page).length > 0;
 const METRIC_LAYERS: LayerDef[] = [
@@ -108,6 +108,10 @@ const METRIC_LAYERS: LayerDef[] = [
   { id: "isopaths", title: "Simultaneity · Group Tracks", kind: "line", time: "none", cluster: "dv", fields: ["Cluster_ID"] },
   { id: "isolines", title: "Simultaneity · Lines of Equal Time", kind: "line", time: "none", cluster: "none", fields: ["date", "gap_km"] },
   { id: "isodots", title: "Simultaneity · Group Positions", kind: "circle", time: "none", cluster: "dv", fields: ["line", "Cluster_ID", "date", "km", "divisions_seen", "divisions"] },
+  { id: "timingrings", title: "Timing · Spread of the Divisions by Day", kind: "line", time: "none", cluster: "none", fields: ["date", "km", "tightest"] },
+  { id: "timingcentres", title: "Timing · Centre of the Divisions by Day", kind: "circle", time: "none", cluster: "none", fields: ["date", "km"] },
+  { id: "phasepaths", title: "Phasing · Group Paths by Candidate Phase", kind: "line", time: "none", cluster: "dv", fields: ["Cluster_ID", "date", "phase", "km_day"] },
+  { id: "phaselines", title: "Phasing · Where Each Phase Began", kind: "line", time: "none", cluster: "none", fields: ["phase", "date"] },
   { id: "depthpaths", title: "Depth · Projected Advance", kind: "line", time: "none", cluster: "dv", fields: ["Cluster_ID", "basis", "km"] },
   { id: "depthlines", title: "Depth · Projected Lines of Equal Time", kind: "line", time: "none", cluster: "none", fields: ["date"] },
   { id: "depthdots", title: "Depth · Projected End Points", kind: "circle", time: "none", cluster: "dv", fields: ["line", "Cluster_ID", "date", "basis", "km"] },
@@ -117,7 +121,7 @@ const shownLayers = (page: PageId) => METRIC_LAYERS.filter((d) => SHOWN_METRICS(
 /** Which tab of the left bar a layer is listed under. */
 export type LayerGroup = "units" | "clusters" | "phases" | "plan";
 export const groupOf = (id: string): LayerGroup =>
-  id === "dv" || id === "geo" || id.endsWith("vec") || id.startsWith("iso") || id === "tempopaths" || id.startsWith("depth") ? "clusters"
+  id === "dv" || id === "geo" || id.endsWith("vec") || id.startsWith("iso") || id === "tempopaths" || ["timingrings", "timingcentres", "phasepaths", "phaselines"].includes(id) || id.startsWith("depth") ? "clusters"
     : id.startsWith("plan_") || id.startsWith("match") ? "plan"
     : id.startsWith("phase") || id.startsWith("check") || id.startsWith("spread") || id.startsWith("jenks") || id.startsWith("div") || id === "breakdots" ? "phases" : "units";
 
@@ -247,6 +251,14 @@ export function preset(page: PageId, mode: Mode, id: LayerId): LayerStyle {
       return { ...base, color: "#7d8899", size: [2, 2], dash: true }; // mid grey-blue: visible on light and dark basemaps
     case "tempopaths":
       return { ...base, colorMode: "category", colorField: "speed", size: [5, 5], categories: Object.entries(SPEED_CLASS_COLORS).map(([value, color]) => ({ value, color })) };
+    case "timingrings": // older days dark, later days light, the tightest day thickest
+      return { ...base, colorMode: "ramp", colorField: "progress", ramp: [[0, "#6f7a8a"], [1, "#c9d3e0"]], sizeField: "tightest", sizeDomain: [0, 1], size: [1.3, 4], labels: true };
+    case "timingcentres":
+      return { ...base, colorMode: "ramp", colorField: "progress", ramp: [[0, "#6f7a8a"], [1, "#c9d3e0"]], size: [4, 4], outline: "rgba(0,0,0,0.7)" };
+    case "phasepaths":
+      return { ...base, colorMode: "category", colorField: "phase", size: [5, 5], categories: PHASE_COLORS };
+    case "phaselines":
+      return { ...base, color: "#f2f2f2", size: [2.5, 2.5], labels: true, dash: true };
     case "isopaths":
       return { ...base, opacity: 0.45, colorMode: "category", colorField: "Cluster_ID", categories: CLUSTER_COLORS, size: [1.5, 1.5] };
     case "isolines": // one hue no group uses, stronger and thicker with time (progress: 0 = first day, 1 = last)
@@ -269,6 +281,7 @@ export function preset(page: PageId, mode: Mode, id: LayerId): LayerStyle {
   }
 }
 
+const PHASE_COLORS: Category[] = [{ value: 0, color: "#5c636e" }, { value: 1, color: "#4fa3d9" }, { value: 2, color: "#f2a541" }, { value: 3, color: "#c75dd6" }];
 const ISO_RAMP: [number, string][] = [[0, "#7d7580"], [1, "#ff8ae0"]];
 /** Paper figures: black on greyscale topo. Speed reads by tone and width, dark and thick = fast. Other layers are untouched. */
 const PAPER_SPEED: Category[] = [{ value: "slowest", color: "#b8b8b8" }, { value: "slower", color: "#8a8a8a" }, { value: "fast", color: "#3d3d3d" }, { value: "fastest", color: "#000000" }];
@@ -277,6 +290,9 @@ export function paperStyle(id: LayerId, st: LayerStyle): LayerStyle {
   if (id === "isodots" || id === "depthdots") return { ...st, colorMode: "single", color: "#ffffff", outline: "#000000", labels: true };
   if (id === "isolines") return { ...st, colorMode: "ramp", colorField: "progress", ramp: [[0, "#a0a0a0"], [1, "#000000"]] };
   if (id === "depthlines") return { ...st, color: "#4a4a4a" };
+  if (id === "timingrings" || id === "timingcentres") return { ...st, ramp: [[0, "#bdbdbd"], [1, "#000000"]] };
+  if (id === "phasepaths") return { ...st, categories: [{ value: 0, color: "#d0d0d0" }, { value: 1, color: "#9a9a9a" }, { value: 2, color: "#000000" }, { value: 3, color: "#5a5a5a" }] };
+  if (id === "phaselines") return { ...st, color: "#000000" };
   if (id === "isopaths") return { ...st, colorMode: "single", color: "#000000", opacity: 0.6 };
   if (id === "depthpaths") return { ...st, colorMode: "single", color: "#000000", opacity: 1 };
   return st;

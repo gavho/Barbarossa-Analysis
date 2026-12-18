@@ -85,6 +85,8 @@ These confirm the arithmetic. They do not confirm that a measure is the right re
 
 Groups are numbered as lines 1-5 north to south in the app (1 = group 3, 2 = 0, 3 = 4, 4 = 1, 5 = 2); the cluster ID is on hover.
 
+All five tests now draw on the map with "On map". Timing draws one ring per comparable day, centred on the fixed 65 divisions, with that day's standard distance as its radius; the tightest day (7 Oct) is thickest. Phasing colours each dated path segment by its candidate phase (grey = a day not compared), and draws a line through the groups on each phase's first day (30 Sep, 2 Oct).
+
 ## Open questions
 - Four or five days for Typhoon (Dr. Matei).
 - The meaning of phasing (Dr. Kirchubel). Too few Smolensk days are complete to suggest phases there.

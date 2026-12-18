@@ -129,7 +129,8 @@ export type PostureShare = Record<(typeof POSTURES)[number], number>;
 /** `front` / `within`: standard distance in km of the fixed set, about its own centre / about each group's centre.
  * Null on a day when some group could not be placed. `shares` are of the divisions drawn that day. */
 export interface TimingDay { date: string; drawn: number; raw: number; front: number | null; within: number | null; shares: PostureShare }
-export interface Timing { days: TimingDay[]; fixed: number; divisions: number; tightest: string | null; tightestWithin: string | null; attackPeak: string | null }
+/** `rings`: on each full day, a circle round the fixed set's centre with the day's spread as radius; `centres` their centres. */
+export interface Timing { days: TimingDay[]; fixed: number; divisions: number; tightest: string | null; tightestWithin: string | null; attackPeak: string | null; rings: FC; centres: FC }
 
 /** Root mean square distance from the mean centre, km (the "standard distance" of spatial statistics). */
 export function dispersion(at: Pt[]): number {
@@ -161,7 +162,13 @@ export function timing(points: FC, start: string, end: string): Timing {
   });
   const least = (k: "front" | "within") => days.reduce<TimingDay | null>((a, d) => (d[k] !== null && (!a || d[k]! < a[k]!) ? d : a), null)?.date ?? null;
   const peak = days.filter((d) => full.includes(d.date)).reduce<TimingDay | null>((a, d) => (!a || d.shares.Attack > a.shares.Attack ? d : a), null);
-  return { days, fixed: fixed.length, divisions: ms.length, tightest: least("front"), tightestWithin: least("within"), attackPeak: peak?.date ?? null };
+  const tightest = least("front"), drawn = days.filter((d) => d.front !== null);
+  const props = (d: TimingDay) => ({ date: d.date, km: Math.round(d.front!), tightest: d.date === tightest ? 1 : 0, progress: daysBetween(start, d.date) / daysBetween(start, end),
+    label: `${label(d.date)} · ${Math.round(d.front!)} km` });
+  const middle = (d: TimingDay) => centre(fixed.map((m) => on(m, d.date)!));
+  const rings = fc(drawn.map((d) => line(Array.from({ length: 73 }, (_, i) => travel(middle(d), i * 5, d.front!)), props(d))));
+  const centres = fc(drawn.map((d): Feature => ({ type: "Feature", geometry: { type: "Point", coordinates: middle(d) }, properties: props(d) })));
+  return { days, fixed: fixed.length, divisions: ms.length, tightest, tightestWithin: least("within"), attackPeak: peak?.date ?? null, rings, centres };
 }
 
 // ---------------------------------------------------------------- tempo
@@ -236,6 +243,18 @@ export function phasing(points: FC, dv: FC, start: string, end: string): Phase[]
     return { start: part[0].date, end: part[part.length - 1].date, days: part.length, speed: mean(part.map((r) => r.speed)),
       shares: Object.fromEntries(POSTURES.map((p) => [p, mean(part.map((r) => r.shares[p]))])) as PostureShare };
   });
+}
+
+/** The candidate phases on the map: each dated segment of the group paths tagged with its phase (0 = outside every phase,
+ * a day not compared), and at each later phase's first day a line joining the groups' positions, north to south. */
+export function phasingMap(points: FC, dv: FC, start: string, end: string): { paths: FC; lines: FC } {
+  const phases = phasing(points, dv, start, end), ms = members(points), ids = northToSouth(ms);
+  const phaseOf = (d: string) => phases.findIndex((p) => d >= p.start && d <= p.end) + 1;
+  const paths = tempo(points, dv, start, end).paths.features.map((f) => ({ ...f, properties: { ...f.properties, phase: phaseOf(String(f.properties?.date)) } }));
+  const at = (d: string) => ids.flatMap((c) => { const own = ms.filter((m) => m.cid === c), p = own.flatMap((m) => { const x = on(m, d); return x ? [x] : []; });
+    return placed(p.length, own.length) ? [centre(p)] : []; });
+  const lines = phases.slice(1).map((p, i) => line(at(p.start), { date: p.start, phase: i + 2, label: `Phase ${i + 2} from ${label(p.start)}` }));
+  return { paths: fc(paths), lines: fc(lines.filter((l) => (l.geometry as LineString).coordinates.length > 1)) };
 }
 
 // ---------------------------------------------------------------- depth
