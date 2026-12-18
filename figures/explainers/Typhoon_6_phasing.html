@@ -1,18 +1,33 @@
-<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fig.css"></head><body><div class="page">
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fig.css">
+<style>.chip { transform: translate(-50%, 45%); margin: 0; font-size: 12px; background: #222; border: 1px solid #888; } .chip.up { transform: translate(-50%, -150%); }</style></head><body><div class="page">
 <h1>Phasing (provisional): where did the operation change character?</h1>
 <div class="sub">Operation Typhoon, 28 September to 12 October 1941: every division drawn each day, no group needed</div>
 <div class="row">
-  <div class="pic"><img src="caps/phasing_candidate.png" width="480">
-    <span class="n" style="left:20px;top:123px">1</span>
-    <span class="n" style="left:90px;top:176px">2</span>
-    <span class="n" style="left:60px;top:230px">3</span>
-    <span class="n" style="left:494px;top:258px">4</span></div>
-  <ol style="flex:1;padding-top:6px">
-    <li data-n="1"><b>Each bar is one stretch of days.</b> Its colours are the shares of divisions in each posture; its numbers are the mean speed of the divisions moving and the divisions on the map a day. The days are split where these change most.</li>
-    <li data-n="2"><b>1 to 7 October is the fastest and most attacking stretch</b> (16.1 km/day, 35% attacking), after a slower opening on 28–30 September (11.3 km/day, 9% attacking, half defending).</li>
-    <li data-n="3"><b>From 8 October speed falls to 9.0 km/day</b> and moving overtakes attacking. Only about 43 divisions a day are on these maps, most of the south missing, so this stretch is the least certain.</li>
-    <li data-n="4"><b>The data chose three phases</b>, of up to five tried, and keeps three however many are allowed. What counts as a phase is still to be set with Dr. Kirchubel.</li>
-  </ol>
+  <div class="crop" style="width:330px;height:915px"><img src="caps/phasing_map.png" style="width:594px;left:-94px;top:-151px">
+    <span class="chip" style="left:80px;top:68px">Line 1</span>
+    <span class="chip" style="left:137px;top:297px">Line 2</span>
+    <span class="chip" style="left:236px;top:568px">Line 3</span>
+    <span class="chip" style="left:137px;top:822px">Line 4</span>
+    <span class="chip up" style="left:250px;top:888px">Line 5</span>
+    <span class="n" style="left:99px;top:52px">5</span>
+    <span class="n" style="left:180px;top:434px">6</span>
+    <span class="n" style="left:267px;top:339px">6</span></div>
+  <div style="flex:1">
+    <div class="pic"><img src="caps/phasing_candidate.png" width="600">
+      <span class="n" style="left:26px;top:154px">1</span>
+      <span class="n" style="left:112px;top:220px">2</span>
+      <span class="n" style="left:75px;top:287px">3</span>
+      <span class="n" style="left:588px;top:322px">4</span></div>
+    <div style="height:16px"></div>
+    <ol>
+      <li data-n="1"><b>Each bar is one stretch of days.</b> Its colours are the posture shares; its numbers are the mean speed of the divisions moving and the divisions on the map a day.</li>
+      <li data-n="2"><b>1 to 7 October is the fastest and most attacking stretch</b> (16.1 km/day, 35% attacking), after a slower opening on 28–30 September (11.3 km/day, 9% attacking).</li>
+      <li data-n="3"><b>From 8 October speed falls to 9.0 km/day</b> and moving overtakes attacking. Only about 43 divisions a day are on these maps, so this stretch is the least certain.</li>
+      <li data-n="4"><b>The data chose three phases</b>, of up to five tried, and keeps three with no limit. What counts as a phase is still to be set with Dr. Kirchubel.</li>
+      <li data-n="5"><b>Paths are coloured by phase:</b> blue for 28–30 Sep, orange for 1–7 Oct, purple for 8–12 Oct.</li>
+      <li data-n="6"><b>Dashed lines</b> join the groups on the first day of phases 2 and 3 (1 Oct, 8 Oct). On 8 Oct the southern groups have under half their divisions on the map, so that line stops short.</li>
+    </ol>
+  </div>
 </div>
-<div class="foot">The split has the least variation inside each stretch; the number of stretches uses a BIC penalty. Days are no longer dropped when a group is missing, so the breaks moved from 30 Sep and 2 Oct (8 complete days, three phases assumed) to 1 and 8 Oct. Screenshots from the project app, with annotations added.</div>
+<div class="foot">Each day: posture shares of every division drawn and the median km/day of the divisions moving. The split has the least variation inside each stretch; the number of stretches uses a BIC penalty. The change-point library ruptures gives the same breaks (analysis/check_phasing.py). Screenshots from the project app, with annotations added.</div>
 </div></body></html>

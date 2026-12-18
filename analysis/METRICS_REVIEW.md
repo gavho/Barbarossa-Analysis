@@ -26,7 +26,7 @@ established library, on our data.
 | [pysal/mapclassify](https://github.com/pysal/mapclassify) | Four natural-break speed classes | Same grouping of Typhoon days. It reports class maxima (8.3 / 14.5 / 23.7 km/day), we report midpoints between classes (8.6 / 15.0 / 24.7) |
 | [movingpandas/movingpandas](https://github.com/movingpandas/movingpandas) | Division speeds | Within 0.3% (one division compared). It also offers splitting tracks at long gaps; we fade those days |
 | [pysal/pointpats](https://github.com/pysal/pointpats) | Spread (standard distance) | Same to the nearest km on every Typhoon day, and on the Smolensk days compared |
-| [deepcharles/ruptures](https://github.com/deepcharles/ruptures) | Candidate phases | Same breaks in Typhoon (30 September, 2 October) for the earlier method, on complete days with three phases fixed. Not yet rerun for the gap-tolerant method below (needs `pip install ruptures`) |
+| [deepcharles/ruptures](https://github.com/deepcharles/ruptures) | Candidate phases | Same breaks for both operations (`python analysis/check_phasing.py`, which rebuilds the daily series independently in Python). Dynp with up to 5 phases: Typhoon 1 and 8 Oct; Smolensk 21 Jul, 28 Jul, 5 Aug, 9 Aug. Pelt with no cap also gives Typhoon three phases, and Smolensk nine |
 
 These confirm the arithmetic. They do not confirm that a measure is the right reading of the doctrine; that is for the historians.
 

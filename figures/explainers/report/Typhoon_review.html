@@ -59,7 +59,7 @@ code{font:8.5pt Consolas,monospace}
 <tr><td>11 Dec</td><td>Meeting, A11</td><td>Dr. Matei to book the 18 Dec meeting</td><td>Invite received: "Barbarossa Chat", 18 Dec 12:00–12:50 CT.</td><td class="s done">Booked</td></tr>
 <tr><td>17 Dec</td><td>Dr. Matei, email</td><td>Mean km/day of each of the four speed classes</td><td>5.9 / 11.2 / 18.7 / 30.9 km/day (22 / 21 / 23 / 9 group-days).</td><td class="s done">Done</td></tr>
 <tr><td>17 Dec</td><td>Dr. Matei, email</td><td>Mean speed of each average line, numbered 1–5 north to south</td><td>12.8 / 12.5 / 13.9 / 16.3 / 16.0 km/day. The app now says Line 1–5 everywhere (18 Dec).</td><td class="s done">Done</td></tr>
-<tr><td>17 Dec</td><td>Revisions, V3</td><td>Black-and-white charts</td><td>Paper style for map and panel. Figures 4–7 are in colour, made from the app.</td><td class="s part">Partly</td></tr>
+<tr><td>17 Dec</td><td>Revisions, V3</td><td>Black-and-white charts</td><td>Paper style for map and panel. Figures 4–6 are in colour, made from the app.</td><td class="s part">Partly</td></tr>
 <tr><td>17 Dec</td><td>Revisions, V3</td><td>Percent labels on the circle charts</td><td>Pie charts show their shares inside the ring (slices under 4% unlabelled).</td><td class="s done">Done</td></tr>
 <tr><td>17 Dec</td><td>Revisions, V3</td><td>Methods references</td><td>Each calculation was checked against a published library (section 4); these can be cited. Chapter text not touched.</td><td class="s part">Partly</td></tr>
 <tr><td>17 Dec</td><td>Revisions, V3</td><td>Read-through of the chapter</td><td>Not started.</td><td class="s open">Open</td></tr>
@@ -86,7 +86,7 @@ code{font:8.5pt Consolas,monospace}
 </ul>
 <h3>18 December: also</h3>
 <ul>
-<li>Timing and Phasing draw on the map (figure 7). All five tests now have map layers.</li>
+<li>Timing and Phasing draw on the map (figures 4 and 6 now show both map and chart, like figures 1–3). All five tests now have map layers.</li>
 <li>Phasing reads every division drawn each day instead of only days with every group present, and the data chooses the number of phases. Typhoon's breaks moved from 30 Sep / 2 Oct to 1 / 8 Oct; Smolensk can now be phased (computed, not yet shown).</li>
 <li>The Depth note had the inner and outer bars the wrong way round; corrected.</li>
 <li>Overview figure (figure 0) and a web explainer page.</li>
@@ -134,7 +134,7 @@ code{font:8.5pt Consolas,monospace}
 <tr><td>pysal/mapclassify</td><td>Four natural-break classes</td><td>Same grouping of Typhoon days. It reports class maxima (8.3 / 14.5 / 23.7); we report midpoints between classes (8.6 / 15.0 / 24.7).</td></tr>
 <tr><td>movingpandas</td><td>Division speeds</td><td>Within 0.3% (one division compared).</td></tr>
 <tr><td>pysal/pointpats</td><td>Standard distance</td><td>Same to the nearest km on every Typhoon day.</td></tr>
-<tr><td>ruptures</td><td>Candidate phases</td><td>Same breaks (30 Sep, 2 Oct) for the first version. Not yet rerun for the current one.</td></tr>
+<tr><td>ruptures</td><td>Candidate phases</td><td>Same breaks for both operations, from a separate Python rebuild of the daily series (<code>analysis/check_phasing.py</code>): Typhoon 1 and 8 Oct; Smolensk 21 Jul, 28 Jul, 5 Aug, 9 Aug. With no cap on the number of phases, ruptures also gives Typhoon three, and Smolensk nine.</td></tr>
 </tbody></table>
 <p>These confirm the arithmetic, not that a measure is the right reading of the doctrine.</p>
 <h3>Automated tests in the app (41, all passing)</h3>
@@ -166,14 +166,13 @@ code{font:8.5pt Consolas,monospace}
 </ol>
 
 <h2>6. Figures</h2>
-<p>Figure 0 is an overview of all five tests. Figures 1–3 date from 14 December and label groups by cluster ID (1 = group 3, 2 = 0, 3 = 4, 4 = 1, 5 = 2). Figures 4–7 are made from the current app.</p>
+<p>Figure 0 is an overview of all five tests. Figures 1–3 date from 14 December and label groups by cluster ID (1 = group 3, 2 = 0, 3 = 4, 4 = 1, 5 = 2). Figures 4–6 are made from the current app.</p>
 
 <figure><img src="../../metrics_email/Typhoon_0_overview.png"><figcaption>Figure 0. The five tests: how each is measured, what was asked, and the Typhoon result.</figcaption></figure>
 <figure><img src="../../metrics_email/Typhoon_1_simultaneity_lines.png"><figcaption>Figure 1. Simultaneity: lines of equal time every 4 days.</figcaption></figure>
 <figure><img src="../../metrics_email/Typhoon_2_division_balance_and_flow.png"><figcaption>Figure 2. Simultaneity: balance of forces and flow between groups.</figcaption></figure>
 <figure><img src="../../metrics_email/Typhoon_3_tempo.png"><figcaption>Figure 3. Tempo: speed class by day and share of fastest days.</figcaption></figure>
-<figure><img src="../../metrics_email/Typhoon_4_timing.png"><figcaption>Figure 4. Timing: daily spread and posture shares.</figcaption></figure>
+<figure><img src="../../metrics_email/Typhoon_4_timing.png"><figcaption>Figure 4. Timing: daily spread on the map and in the chart, and posture shares.</figcaption></figure>
 <figure><img src="../../metrics_email/Typhoon_5_depth.png"><figcaption>Figure 5. Depth: projection to 5 December.</figcaption></figure>
-<figure><img src="../../metrics_email/Typhoon_6_phasing.png"><figcaption>Figure 6. Phasing (provisional): three candidate phases, chosen by the data.</figcaption></figure>
-<figure><img src="../../metrics_email/Typhoon_7_on_the_map.png"><figcaption>Figure 7. Timing and phasing on the map.</figcaption></figure>
+<figure><img src="../../metrics_email/Typhoon_6_phasing.png"><figcaption>Figure 6. Phasing (provisional): three candidate phases, chosen by the data, on the map and in the chart.</figcaption></figure>
 </body></html>
