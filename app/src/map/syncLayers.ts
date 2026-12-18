@@ -4,7 +4,7 @@ import { HEAT_RAMP, layersFor, type LayerDef, type LayerId, type LayerStyle } fr
 import { drawnStyle, styleOf, type State } from "@/state/store";
 import { regionOf } from "@/state/clusters";
 import { breaksOf, linesOf } from "@/state/lines";
-import { depthOf, simultaneityOf, tempoOf } from "@/state/metrics";
+import { classedDvOf, depthOf, simultaneityOf, tempoOf } from "@/state/metrics";
 import { TOWNS } from "@/config/towns";
 import { BASEMAPS, FONT } from "./basemaps";
 import { colorExpr, layerFilter, sizeExpr } from "./expressions";
@@ -91,6 +91,7 @@ export function sourceData(s: State, id: LayerId): FC | null {
   if (id === "tempopaths") return tempoOf(s, s.page).paths;
   if (id === "isolines" || id === "isodots" || id === "isopaths") return simultaneityOf(s, s.page)[({ isolines: "lines", isodots: "dots", isopaths: "paths" } as const)[id]];
   if (id === "depthpaths" || id === "depthlines" || id === "depthdots") return depthOf(s, s.page)[({ depthpaths: "paths", depthlines: "lines", depthdots: "dots" } as const)[id]];
+  if (id === "dv" && s.page === "typhoon") return classedDvOf(s, "typhoon"); // speed classes for the Progressive colours
   const r = regionOf(s, s.page);
   return id === "heat" ? r.points : (r[id as "points" | "paths" | "dv" | "geo" | "dvvec" | "geovec" | "ellipses"] ?? null);
 }
@@ -158,7 +159,7 @@ function labelText(id: LayerId): unknown {
   if (id === "plan_phase" || id === "checklines") return ["concat", "PHASE ", ["get", "line_id"]];
   if (id === "plan_alt") return PHASE_SET === "okh" ? ["concat", "AGS ", ["upcase", ["get", "line_id"]]] : ["upcase", ["get", "name"]];
   if (id === "areas") return ["upcase", ["get", "Region"]];
-  if (id === "isodots" || id === "depthdots") return ["to-string", ["get", "Cluster_ID"]]; // only in the paper style, which has no group colours
+  if (id === "isodots" || id === "depthdots") return ["to-string", ["get", "line"]]; // only in the paper style, which has no group colours: lines 1–5 north to south
   if (id === "spreadgroups" || id === "divspans" || id === "isolines" || id === "depthlines") return ["get", "label"];
   if (id === "dvvec" || id === "geovec" || id === "phaseavg" || id === "checkpaths" || id === "matchreal") return "›"; // arrowheads show the direction of travel
   return null;

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typhoon five tests</title>
+<meta name="claude:search" content="An illustrated explainer of five tests of operational design (simultaneity, timing, tempo, phasing, depth) measured on Operation Typhoon, 28 September to 13 October 1941. Each test has an annotated figure, how it is computed, the result and its caveats, followed by a check of each request from a planning meeting against what was built and the questions still open. Reads like a research briefing or methods appendix.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121413);--ink:light-dark(#141414,#ecebe6);--soft:light-dark(#5b5f58,#a9ada4);--field:light-dark(#eef0ea,#1d211d);--rule:light-dark(#d9dcd3,#30352f);--red:light-dark(#b3261e,#ff7a6e);--mark:#ffd84d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Source Sans 3",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;margin-bottom:10px}
+h3{font-size:19px;font-weight:800;margin:18px 0 6px}
+p{margin:0 0 12px}
+a{color:var(--red)}
+img{max-width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--rule);background:#fff}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:start}
+.lede{font-size:19px;margin:16px 0 20px;max-width:60ch}
+.answers{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.answers li{display:grid;grid-template-columns:34px minmax(0,8.5em) minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--rule)}
+.n{width:28px;height:28px;border-radius:50%;background:var(--mark);border:2px solid #111;color:#111;font:700 14px/24px Archivo,sans-serif;text-align:center;align-self:center}
+.answers b{font-family:Archivo,sans-serif;font-size:21px;font-weight:800}
+.answers span{color:var(--soft);font-size:15px}
+.hero figure{margin:0}
+.hero figure img{max-height:82vh;object-fit:cover;object-position:top}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+nav.scroll{display:flex;gap:6px;padding-block:10px;border-block:1px solid var(--rule);white-space:nowrap}
+nav.scroll a{padding:10px 14px;border-radius:999px;background:var(--field);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav.scroll a:focus-visible{outline:3px solid var(--red)}
+section.test{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:start;border-top:1px solid var(--rule)}
+section.test:nth-of-type(even){background:var(--field)}
+.kicker{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:var(--soft);font-size:15px}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--red);margin:4px 0 6px}
+.caveat{border-left:3px solid var(--red);padding:4px 0 4px 12px;font-size:16px}
+.pill{font-size:13px;font-weight:700;background:var(--mark);color:#111;border-radius:4px;padding:1px 7px}
+.figs{display:grid;gap:14px}
+ul{padding-left:1.1em;margin:0 0 12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+thead th{font-family:Archivo,sans-serif;font-size:14px;color:var(--soft);font-weight:500}
+td.ok{color:light-dark(#1d6b39,#7fd49a);font-weight:700;white-space:nowrap}
+td.fix{color:var(--red);font-weight:700;white-space:nowrap}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;list-style:none;padding:0;margin:0}
+.qs li{background:var(--field);border-radius:8px;padding:14px 16px}
+.qs b{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:4px}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:820px){.hero,section.test{grid-template-columns:minmax(0,1fr)}.hero figure img{max-height:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.answers li{grid-template-columns:34px minmax(0,1fr)}.answers span{grid-column:2}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Fast, parallel and south first: Typhoon's first two weeks, measured five ways</h1>
+    <p class="lede">Five tests of operational design, measured from the daily positions of 83 German divisions between 28 September and 13 October 1941. The five groups advanced fast and in parallel, south first. Their tightest concentration came a day after their most aggressive day, and they never formed a pincer.</p>
+    <ol class="answers">
+      <li><span class="n">1</span><b>84 km</b><span>Simultaneity: widest gap between the lines, 6 Oct. Headings 36°–85°, parallel, no pincer.</span></li>
+      <li><span class="n">2</span><b>7 Oct</b><span>Timing: whole front tightest (190 km), one day after the attack share peaked (54%).</span></li>
+      <li><span class="n">3</span><b>4 of 15</b><span>Tempo: days at the fastest speed for the southern lines 4 and 5. Lines 1 and 3: none.</span></li>
+      <li><span class="n">4</span><b>30 Sep · 2 Oct</b><span>Phasing (provisional): where posture and speed changed most.</span></li>
+      <li><span class="n">5</span><b>463–861 km</b><span>Depth: where the pace would have carried them by 5 Dec, not a forecast.</span></li>
+    </ol>
+  </div>
+  <figure><img src="img/Typhoon_0_overview.png" alt="Overview of the five tests: for each, a diagram of how it is measured, what was asked, and the Typhoon result" width="2000" height="2636"><figcaption>How each test is measured. The full-size figure opens in its own section below each test.</figcaption></figure>
+</div></header>
+
+<div class="band" style="padding-block:0"><div class="wrap"><nav class="scroll" aria-label="Sections">
+  <a href="#simultaneity">Simultaneity</a><a href="#timing">Timing</a><a href="#tempo">Tempo</a><a href="#phasing">Phasing</a><a href="#depth">Depth</a><a href="#asked">Asked vs built</a><a href="#open">For Friday</a>
+</nav></div></div>
+
+<section class="test band" id="simultaneity"><div class="figs">
+    <img src="img/Typhoon_1_simultaneity_lines.png" alt="Lines of equal time every four days across the five groups" loading="lazy" width="2000" height="1854">
+    <img src="img/Typhoon_2_division_balance_and_flow.png" alt="Divisions per line of advance, and how divisions moved between groups" loading="lazy" width="2000" height="1490">
+  </div>
+  <div>
+    <div class="kicker"><span class="n">1</span>Simultaneity</div>
+    <h2>The southern lines led and the five ran in parallel</h2>
+    <div class="big">39 · 84 · 52 km</div>
+    <p>Gap between the leading and the trailing line on 2, 6 and 13 October. The gap on 10 October is 19 km, but only 3 of the 5 lines could be placed that day.</p>
+    <h3>How it is measured</h3>
+    <p>Every 4 days, each group's position is the mean of its divisions on the map. Joining the five gives a line of equal time, a contour line with days for height. The gap is measured along the general axis of advance (60°).</p>
+    <ul><li>Headings run from 36° (line 4) to 85° (line 5): four or five trains on parallel tracks, with no pincer.</li>
+      <li>Balance: 36 divisions in line 2, 10 to 14 in each of the others.</li>
+      <li>Divisions changing group by 2, 6, 10 and 13 Oct: 8, 10, 0 and 5. The 0 falls on the incomplete date.</li></ul>
+    <p class="caveat">4 days rather than 5, because 5-day lines fall on 3 and 8 October, when both southern groups are missing from the maps. Figures 1–2 date from 14 December and label groups by cluster ID: 1 = group 3, 2 = 0, 3 = 4, 4 = 1, 5 = 2.</p>
+  </div>
+</section>
+
+<section class="test band" id="timing"><div class="figs">
+    <img src="img/Typhoon_4_timing.png" alt="Spread of the divisions by day, and posture as a share of the divisions drawn" loading="lazy" width="2000" height="2010">
+  </div>
+  <div>
+    <div class="kicker"><span class="n">2</span>Timing</div>
+    <h2>Most concentrated on 7 October, the day after the attack peaked</h2>
+    <div class="big">190 km</div>
+    <p>The divisions' standard distance from their common centre on 7 October. 6 October is 1 km behind. Within the groups, the tightest day was 2 October (58 km).</p>
+    <h3>How it is measured</h3>
+    <p>Standard distance is the root-mean-square distance of the divisions from their common centre. The same 65 divisions are measured on the 9 days with every group on the map, so missing divisions cannot fake a tighter front. Counting every division drawn would name 9 October, only because the south is missing.</p>
+    <ul><li>The share attacking peaks on 6 October (54%).</li>
+      <li>No second concentration toward the 13th: 13 October is 195 km.</li>
+      <li>Posture is now shown as shares by default, on the Charts tab too.</li></ul>
+    <p class="caveat">Concentration can also mean divisions held up in combat (raised at 12:34). The test assumes a war of movement, as agreed.</p>
+  </div>
+</section>
+
+<section class="test band" id="tempo"><div class="figs">
+    <img src="img/Typhoon_3_tempo.png" alt="Speed class by day for each group, and the share of days at the fastest speed" loading="lazy" width="2000" height="1816">
+  </div>
+  <div>
+    <div class="kicker"><span class="n">3</span>Tempo</div>
+    <h2>The southern lines moved fastest; the northern ones never reached top speed</h2>
+    <div class="big">5.9 · 11.2 · 18.7 · 30.9</div>
+    <p>Mean km/day of the four natural-break classes, slowest to fastest. The breaks fall at 8.6, 15.0 and 24.7 km/day.</p>
+    <h3>How it is measured</h3>
+    <p>A group's speed on a day is the median of its divisions' km/day. Jenks natural breaks split all 75 group-days into four classes.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Line</th><th>Group</th><th>Fastest days</th><th>Fast or fastest</th><th>Mean km/day</th></tr></thead><tbody>
+      <tr><td>1 (north)</td><td>3</td><td>0 / 15</td><td>4 / 15</td><td>12.8</td></tr>
+      <tr><td>2</td><td>0</td><td>1 / 15</td><td>6 / 15</td><td>12.5</td></tr>
+      <tr><td>3</td><td>4</td><td>0 / 15</td><td>6 / 15</td><td>13.9</td></tr>
+      <tr><td>4</td><td>1</td><td>4 / 15</td><td>8 / 15</td><td>16.3</td></tr>
+      <tr><td>5 (south)</td><td>2</td><td>4 / 15</td><td>8 / 15</td><td>16.0</td></tr>
+    </tbody></table></div>
+    <p class="caveat">Lines 4 and 5 each have 6 days averaged over a gap in the maps, so their slow last week is not proof that they slowed. The map's path colours now use these classes; they used to use the published speed, which is a single division's leg.</p>
+  </div>
+</section>
+
+<section class="test band" id="phasing"><div class="figs">
+    <img src="img/Typhoon_6_phasing.png" alt="Three candidate phases with posture shares and mean speed" loading="lazy" width="2000" height="1026">
+  </div>
+  <div>
+    <div class="kicker"><span class="n">4</span>Phasing <span class="pill">provisional</span></div>
+    <h2>The character changed around 30 September and 2 October</h2>
+    <div class="big">15.2 → 20.9 → 15.5</div>
+    <p>Mean km/day of the three stretches: 28–29 Sep, 30 Sep–1 Oct, 2–7 Oct. The attack share rises from almost none to over a third.</p>
+    <h3>How it is measured</h3>
+    <p>The 8 complete days are split into three runs, so that posture shares and speed vary least within each. The change-point library ruptures finds the same breaks.</p>
+    <p class="caveat">Not asked for yet. What a phase should mean waits on Dr. Kirchubel (21:19), and three phases is an assumption. It is shown only so there is something concrete to react to.</p>
+  </div>
+</section>
+
+<section class="test band" id="depth"><div class="figs">
+    <img src="img/Typhoon_5_depth.png" alt="Each line projected from 13 October to 5 December on its own heading" loading="lazy" width="2000" height="1978">
+  </div>
+  <div>
+    <div class="kicker"><span class="n">5</span>Depth</div>
+    <h2>At their own pace the lines would have run 460 to 860 km past 13 October</h2>
+    <div class="big">463–861 km</div>
+    <p>By 5 December, 53 days on. The lower figure uses each line's net advance, the higher its average speed.</p>
+    <h3>How it is measured</h3>
+    <p>Without Soviet positions, depth is a projection. Each line is carried on from its 13 October position along its own heading, with no pauses and no turns. Lines of equal time every 4 days join them, as asked (22:06–24:45).</p>
+    <ul><li>Line 4 would have gone deepest: 664 to 861 km.</li><li>Line 2, the largest group, would have gone least far: 463 to 664 km.</li></ul>
+    <p class="caveat">This is what the pace of the first two weeks implied, not a forecast. The rasputitsa, the Soviet defence and the turn on 13 October are all left out on purpose.</p>
+  </div>
+</section>
+
+<section class="band" id="asked" style="border-top:1px solid var(--rule)"><div class="wrap">
+  <h2>Every Typhoon request from 11 December is built</h2>
+  <p>Each request from the meeting transcript, checked against the app on 18 December. Four gaps were found and fixed today.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Asked</th><th>When</th><th>Built</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></section>
+
+<section class="band" id="open" style="background:var(--field)"><div class="wrap">
+  <h2>To settle on Friday</h2>
+  <ul class="qs">
+    <li><b>4 or 5 days</b>The lines use 4 days because 5-day lines land on days with the south missing. Keep 4?</li>
+    <li><b>What phasing means</b>The candidate phases are a placeholder until Dr. Kirchubel defines it.</li>
+    <li><b>Half the divisions or no position</b>A group is placed only when half its divisions are on the map. Is that the right bar for the thin maps of 8–12 Oct?</li>
+    <li><b>Chapter figures</b>"Paper style" now turns both the map and the panel black and grey. Which charts go in the chapter, and which are the "circle charts"?</li>
+    <li><b>Smolensk next</b>Same code with 2-week intervals, including depth to 5 Dec: how far without the August stop?</li>
+  </ul>
+</div></section>
+
+<footer class="band"><div class="wrap">Computed in the project app from the daily division positions (app/src/lib/opdesign.ts). Method and library checks are in analysis/METRICS_REVIEW.md. Nothing is interpolated.</div></footer>
+
+<script>
+{
+  const rows = [
+    ["Lines of equal time every 3, 4 or 5 days; no interpolation", "3:07–10:39", "3/4/5 selectable, 4 by default; positions only where half a group's divisions are drawn", "ok"],
+    ["Balance of forces, one bar chart over the period", "5:52–6:53", "Balance card, divisions per line", "ok"],
+    ["Flow from the starting groups, every N days", "7:16–8:24", "Flow chart: each division counted with its nearest published group", "ok"],
+    ["Day of least dispersion, compared with the 6 Oct posture peak", "11:53–13:21", "7 Oct on a fixed set of 65 divisions; attack share peaks 6 Oct", "ok"],
+    ["Normalize the total-posture chart", "13:43", "Charts tab now shows shares by default (count on a toggle)", "fixed"],
+    ["Four natural-break speed classes; fastest days over all days", "16:56–18:55", "Tempo classes, class means, share of fastest days", "ok"],
+    ["“Green over everything else”", "16:56", "Fast-or-fastest share added beside the fastest share", "fixed"],
+    ["Average speed and segment length bar charts", "19:03–19:12", "Average speed and path length cards", "ok"],
+    ["Path colours by natural breaks (“I will check that”)", "19:52–20:12", "Typhoon's cluster paths now coloured by the four Tempo classes", "fixed"],
+    ["Phasing: ask Dr. Kirchubel", "21:19", "Provisional candidate phases, marked as such", "ok"],
+    ["Depth: same bearing, average speed, 4-day lines to 5 Dec", "22:06–24:45", "Projection with net advance as the lower bound", "ok"],
+    ["Black on white, greys, topo basemap", "24:55–25:54", "Paper style for the map and the panel", "ok"],
+    ["Lines numbered 1–5 north to south", "email, 17 Dec", "Every Metrics card and map label; cluster ID on hover", "fixed"],
+    ["Smolensk: 2-week lines and depth to 5 Dec", "28:15–29:54", "Lines and tempo shown; the rest after this review", "next"],
+  ];
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const label = { ok: "Built", fixed: "Fixed 18 Dec", next: "Next" };
+  document.getElementById("rows").innerHTML = rows.map(([a, t, b, s]) =>
+    `<tr><td>${esc(a)}</td><td>${esc(t)}</td><td>${esc(b)}</td><td class="${s === "ok" ? "ok" : "fix"}">${label[s]}</td></tr>`).join("");
+}
+</script>
+</body></html>

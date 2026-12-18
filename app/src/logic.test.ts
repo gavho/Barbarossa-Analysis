@@ -151,4 +151,16 @@ describe("one analysis view owns the map", () => {
     goTo("smolensk");
     expect(get().metric).toBe("simultaneity");
   });
+
+  it("colours Typhoon's cluster paths by the Tempo classes and leaves Smolensk on the published speed", async () => {
+    const { get, set, initialState } = await import("@/state/store");
+    const { sourceData } = await import("@/map/syncLayers");
+    const { preset } = await import("@/config/presets");
+    set({ ...initialState, page: "typhoon" });
+    const speeds = new Set(sourceData(get(), "dv")!.features.map((f) => f.properties?.speed));
+    expect([...speeds].every((v) => ["slowest", "slower", "fast", "fastest", "no speed"].includes(v))).toBe(true);
+    expect(speeds.has("fastest")).toBe(true);
+    expect(preset("typhoon", "progressive", "dv").colorField).toBe("speed");
+    expect(preset("smolensk", "progressive", "dv").colorField).toBe("Speed_km_day");
+  });
 });

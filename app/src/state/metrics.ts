@@ -44,3 +44,13 @@ export function depthOf(s: Iso, region: RegionId) {
   const { points, dv, start, end } = at(s, region), n = everyOf(s, region);
   return once(points, `depth${n}`, () => depth(points, dv, start, end, n, UNTIL));
 }
+/** The cluster paths with each dated segment's group speed class from Tempo, so the map's speed colours are the four
+ * natural-break classes (asked for 11 Dec) and not the published Speed_km_day, which is one member division's leg. */
+export function classedDvOf(s: In, region: RegionId): FC {
+  const { points, dv } = at(s, region);
+  return once(points, "dvClassed", () => {
+    const cls = new Map(tempoOf(s, region).groups.flatMap((g) => g.days.map((d) => [`${g.cid}|${d.date}` as string, d.cls] as const)));
+    const key = (p: Record<string, unknown>) => `${p.Cluster_ID}|${String(p.Date).slice(0, 10)}`;
+    return { ...dv, features: dv.features.map((f) => ({ ...f, properties: { ...f.properties, speed: cls.get(key(f.properties ?? {})) ?? "no speed" } })) };
+  });
+}

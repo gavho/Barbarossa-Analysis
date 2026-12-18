@@ -83,7 +83,7 @@ export function simultaneity(points: FC, start: string, end: string, every: numb
       progress: daysBetween(start, r.date) / daysBetween(start, end), partial: ids.some((c) => !r.cells[c]) }));
   });
   const dots = rows.flatMap((r) => ids.filter((c) => r.cells[c]).map((c): Feature => ({ type: "Feature", geometry: { type: "Point", coordinates: r.cells[c]!.at },
-    properties: { Cluster_ID: c, date: r.date, km: Math.round(r.cells[c]!.km), divisions_seen: r.cells[c]!.seen, divisions: by.get(c)!.length } })));
+    properties: { Cluster_ID: c, line: ids.indexOf(c) + 1, date: r.date, km: Math.round(r.cells[c]!.km), divisions_seen: r.cells[c]!.seen, divisions: by.get(c)!.length } })));
   const paths = ids.map((c) => line(rows.flatMap((r) => (r.cells[c] ? [r.cells[c]!.at] : [])), { Cluster_ID: c }));
   return { axis: bearing(all), rows, groups: ids.map((c) => ({ cid: c, divisions: by.get(c)!.length, heading: bearing(net(by.get(c)!)) })),
     lines: fc(lines), dots: fc(dots), paths: fc(paths.filter((f) => (f.geometry as LineString).coordinates.length > 1)) };
@@ -169,7 +169,8 @@ export const SPEED_CLASSES = ["slowest", "slower", "fast", "fastest"] as const;
 export type SpeedClass = (typeof SPEED_CLASSES)[number];
 /** `averaged`: that day's speed is mostly a mean over a gap of 3+ days without positions. */
 export interface TempoDay { date: string; speed: number; cls: SpeedClass; averaged: boolean }
-export interface TempoGroup { cid: number; divisions: number; days: TempoDay[]; fastest: number; share: number; avg: number; length: number; averaged: number }
+/** `fastPlus`: days in the fast or fastest class, the app's two greens ("green over everything else", 11 Dec). */
+export interface TempoGroup { cid: number; divisions: number; days: TempoDay[]; fastest: number; fastPlus: number; share: number; avg: number; length: number; averaged: number }
 /** `means`: mean speed of the group-days in each class, in SPEED_CLASSES order (NaN for an empty class). */
 export interface Tempo { breaks: number[]; means: number[]; gvf: number; period: number; groups: TempoGroup[]; paths: FC }
 
@@ -193,8 +194,8 @@ export function tempo(points: FC, dv: FC, start: string, end: string): Tempo {
   const segs = (cid: number) => dv.features.filter((f) => Number(f.properties?.Cluster_ID) === cid && f.geometry?.type === "LineString");
   const km = (f: Feature) => (f.geometry as LineString).coordinates.reduce((s, q, i, c) => (i ? s + Math.hypot(...step(c[i - 1], q)) : 0), 0);
   const groups = raw.map((g): TempoGroup => {
-    const days = g.days.map((d) => ({ ...d, cls: cls(d.speed) })), fastest = days.filter((d) => d.cls === "fastest").length;
-    return { ...g, days, fastest, share: fastest / period, avg: days.length ? mean(days.map((d) => d.speed)) : 0,
+    const days = g.days.map((d) => ({ ...d, cls: cls(d.speed) })), fastest = days.filter((d) => d.cls === "fastest").length, fastPlus = days.filter((d) => d.cls === "fast" || d.cls === "fastest").length;
+    return { ...g, days, fastest, fastPlus, share: fastest / period, avg: days.length ? mean(days.map((d) => d.speed)) : 0,
       length: segs(g.cid).reduce((s, f) => s + km(f), 0), averaged: days.filter((d) => d.averaged).length };
   });
   const paths = groups.flatMap((g) => segs(g.cid).flatMap((f) => {
@@ -260,6 +261,6 @@ export function depth(points: FC, dv: FC, start: string, end: string, every: num
     paths: fc(rows.flatMap(({ from, g }) => { const low = travel(from, g.heading, g.kmNet);
       return [line([from, low], { Cluster_ID: g.cid, basis: "net advance", km: Math.round(g.kmNet) }), line([low, travel(from, g.heading, g.kmAvg)], { Cluster_ID: g.cid, basis: "average speed", km: Math.round(g.kmAvg) })]; })),
     lines: fc(dates.map((d) => line(rows.map((r) => spot(r, d)), { date: d, label: d === until ? label(d) : "" }))),
-    dots: fc(rows.flatMap(({ from, g }) => ([["net advance", g.kmNet], ["average speed", g.kmAvg]] as const).map(([basis, km]): Feature => ({ type: "Feature",
-      geometry: { type: "Point", coordinates: travel(from, g.heading, km) }, properties: { Cluster_ID: g.cid, date: until, basis, km: Math.round(km) } })))) };
+    dots: fc(rows.flatMap(({ from, g }, i) => ([["net advance", g.kmNet], ["average speed", g.kmAvg]] as const).map(([basis, km]): Feature => ({ type: "Feature",
+      geometry: { type: "Point", coordinates: travel(from, g.heading, km) }, properties: { Cluster_ID: g.cid, line: i + 1, date: until, basis, km: Math.round(km) } })))) };
 }

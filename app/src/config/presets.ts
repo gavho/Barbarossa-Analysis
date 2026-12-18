@@ -107,10 +107,10 @@ const METRIC_LAYERS: LayerDef[] = [
   { id: "tempopaths", title: "Tempo · Group Paths by Speed", kind: "line", time: "none", cluster: "dv", fields: ["Cluster_ID", "date", "km_day", "speed", "averaged"] },
   { id: "isopaths", title: "Simultaneity · Group Tracks", kind: "line", time: "none", cluster: "dv", fields: ["Cluster_ID"] },
   { id: "isolines", title: "Simultaneity · Lines of Equal Time", kind: "line", time: "none", cluster: "none", fields: ["date", "gap_km"] },
-  { id: "isodots", title: "Simultaneity · Group Positions", kind: "circle", time: "none", cluster: "dv", fields: ["Cluster_ID", "date", "km", "divisions_seen", "divisions"] },
+  { id: "isodots", title: "Simultaneity · Group Positions", kind: "circle", time: "none", cluster: "dv", fields: ["line", "Cluster_ID", "date", "km", "divisions_seen", "divisions"] },
   { id: "depthpaths", title: "Depth · Projected Advance", kind: "line", time: "none", cluster: "dv", fields: ["Cluster_ID", "basis", "km"] },
   { id: "depthlines", title: "Depth · Projected Lines of Equal Time", kind: "line", time: "none", cluster: "none", fields: ["date"] },
-  { id: "depthdots", title: "Depth · Projected End Points", kind: "circle", time: "none", cluster: "dv", fields: ["Cluster_ID", "date", "basis", "km"] },
+  { id: "depthdots", title: "Depth · Projected End Points", kind: "circle", time: "none", cluster: "dv", fields: ["line", "Cluster_ID", "date", "basis", "km"] },
 ];
 const shownLayers = (page: PageId) => METRIC_LAYERS.filter((d) => SHOWN_METRICS(page).some((m) => METRIC_MAP[m].includes(d.id)));
 
@@ -201,7 +201,11 @@ export function preset(page: PageId, mode: Mode, id: LayerId): LayerStyle {
       return { ...base, colorMode: "category", colorField: "Branch", categories: BRANCH_COLORS, color: "#8a8a8a", size: [1.5, 1.5] };
     case "geo":
     case "dv":
-      return progressive
+      return progressive && id === "dv" && page === "typhoon" // the Tempo classes (natural breaks over the group-days), see classedDvOf
+        ? { ...base, visible: true, colorMode: "category", colorField: "speed", color: "#8a8a8a",
+            categories: [...Object.entries(SPEED_CLASS_COLORS).map(([value, color]) => ({ value, color })), { value: "no speed", color: "#8a8a8a" }],
+            sizeField: "CID_div_total", sizeDomain: [1, 42], size: [1.5, 7], labels: true }
+        : progressive
         ? { ...base, visible: id === "dv", colorMode: "ramp", colorField: "Speed_km_day", ramp: SPEED_RAMP,
             sizeField: "CID_div_total", sizeDomain: [1, 42], size: [1.5, 7], labels: id === "dv" }
         : { ...base, colorMode: "category", colorField: "Cluster_ID", categories: CLUSTER_COLORS,

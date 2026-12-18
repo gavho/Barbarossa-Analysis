@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Bar, BarChart, Cell, CartesianGrid, Legend, Line, LineChart, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Download } from "lucide-react";
 import { BRANCH_COLORS, POSTURE_COLORS } from "@/config/presets";
@@ -11,6 +11,7 @@ import { set, useStore, type State } from "@/state/store";
 import { RollingNumber } from "@/ui/RollingNumber";
 import { regionOf } from "@/state/clusters";
 import { Help } from "@/ui/Help";
+import { Segmented } from "@/ui/Segmented";
 
 const POSTURES = Object.keys(POSTURE_COLORS);
 const BRANCH_ORDER = BRANCH_COLORS.map((b) => String(b.value));
@@ -36,6 +37,7 @@ function RegionCharts({ s }: { s: State }) {
   const postureDaily = countBy(daily, "Posture", POSTURES);
   const postureTotal = countBy(toDate, "Posture", POSTURES);
 
+  const [share, setShare] = useState(true); // days with fewer divisions on the map only compare as shares (11 Dec meeting)
   // Posture-over-time series ignores the date (it is the x axis) but keeps cluster and chart filters.
   const series = useMemo(() => {
     const { start, end } = timeWindow(s.page);
@@ -50,6 +52,10 @@ function RegionCharts({ s }: { s: State }) {
     }
     return rows;
   }, [s.page, s.filters, s.data]);
+  const shown = useMemo(() => !share ? series : series.map((r) => {
+    const n = POSTURES.reduce((a, p) => a + (r[p] as number), 0);
+    return { ...r, ...Object.fromEntries(POSTURES.map((p) => [p, n ? Math.round(((r[p] as number) / n) * 1000) / 10 : 0])) };
+  }), [series, share]);
 
   const units = new Set(daily.map((f) => `${f.properties?.Nation}|${f.properties?.Num_Name}`)).size;
   const strength = daily.reduce((a, f) => a + Number(f.properties?.Frac_Unit ?? 0), 0);
@@ -78,12 +84,13 @@ function RegionCharts({ s }: { s: State }) {
         </ResponsiveContainer>
       </ChartCard>
 
-      <ChartCard help="postureChart" title="Total posture over time" note="Records per day · click a legend item to filter" name="posture_over_time">
+      <ChartCard help="postureChart" title="Total posture over time" note={`${share ? "Share of records per day, %" : "Records per day"} · click a legend item to filter`} name="posture_over_time">
+        <Segmented<string> size="sm" value={share ? "share" : "count"} onChange={(v) => setShare(v === "share")} items={[{ value: "share", label: "Share" }, { value: "count", label: "Count" }]} className="mb-1" />
         <ResponsiveContainer width="100%" height={190}>
-          <LineChart data={series} margin={{ top: 4, right: 8, left: -18, bottom: 0 }}>
+          <LineChart data={shown} margin={{ top: 4, right: 8, left: -18, bottom: 0 }}>
             <CartesianGrid stroke="var(--border)" vertical={false} />
             <XAxis dataKey="date" tickFormatter={fmtShort} tick={{ fill: "var(--muted-foreground)", fontSize: 10 }} minTickGap={24} />
-            <YAxis allowDecimals={false} tick={{ fill: "var(--muted-foreground)", fontSize: 10 }} />
+            <YAxis allowDecimals={false} domain={share ? [0, 100] : undefined} tick={{ fill: "var(--muted-foreground)", fontSize: 10 }} />
             <Tooltip contentStyle={tip} labelFormatter={(d) => fmtShort(String(d))} />
             <Legend wrapperStyle={{ fontSize: 11, cursor: "pointer" }} onClick={(e) => filter("Posture", String(e.value))} />
             <ReferenceLine x={s.date} stroke="var(--primary)" strokeDasharray="3 3" />

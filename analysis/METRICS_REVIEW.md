@@ -62,12 +62,29 @@ These confirm the arithmetic. They do not confirm that a measure is the right re
   | Group (cluster ID) | 3 | 0 | 4 | 1 | 2 |
   | Divisions | 14 | 36 | 13 | 10 | 10 |
   | Mean km/day | 12.8 | 12.5 | 13.9 | 16.3 | 16.0 |
+  Fast or fastest ("green over everything else"): lines 1-5 had 4, 6, 6, 8 and 8 of 15 days.
 - **Timing.** Whole front tightest on 7 October (190 km), with 6 October 1 km behind. Within groups, 2 October (58 km).
-  The share attacking peaks on 6 October (54%).
+  The share attacking peaks on 6 October (54%). No second concentration: 13 October, the only later comparable day, is 195 km.
 - **Depth.** To 5 December: 463 to 664 km at net advance, 664 to 861 km at average speed. Not a forecast.
 - **Phasing (provisional).** Breaks at 30 September and 2 October, assuming three phases.
+
+## Against the 11 December meeting (Typhoon, checked 18 December)
+| Asked (transcript time) | Delivered |
+|---|---|
+| Lines of equal time every 3, 4 or 5 days; no interpolation (3:07-10:39, 4:49) | 3/4/5 selectable, 4 by default. Nothing interpolated; a group is placed only on days with at least half its divisions drawn |
+| Balance of forces, one bar chart over the period (5:52-6:53) | Balance card |
+| Flow from the starting groups, every N days (7:16-8:24) | Flow chart: divisions counted with the nearest published group |
+| Day of least dispersion, compared with the 6 October posture peak (11:53-13:21) | Timing: 7 October on a fixed set of 65 divisions; attack share peaks 6 October |
+| Normalize the total-posture chart (13:43) | Charts tab, Share by default (Count still available); Timing card in shares |
+| Four natural-break speed classes; fastest days / all days; average speed; segment length (16:56-19:12) | Tempo cards, plus fast-or-fastest share and the class means |
+| Path colours by natural breaks (19:52-20:12) | Progressive-mode cluster paths on Typhoon now use the four Tempo classes |
+| Phasing: to be asked of Dr. Kirchubel (21:19) | Provisional candidate phases, marked as such |
+| Depth: same bearing, average speed, 4-day lines to 5 December (22:06-24:45) | Depth, with net advance as the lower bound |
+| Black on white, greys, topo basemap (24:55-25:54) | Paper style, map and panel |
+| Smolensk: 2-week lines and depth to 5 December (28:15-29:54) | Lines and tempo shown; the rest after the Typhoon review |
+
+Groups are numbered as lines 1-5 north to south in the app (1 = group 3, 2 = 0, 3 = 4, 4 = 1, 5 = 2); the cluster ID is on hover.
 
 ## Open questions
 - Four or five days for Typhoon (Dr. Matei).
 - The meaning of phasing (Dr. Kirchubel). Too few Smolensk days are complete to suggest phases there.
-- Whether the Progressive-mode path colours should be replaced by group speeds.

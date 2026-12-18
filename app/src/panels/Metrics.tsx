@@ -23,6 +23,8 @@ const GREY_SPEED: Record<string, string> = { slowest: "#d4d4d4", slower: "#9a9a9
 const GREY_POSTURE: Record<string, string> = { Attack: "#000000", Move: "#555555", Defend: "#9a9a9a", Reserve: "#d4d4d4" };
 const speedColors = (s: State) => (s.paper !== null ? GREY_SPEED : SPEED_CLASS_COLORS);
 const postureColors = (s: State) => (s.paper !== null ? GREY_POSTURE : POSTURE_COLORS);
+/** Lines 1–5 north to south (Dr. Matei's numbering, 17 Dec), from the groups' north-to-south order. */
+const linesOf = (s: State, region: RegionId) => { const m = new Map(tempoOf(s, region).groups.map((g, i) => [g.cid, i + 1])); return (cid: number) => m.get(cid) ?? cid; };
 const VIEWS: Record<Metric, (p: { s: State; region: RegionId }) => ReactNode> = { simultaneity: Simultaneity, timing: Timing, tempo: Tempo, phasing: Phasing, depth: Depth };
 
 /** The tests of the operation (Ch. 9), one at a time, each owning the map. */
@@ -90,7 +92,7 @@ function Simultaneity({ s, region }: { s: State; region: RegionId }) {
   const r = simultaneityOf(s, region), worst = r.rows.reduce<(typeof r.rows)[number] | null>((a, x) => (x.gap !== null && x.gap > (a?.gap ?? -1) ? x : a), null);
   const n = r.groups.length, last = r.rows[r.rows.length - 1], step = daysBetween(r.rows[r.rows.length - 2].date, last.date), every = everyOf(s, region);
   const iso = drawnStyle(s, "isolines"), period = daysBetween(r.rows[0].date, last.date);
-  const off = (h: number) => Math.round(((h - r.axis + 540) % 360) - 180);
+  const off = (h: number) => Math.round(((h - r.axis + 540) % 360) - 180), L = linesOf(s, region);
   return (
     <>
       <Card title="Lines of equal time" help="isolines">
@@ -100,13 +102,13 @@ function Simultaneity({ s, region }: { s: State; region: RegionId }) {
             ? <Segmented<string> size="sm" value={String(s.isoDays)} onChange={(v) => set({ isoDays: Number(v) })} items={[3, 4, 5].map((d) => ({ value: String(d), label: `${d} days` }))} />
             : <span>{every} days</span>}
         </div>
-        {worst && <p className="mb-2 text-[13px]">Widest gap: <b>{Math.round(worst.gap!)} km</b> on {fmtShort(worst.date)}, group {worst.lead} ahead of group {worst.trail}.
+        {worst && <p className="mb-2 text-[13px]">Widest gap: <b>{Math.round(worst.gap!)} km</b> on {fmtShort(worst.date)}, line {L(worst.lead!)} ahead of line {L(worst.trail!)}.
           {last.gap !== null && last !== worst && <> {Math.round(last.gap)} km on {fmtShort(last.date)}.</>}</p>}
         <table className="w-full text-[12px]">
-          <caption className="mb-1 text-left text-[11px] text-muted-foreground">Km advanced along the general axis ({Math.round(r.axis)}° {compass(r.axis)}), groups north to south</caption>
+          <caption className="mb-1 text-left text-[11px] text-muted-foreground">Km advanced along the general axis ({Math.round(r.axis)}° {compass(r.axis)}), lines 1–5 north to south</caption>
           <thead><tr className="text-muted-foreground">
             <th scope="col" className="text-left font-normal">Date</th>
-            {r.groups.map((g) => <th scope="col" key={g.cid} className="text-right font-normal" title={`Group ${g.cid}`}><Swatch cid={g.cid} /> {g.cid}</th>)}
+            {r.groups.map((g) => <th scope="col" key={g.cid} className="text-right font-normal" title={`Group ${g.cid}`}><Swatch cid={g.cid} /> {L(g.cid)}</th>)}
             <th scope="col" className="text-right font-normal">Gap</th>
           </tr></thead>
           <tbody>
@@ -133,7 +135,7 @@ function Simultaneity({ s, region }: { s: State; region: RegionId }) {
         <ul className="text-[12px]">
           {r.groups.map((g) => (
             <li key={g.cid} className="flex justify-between gap-2 py-0.5">
-              <span><Swatch cid={g.cid} /> Group {g.cid}</span>
+              <span title={`Group ${g.cid}`}><Swatch cid={g.cid} /> Line {L(g.cid)}</span>
               <span className="font-mono">{Math.round(g.heading)}° {compass(g.heading)} <span className="inline-block w-20 text-right text-muted-foreground">{Math.abs(off(g.heading))}° {off(g.heading) < 0 ? "left" : "right"}</span></span>
             </li>
           ))}
@@ -141,7 +143,7 @@ function Simultaneity({ s, region }: { s: State; region: RegionId }) {
         <Note>Each group's overall heading, and how far it turned from the general axis.</Note>
       </Card>
       <Card title="Balance of forces" help="balance">
-        <Bars rows={r.groups.map((g) => ({ cid: g.cid, value: g.divisions, text: `${g.divisions} div.` }))} />
+        <Bars rows={r.groups.map((g) => ({ cid: g.cid, label: `Line ${L(g.cid)}`, value: g.divisions, text: `${g.divisions} div.` }))} />
         <Note>Divisions per axis of advance over the whole period. Divisions that belong to no group are left out.</Note>
       </Card>
     </>
@@ -150,11 +152,11 @@ function Simultaneity({ s, region }: { s: State; region: RegionId }) {
 
 const ABSENT = "var(--muted-foreground)";
 function GroupFlowCard({ s, region }: { s: State; region: RegionId }) {
-  const f = flowOf(s, region), hue = (c: number | null) => (c === null ? ABSENT : color(c));
+  const f = flowOf(s, region), hue = (c: number | null) => (c === null ? ABSENT : color(c)), L = linesOf(s, region);
   const index = new Map<string, number>(), nodes: FlowNode[] = [];
   f.columns.forEach((c, i) => c.counts.forEach(([g, n]) => {
     index.set(`${i}|${g}`, nodes.length);
-    nodes.push({ name: `${fmtShort(c.date)} · ${g === null ? "not placed" : `group ${g}`}`, fill: hue(g), parts: [[hue(g), n]] });
+    nodes.push({ name: `${fmtShort(c.date)} · ${g === null ? "not placed" : `line ${L(g)}`}`, fill: hue(g), parts: [[hue(g), n]] });
   }));
   const links = f.links.map((l) => ({ source: index.get(`${l.col}|${l.from}`)!, target: index.get(`${l.col + 1}|${l.to}`)!, value: l.n, fill: hue(l.from) }));
   const steps = f.columns.slice(1);
@@ -164,7 +166,7 @@ function GroupFlowCard({ s, region }: { s: State; region: RegionId }) {
       <Flow nodes={nodes} links={links} height={260} />
       <div className="flex justify-between pr-1 font-mono text-[10px] text-muted-foreground">{f.columns.map((c) => <span key={c.date}>{fmtShort(c.date)}</span>)}</div>
       <ul className="mt-1 flex flex-wrap gap-x-2.5 text-[11px] text-muted-foreground">
-        {f.groups.map((c) => <li key={c}><Swatch cid={c} /> Group {c}</li>)}
+        {f.groups.map((c) => <li key={c} title={`Group ${c}`}><Swatch cid={c} /> Line {L(c)}</li>)}
         <li className="flex items-center gap-1"><span className="inline-block h-2 w-2 rounded-sm" style={{ background: ABSENT }} />not placed</li>
       </ul>
       <Note>Each division counts with the group position it stands nearest to. On the first day {f.moved} of the {f.columns[0].compared} placed divisions already stood nearer another group than the one their whole path belongs to.</Note>
@@ -239,7 +241,7 @@ function Phasing({ s, region }: { s: State; region: RegionId }) {
 }
 
 function Depth({ s, region }: { s: State; region: RegionId }) {
-  const d = depthOf(s, region), max = Math.max(...d.groups.map((g) => g.kmAvg));
+  const d = depthOf(s, region), max = Math.max(...d.groups.map((g) => g.kmAvg)), L = linesOf(s, region);
   // The projection runs far past the area of interest: widen the map to it, and back on leaving.
   useEffect(() => {
     const p = d.dots.features.map((f) => (f.geometry as Point).coordinates), [[w, so], [e, n]] = pageBounds(region), xs = [w, e, ...p.map((c) => c[0])], ys = [so, n, ...p.map((c) => c[1])];
@@ -251,14 +253,14 @@ function Depth({ s, region }: { s: State; region: RegionId }) {
       <ul className="flex flex-col gap-1.5 text-[12px]">
         {d.groups.map((g) => (
           <li key={g.cid} className="grid grid-cols-[4.75rem_1fr_6.5rem] items-center gap-2">
-            <span><Swatch cid={g.cid} /> Group {g.cid}</span>
+            <span title={`Group ${g.cid}`}><Swatch cid={g.cid} /> Line {L(g.cid)}</span>
             <span className="relative h-3 bg-muted"><span className="absolute inset-y-0 left-0 bg-foreground/35" style={{ width: `${(g.kmAvg / max) * 100}%` }} /><span className="absolute inset-y-0 left-0 bg-foreground/70" style={{ width: `${(g.kmNet / max) * 100}%` }} /></span>
             <span className="text-right font-mono text-[11px]">{Math.round(g.kmNet)}–{Math.round(g.kmAvg)} km</span>
             <span className="col-span-3 -mt-1 text-[11px] text-muted-foreground">{Math.round(g.heading)}° {compass(g.heading)}, {g.net.toFixed(1)} net, {g.avg.toFixed(1)} average km/day{g.drawnLast * 2 < g.divisions && `. Only ${g.drawnLast} of ${g.divisions} divisions on the last map`}</span>
           </li>
         ))}
       </ul>
-      <Note>{d.days} days beyond {fmtShort(timeWindow(region).end)} on the same heading. Dark = net advance per day, light = average speed, which counts every turn. What the pace implied, not a forecast.</Note>
+      <Note>{d.days} days beyond {fmtShort(timeWindow(region).end)} on the same heading. Inner bar = net advance per day, outer bar = average speed, which counts every turn. What the pace implied, not a forecast.</Note>
     </Card>
   );
 }
@@ -277,7 +279,7 @@ function Tempo({ s, region }: { s: State; region: RegionId }) {
           {t.groups.map((g, i) => (
             <div key={g.cid} className="grid grid-cols-[4.75rem_1fr] items-center gap-2 text-[12px]">
               <span title={`Group ${g.cid}`}><Swatch cid={g.cid} /> Line {i + 1}</span>
-              <ol className="flex gap-px" aria-label={`Group ${g.cid} speed by day`}>
+              <ol className="flex gap-px" aria-label={`Line ${i + 1} (group ${g.cid}) speed by day`}>
                 {dates.map((date) => {
                   const d = g.days.find((x) => x.date === date);
                   if (!d) return <li key={date} title={`${fmtShort(date)}: too few divisions`} aria-label={`${fmtShort(date)}: too few divisions`} className="h-5 flex-1 bg-muted" />;
@@ -292,6 +294,8 @@ function Tempo({ s, region }: { s: State; region: RegionId }) {
       </Card>
       <Card title="Share of days at the fastest speed" help="fastShare">
         <Bars rows={t.groups.map((g, i) => ({ cid: g.cid, label: `Line ${i + 1}`, value: g.share, text: `${g.fastest}/${t.period} (${Math.round(g.share * 100)}%)` }))} />
+        <p className="mb-1 mt-2.5 text-[11px] text-muted-foreground">Fast or fastest (both greens):</p>
+        <Bars rows={t.groups.map((g, i) => ({ cid: g.cid, label: `Line ${i + 1}`, value: g.fastPlus / t.period, text: `${g.fastPlus}/${t.period} (${Math.round((g.fastPlus / t.period) * 100)}%)` }))} />
       </Card>
       <Card title="Average speed" help="avgSpeed">
         <Bars rows={t.groups.map((g, i) => ({ cid: g.cid, label: `Line ${i + 1}`, value: g.avg, text: `${g.avg.toFixed(1)} km/day` }))} />

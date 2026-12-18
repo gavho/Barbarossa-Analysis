@@ -15,7 +15,7 @@ export const HELP: Record<string, { title: string; body: string }> = {
   },
   dv: {
     title: "Directional-vector clustering",
-    body: "Groups divisions by where they went: each path is reduced to four numbers, the coordinates of its end point and of its centroid, and those are grouped with k-means. Divisions sharing an objective group together even when their routes differ. The line drawn is the cluster's average path (see 'Average path'). In Progressive mode its color is speed (km/day); width follows the cluster's division count.",
+    body: "Groups divisions by where they went: each path is reduced to four numbers, the coordinates of its end point and of its centroid, and those are grouped with k-means. Divisions sharing an objective group together even when their routes differ. The line drawn is the cluster's average path (see 'Average path'). In Progressive mode its color is speed: on Typhoon the four Tempo classes of the group's speed that day (natural breaks, grey where too few divisions had a speed); elsewhere the published km/day, which is one member division's leg. Width follows the cluster's division count.",
   },
   avgPath: {
     title: "Average path",
@@ -99,7 +99,7 @@ export const HELP: Record<string, { title: string; body: string }> = {
   },
   postureChart: {
     title: "Posture over time",
-    body: "Number of division records per day in each posture (move, reserve, attack, defend) across the area's whole period; the dashed line marks the selected day. Days with more records count more, so read with the record total in mind. The paper's figures show shares instead.",
+    body: "Division records per day in each posture (move, reserve, attack, defend) across the area's whole period; the dashed line marks the selected day. Share (the default) divides each posture by all records with a posture that day, so a day with fewer divisions on the map compares with a fuller one; Typhoon drops from 72 divisions to about 29 on some days. Count shows the raw records.",
   },
   postureDays: {
     title: "Division days by posture",
@@ -297,7 +297,7 @@ export const HELP: Record<string, { title: string; body: string }> = {
     body: "A group's speed on a day is the median over its divisions of the straight-line distance between their positions either side of that day, divided by the days between them. A day counts only when at least half the group's divisions have a speed. The median keeps one misplaced or rail-moved division from setting the group's speed. Every group's days are then split together into four classes by Jenks natural breaks. This is not the Speed_km_day colour of the cluster paths in Progressive mode: that field holds one member division's speed, in Web Mercator km.",
   },
   tempopaths: { title: "Group paths by speed", body: "The published average path of each group, each dated segment coloured by the group's speed class on that day (see Tempo). Some days have no segment on the published path." },
-  fastShare: { title: "Share of days at the fastest speed", body: "Days a group spent in the fastest class, divided by the days in the whole period. Days averaged over a gap in the maps, and blank days, count in the period but can hide a fast day, so the share is a minimum for groups with faded or blank days." },
+  fastShare: { title: "Share of days at the fastest speed", body: "Days a group spent in the fastest class, divided by the days in the whole period. Below it, days in either green class (fast or fastest), the \"green over everything else\" of the 11 December meeting. Days averaged over a gap in the maps, and blank days, count in the period but can hide a fast day, so the share is a minimum for groups with faded or blank days." },
   avgSpeed: { title: "Average speed", body: "The mean of the group's daily speeds over the period (blank days left out), in ground km per day." },
   pathLength: { title: "Path length", body: "Length of the group's average path as drawn, in ground km. The published Cumulative_Distance_km is in Web Mercator, which stretches distances about 1.7 times at 54°N." },
 };
