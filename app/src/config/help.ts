@@ -274,7 +274,7 @@ export const HELP: Record<string, { title: string; body: string }> = {
   postureShare: { title: "Posture, as a share", body: "Division records by posture as a share of all records with a posture that day, so a day with fewer divisions on the map can be compared with a fuller one. The marked day has the largest share attacking among the full days." },
   phasing: {
     title: "Candidate phases (provisional)",
-    body: "The full days are split into three consecutive stretches so that the posture shares and the mean group speed vary least within each. Three is an assumption, not a finding. Doctrine ties a change of phase to conditions being met, not to a date, so these are only places to look until the historians define the phases.",
+    body: "Built from the front as a whole, so no group has to be on the map: each day, the posture shares of the divisions drawn and the median km/day of the divisions moving (days with fewer than 10 moving are left out). The days are split into consecutive stretches so that these vary least within each, and the number of stretches is chosen by the data (1 to 5, a BIC penalty; 1 means no clear change). Doctrine ties a change of phase to conditions being met, not to a date, so these are only places to look until the historians define the phases.",
   },
   depth: {
     title: "Projected depth to 5 December",
@@ -298,8 +298,8 @@ export const HELP: Record<string, { title: string; body: string }> = {
   },
   timingrings: { title: "Spread of the divisions by day", body: "One ring per comparable day, round the centre of the same fixed set of divisions, with that day's standard distance as radius. Earlier days are darker; the tightest day is drawn thickest. Days with a group missing are left out." },
   timingcentres: { title: "Centre of the divisions by day", body: "The mean position of the same fixed set of divisions on each comparable day: the centre each ring is drawn round." },
-  phasepaths: { title: "Group paths by candidate phase", body: "The group paths, each dated segment coloured by the provisional phase it falls in. Grey segments are days not compared because a group was missing from the map. Provisional: what phasing should mean waits on Dr. Kirchubel." },
-  phaselines: { title: "Where each phase began", body: "On the first day of each later candidate phase, a line joining the groups' positions north to south: where on the ground the character of the advance changed." },
+  phasepaths: { title: "Group paths by candidate phase", body: "The group paths, each dated segment coloured by the provisional phase it falls in. Grey segments are days outside every phase (too few divisions moving). Provisional: what phasing should mean waits on Dr. Kirchubel." },
+  phaselines: { title: "Where each phase began", body: "On the first day of each later candidate phase, a line joining the positions of the groups placed that day, north to south: where on the ground the character of the advance changed. A group with under half its divisions on the map that day is skipped, not guessed." },
   tempopaths: { title: "Group paths by speed", body: "The published average path of each group, each dated segment coloured by the group's speed class on that day (see Tempo). Some days have no segment on the published path." },
   fastShare: { title: "Share of days at the fastest speed", body: "Days a group spent in the fastest class, divided by the days in the whole period. Below it, days in either green class (fast or fastest), the \"green over everything else\" of the 11 December meeting. Days averaged over a gap in the maps, and blank days, count in the period but can hide a fast day, so the share is a minimum for groups with faded or blank days." },
   avgSpeed: { title: "Average speed", body: "The mean of the group's daily speeds over the period (blank days left out), in ground km per day." },

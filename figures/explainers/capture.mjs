@@ -35,7 +35,9 @@ async function shot(selector, name, pad = 0) {
 await click(`t === "Operation Typhoon"`); await sleep(3000);
 await click(`t === "Metrics" || l === "Metrics"`); await sleep(1500);
 for (const [metric, cards] of [["Timing", ["Day of greatest concentration", "Posture, as a share"]], ["Depth", ["Projected depth to 5 December"]], ["Phasing", ["Candidate phases (provisional)"]]]) {
-  await click(`e.getAttribute("role") === "radio" && t === "${metric}"`); await sleep(6000); // map fit + tiles
+  await click(`e.getAttribute("role") === "radio" && t === "${metric}"`); await sleep(1000);
+  await js(`(() => { const b = [...document.querySelectorAll("button")].find((e) => /on map/i.test(e.textContent)); if (b && b.getAttribute("aria-pressed") !== "true") b.click(); })()`);
+  await sleep(6000); // map fit + tiles
   for (const c of cards) await shot(`section[aria-label="${c}"]`, `${metric.toLowerCase()}_${c.split(/[ ,]/)[0].toLowerCase()}`);
   await shot(".maplibregl-map", `${metric.toLowerCase()}_map`);
 }

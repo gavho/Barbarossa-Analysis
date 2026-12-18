@@ -214,39 +214,72 @@ export function tempo(points: FC, dv: FC, start: string, end: string): Tempo {
 }
 
 // ---------------------------------------------------------------- phasing (provisional)
-export interface Phase { start: string; end: string; days: number; shares: PostureShare; speed: number }
-/** Splits a series into k consecutive runs with the least squared distance to each run's own mean; returns where runs 2..k begin. */
-export function splitSeries(x: number[][], k: number, shortest = 2): number[] {
-  const cost = (a: number, b: number) => x[0].reduce((s, _, j) => { const v = x.slice(a, b).map((r) => r[j]), m = mean(v); return s + v.reduce((t, y) => t + (y - m) ** 2, 0); }, 0);
-  const best = (from: number, parts: number): [number, number[]] => {
-    if (parts === 1) return x.length - from >= shortest ? [cost(from, x.length), []] : [Infinity, []];
-    let out: [number, number[]] = [Infinity, []];
-    for (let cut = from + shortest; cut <= x.length - shortest * (parts - 1); cut++) {
-      const [c, rest] = best(cut, parts - 1), total = cost(from, cut) + c;
-      if (total < out[0]) out = [total, [cut, ...rest]];
-    }
-    return out;
-  };
-  return best(0, k)[1];
+/** `drawn`: mean divisions on the map a day; `averaged`: days whose speed is averaged over a gap of 3+ days. */
+export interface Phase { start: string; end: string; days: number; shares: PostureShare; speed: number; drawn: number; averaged: number }
+/** The least total squared distance to each run's own mean, splitting x into k runs of at least `shortest` rows:
+ * optimal partitioning by dynamic programming over prefix sums. `cuts` are where runs 2..k begin. */
+function bestSplit(x: number[][], k: number, shortest: number): { cost: number; cuts: number[] } {
+  const n = x.length, d = x[0]?.length ?? 0;
+  if (k * shortest > n) return { cost: Infinity, cuts: [] };
+  const S = Array.from({ length: d }, (_, j) => x.reduce((a, r, i) => (a.push(a[i] + r[j]), a), [0]));
+  const Q = Array.from({ length: d }, (_, j) => x.reduce((a, r, i) => (a.push(a[i] + r[j] ** 2), a), [0]));
+  const cost = (a: number, b: number) => S.reduce((c, s, j) => c + Q[j][b] - Q[j][a] - (s[b] - s[a]) ** 2 / (b - a), 0);
+  const D = Array.from({ length: k + 1 }, () => new Array<number>(n + 1).fill(Infinity)), from = D.map(() => new Array<number>(n + 1).fill(0));
+  D[0][0] = 0;
+  for (let p = 1; p <= k; p++) for (let i = p * shortest; i <= n; i++) for (let j = (p - 1) * shortest; j <= i - shortest; j++) {
+    const c = D[p - 1][j] + cost(j, i);
+    if (c < D[p][i]) { D[p][i] = c; from[p][i] = j; }
+  }
+  const cuts: number[] = [];
+  for (let p = k, i = n; p > 1; p--) { i = from[p][i]; cuts.unshift(i); }
+  return { cost: Math.max(0, D[k][n]), cuts };
 }
-/** Candidate phases: the full days split in three where posture shares and speed change most. Empty when too few full days. */
-export function phasing(points: FC, dv: FC, start: string, end: string): Phase[] {
-  const full = fullDays(members(points), isoDates(start, end, 1)), t = tempo(points, dv, start, end), all = timing(points, start, end).days;
-  const rows = full.flatMap((date) => {
-    const v = t.groups.flatMap((g) => g.days.find((d) => d.date === date)?.speed ?? []), shares = all.find((d) => d.date === date)!.shares;
-    return v.length ? [{ date, shares, speed: mean(v) }] : []; // the last day has no speed: nothing follows it
+/** Splits a series into k consecutive runs with the least squared distance to each run's own mean; returns where runs 2..k begin. */
+export const splitSeries = (x: number[][], k: number, shortest = 2): number[] => bestSplit(x, k, shortest).cuts;
+/** Lets the data choose how many runs (1..maxK): each column is scaled by a robust estimate of its day-to-day noise, then the
+ * k with the least cost + k (columns + 1) ln n wins, a BIC penalty, as in ruptures' penalized search. k = 1: no clear change. */
+export function chooseSplit(x: number[][], maxK = 5, shortest = 2): number[] {
+  const n = x.length, d = x[0]?.length ?? 0;
+  if (n < 2 * shortest) return [];
+  const z = Array.from({ length: d }, (_, j) => {
+    const col = x.map((r) => r[j]), noise = median(col.slice(1).map((v, i) => Math.abs(v - col[i]))) / (0.6745 * Math.SQRT2);
+    const sd = noise > 0 ? noise : (Math.max(...col) - Math.min(...col)) * 1e-3 || 1; // shortcut: a noiseless column counts any step as real
+    return col.map((v) => v / sd);
   });
+  const rows = x.map((_, i) => z.map((c) => c[i])), pen = (d + 1) * Math.log(n);
+  let best = { score: Infinity, cuts: [] as number[] };
+  for (let k = 1; k <= maxK; k++) { const r = bestSplit(rows, k, shortest), score = r.cost + k * pen; if (score < best.score) best = { score, cuts: r.cuts }; }
+  return best.cuts;
+}
+/** One row per day for the front as a whole, so no group has to be on the map: posture shares of the divisions drawn, and the
+ * median km/day of the divisions moving that day (at least 10 of them, or the day is left out). */
+function frontSeries(points: FC, start: string, end: string) {
+  const ms = members(points), legs = new Map<string, { v: number; gap: number }[]>();
+  for (const m of ms) for (let i = 1; i < m.days.length; i++) {
+    const [a, p] = m.days[i - 1], [b, q] = m.days[i], gap = daysBetween(a, b), v = Math.hypot(...step(p, q)) / gap;
+    for (let n = 0; n < gap; n++) { const d = addDays(a, n); (legs.get(d) ?? legs.set(d, []).get(d)!).push({ v, gap }); }
+  }
+  return timing(points, start, end).days.flatMap((d) => {
+    const l = legs.get(d.date) ?? [];
+    return l.length >= 10 && d.date < end ? [{ date: d.date, shares: d.shares, drawn: d.drawn, speed: median(l.map((x) => x.v)), averaged: median(l.map((x) => x.gap)) >= 3 }] : [];
+  });
+}
+/** Candidate phases: every usable day split where posture shares and speed change most, the number of phases chosen by the data.
+ * Empty when fewer than 6 days are usable. */
+export function phasing(points: FC, _dv: FC, start: string, end: string): Phase[] {
+  const rows = frontSeries(points, start, end);
   if (rows.length < 6) return [];
-  const top = Math.max(...rows.map((r) => r.speed)) || 1, cuts = splitSeries(rows.map((r) => [...POSTURES.map((p) => r.shares[p]), r.speed / top]), 3);
+  const cuts = chooseSplit(rows.map((r) => [...POSTURES.map((p) => r.shares[p]), r.speed]), 5, rows.length > 20 ? 3 : 2);
   return [0, ...cuts].map((a, i): Phase => {
     const part = rows.slice(a, cuts[i] ?? rows.length);
     return { start: part[0].date, end: part[part.length - 1].date, days: part.length, speed: mean(part.map((r) => r.speed)),
+      drawn: mean(part.map((r) => r.drawn)), averaged: part.filter((r) => r.averaged).length,
       shares: Object.fromEntries(POSTURES.map((p) => [p, mean(part.map((r) => r.shares[p]))])) as PostureShare };
   });
 }
 
 /** The candidate phases on the map: each dated segment of the group paths tagged with its phase (0 = outside every phase,
- * a day not compared), and at each later phase's first day a line joining the groups' positions, north to south. */
+ * a day not used), and at each later phase's first day a line joining the positions of the groups placed that day, north to south. */
 export function phasingMap(points: FC, dv: FC, start: string, end: string): { paths: FC; lines: FC } {
   const phases = phasing(points, dv, start, end), ms = members(points), ids = northToSouth(ms);
   const phaseOf = (d: string) => phases.findIndex((p) => d >= p.start && d <= p.end) + 1;

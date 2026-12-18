@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Feature, LineString, Point as GeoPoint } from "geojson";
 import { EMBEDDED, type FC } from "@/data";
-import { depth, dispersion, groupFlow, isoDates, phasing, phasingMap, simultaneity, splitSeries, step, tempo, timing, travel } from "./opdesign";
+import { depth, dispersion, chooseSplit, groupFlow, isoDates, phasing, phasingMap, simultaneity, splitSeries, step, tempo, timing, travel } from "./opdesign";
 
 const E1 = 1 / (111.195 * Math.cos(54 * Math.PI / 180)); // degrees of longitude per km at 54N
 const at = (n: number, cid: number | null, day: number, km: number, lat = 54): Feature => ({ type: "Feature", geometry: { type: "Point", coordinates: [30 + km * E1, lat] },
@@ -107,10 +107,29 @@ describe("operational design", () => {
   it("splits a series where it changes", () => {
     expect(splitSeries([[0], [0], [0], [5], [5], [9], [9], [9]], 3)).toEqual([3, 5]);
     const r = EMBEDDED.regions.typhoon;
-    expect(phasing(r.points, r.dv, "1941-09-28", "1941-10-13")).toHaveLength(3);
+    // dynamic programming finds the same optimum as trying every split
+    const brute = (x: number[][], k: number) => {
+      const c = (a: number, b: number) => { const v = x.slice(a, b).map((y) => y[0]), m = v.reduce((s, y) => s + y, 0) / v.length; return v.reduce((s, y) => s + (y - m) ** 2, 0); };
+      let best = [Infinity, 0, 0];
+      for (let i = 2; i <= x.length - 4; i++) for (let j = i + 2; j <= x.length - 2; j++) { const t = c(0, i) + c(i, j) + c(j, x.length); if (t < best[0]) best = [t, i, j]; }
+      return best.slice(1);
+    };
+    const noisy = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9, 7, 9, 3].map((v) => [v]);
+    expect(splitSeries(noisy, 3)).toEqual(brute(noisy, 3));
+    let seed = 7; // fixed pseudo-random noise (a linear congruential generator), so the test never varies
+    const noise = Array.from({ length: 30 }, () => (seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31 - 0.5), jitter = (i: number) => noise[i];
+    expect(chooseSplit(Array.from({ length: 30 }, (_, i) => [(i < 10 ? 0 : i < 20 ? 20 : 8) + jitter(i)]), 5, 3)).toEqual([10, 20]);
+    expect(chooseSplit(Array.from({ length: 30 }, (_, i) => [jitter(i)]), 5, 3)).toEqual([]);
+    // gaps allowed: phases cover the usable days in order, and Smolensk, with few days of every group present, still splits
+    const ph = phasing(r.points, r.dv, "1941-09-28", "1941-10-13");
+    expect(ph.map((p) => [p.start, p.end])).toEqual([["1941-09-28", "1941-09-30"], ["1941-10-01", "1941-10-07"], ["1941-10-08", "1941-10-12"]]);
+    for (const p of ph) expect(Object.values(p.shares).reduce((a, b) => a + b, 0)).toBeCloseTo(1, 5);
+    const sm = EMBEDDED.regions.smolensk, sp = phasing(sm.points, sm.dv, "1941-07-10", "1941-09-10");
+    expect(sp.length).toBeGreaterThan(1);
+    expect(sp.reduce((a, p) => a + p.days, 0)).toBeGreaterThan(55);
     const m = phasingMap(r.points, r.dv, "1941-09-28", "1941-10-13");
-    expect(new Set(m.paths.features.map((f) => f.properties?.phase))).toEqual(new Set([0, 1, 2, 3]));
-    expect(m.lines.features.map((f) => f.properties?.date)).toEqual(["1941-09-30", "1941-10-02"]);
+    expect(new Set(m.paths.features.map((f) => f.properties?.phase))).toEqual(new Set([1, 2, 3])); // no day left out now: every segment has a phase;
+    expect(m.lines.features.map((f) => f.properties?.date)).toEqual(["1941-10-01", "1941-10-08"]);
     for (const l of m.lines.features) for (const p of (l.geometry as LineString).coordinates) expect(p.every(Number.isFinite)).toBe(true);
   });
 });

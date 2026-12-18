@@ -225,17 +225,18 @@ function Phasing({ s, region }: { s: State; region: RegionId }) {
   const phases = phasingOf(s, region);
   return (
     <Card title="Candidate phases (provisional)" help="phasing">
-      {!phases.length && <p className="text-[12px]">Too few days have every group on the map to look for phases.</p>}
+      {!phases.length && <p className="text-[12px]">Too few days have enough divisions moving to look for phases.</p>}
+      {phases.length === 1 && <p className="text-[12px]">No clear change of character over the period.</p>}
       {phases.length > 0 && <Legend items={Object.keys(phases[0].shares).map((k) => [k, postureColors(s)[k]])} />}
       <ol className="flex flex-col gap-2 text-[12px]">
         {phases.map((p, i) => (
           <li key={p.start}>
-            <div className="flex justify-between"><span>{i + 1}. {fmtShort(p.start)} – {fmtShort(p.end)}</span><span className="font-mono text-[11px]">{p.speed.toFixed(1)} km/day</span></div>
+            <div className="flex justify-between"><span>{i + 1}. {fmtShort(p.start)} – {fmtShort(p.end)}</span><span className="font-mono text-[11px]">{p.speed.toFixed(1)} km/day · ~{Math.round(p.drawn)} div.</span></div>
             <ShareBar shares={p.shares} label={`Phase ${i + 1}`} colors={postureColors(s)} />
           </li>
         ))}
       </ol>
-      <Note>Places to look, not phases: where posture and speed changed most, on days with every group on the map. Three is assumed, until Dr. Kirchubel says what phasing should mean here.</Note>
+      <Note>Places to look, not phases: where posture and speed changed most, from every division drawn each day (no group needed). The data chose {phases.length} of up to 5{phases.length === 5 ? ", the most allowed: finer splits would also pass" : ""}. Provisional until Dr. Kirchubel says what phasing should mean here.</Note>
     </Card>
   );
 }

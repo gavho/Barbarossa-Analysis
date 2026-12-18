@@ -26,7 +26,7 @@ established library, on our data.
 | [pysal/mapclassify](https://github.com/pysal/mapclassify) | Four natural-break speed classes | Same grouping of Typhoon days. It reports class maxima (8.3 / 14.5 / 23.7 km/day), we report midpoints between classes (8.6 / 15.0 / 24.7) |
 | [movingpandas/movingpandas](https://github.com/movingpandas/movingpandas) | Division speeds | Within 0.3% (one division compared). It also offers splitting tracks at long gaps; we fade those days |
 | [pysal/pointpats](https://github.com/pysal/pointpats) | Spread (standard distance) | Same to the nearest km on every Typhoon day, and on the Smolensk days compared |
-| [deepcharles/ruptures](https://github.com/deepcharles/ruptures) | Candidate phases | Same breaks in Typhoon: 30 September and 2 October |
+| [deepcharles/ruptures](https://github.com/deepcharles/ruptures) | Candidate phases | Same breaks in Typhoon (30 September, 2 October) for the earlier method, on complete days with three phases fixed. Not yet rerun for the gap-tolerant method below (needs `pip install ruptures`) |
 
 These confirm the arithmetic. They do not confirm that a measure is the right reading of the doctrine; that is for the historians.
 
@@ -66,7 +66,37 @@ These confirm the arithmetic. They do not confirm that a measure is the right re
 - **Timing.** Whole front tightest on 7 October (190 km), with 6 October 1 km behind. Within groups, 2 October (58 km).
   The share attacking peaks on 6 October (54%). No second concentration: 13 October, the only later comparable day, is 195 km.
 - **Depth.** To 5 December: 463 to 664 km at net advance, 664 to 861 km at average speed. Not a forecast.
-- **Phasing (provisional).** Breaks at 30 September and 2 October, assuming three phases.
+- **Phasing (provisional).** Three phases, chosen by the data: 28-30 Sep (11.3 km/day, 9% attacking), 1-7 Oct (16.1 km/day,
+  35% attacking), 8-12 Oct (9.0 km/day, 18% attacking, but only about 43 divisions a day on the map). Method below.
+
+## Phasing without complete days (18 December)
+The first version used only days with all five groups at half strength and always split them in three: 8 days for Typhoon,
+only 4 of 63 for Smolensk, although Smolensk has 46-63 of 85 divisions on the map every day. Groups go missing; the front does
+not. So phasing now reads the front as a whole, and no group has to be present:
+
+- Each day: posture shares of the divisions drawn, and the median km/day of the divisions moving that day (from each division's
+  own positions on consecutive observed days). Days with fewer than 10 moving divisions are left out (none in either operation), and so is the last day, which has no next position.
+- The days are split into consecutive stretches with the least squared distance to each stretch's own mean (optimal
+  partitioning, exact). Each column is first scaled by a robust estimate of its day-to-day noise.
+- The number of stretches is chosen by the data, 1 to 5: the least cost + k (columns + 1) ln n, a BIC penalty as in ruptures'
+  penalized search. 1 would mean no clear change.
+
+**Typhoon** keeps three phases at any cap (above). The breaks move from 30 Sep / 2 Oct to 1 Oct / 8 Oct, because the days
+with the south missing now count.
+
+**Smolensk** (computed, not shown in the app yet):
+
+| Phase | Days | km/day | Attack | Move | Defend | Reserve | Divisions a day |
+|---|---|---|---|---|---|---|---|
+| 10-20 Jul | 11 | 16.5 | 24% | 49% | 13% | 14% | 60 |
+| 21-27 Jul | 7 | 12.8 | 24% | 24% | 32% | 19% | 58 |
+| 28 Jul-4 Aug | 8 | 7.6 | 15% | 17% | 52% | 15% | 58 |
+| 5-8 Aug | 4 | 7.2 | 2% | 12% | 57% | 29% | 59 |
+| 9 Aug-9 Sep | 32 | 6.5 | 9% | 12% | 45% | 34% | 52 |
+
+Caveat: Smolensk takes the most phases allowed. With a cap of 9 it takes all 9, splitting the last month again at 23 Aug
+(11.9 km/day to 27 Aug) and 7 Sep. Its series are smooth from day to day, so the noise estimate is low and the penalty weak:
+finer splits always pass. How coarse a phase should be is a question for Dr. Kirchubel.
 
 ## Against the 11 December meeting (Typhoon, checked 18 December)
 | Asked (transcript time) | Delivered |
@@ -85,8 +115,8 @@ These confirm the arithmetic. They do not confirm that a measure is the right re
 
 Groups are numbered as lines 1-5 north to south in the app (1 = group 3, 2 = 0, 3 = 4, 4 = 1, 5 = 2); the cluster ID is on hover.
 
-All five tests now draw on the map with "On map". Timing draws one ring per comparable day, centred on the fixed 65 divisions, with that day's standard distance as its radius; the tightest day (7 Oct) is thickest. Phasing colours each dated path segment by its candidate phase (grey = a day not compared), and draws a line through the groups on each phase's first day (30 Sep, 2 Oct).
+All five tests now draw on the map with "On map". Timing draws one ring per comparable day, centred on the fixed 65 divisions, with that day's standard distance as its radius; the tightest day (7 Oct) is thickest. Phasing colours each dated path segment by its candidate phase, and draws a line through the groups placed on each phase's first day (1 Oct, 8 Oct; a group under half drawn is skipped).
 
 ## Open questions
 - Four or five days for Typhoon (Dr. Matei).
-- The meaning of phasing (Dr. Kirchubel). Too few Smolensk days are complete to suggest phases there.
+- The meaning of phasing (Dr. Kirchubel), and how coarse a phase should be: Smolensk always takes the most phases allowed.

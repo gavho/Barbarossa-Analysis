@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Typhoon five tests</title>
-<meta name="claude:search" content="An illustrated explainer of five tests of operational design (simultaneity, timing, tempo, phasing, depth) measured on Operation Typhoon, 28 September to 13 October 1941. Each test has an annotated figure, how it is computed, the result and its caveats, followed by a check of each request from a planning meeting against what was built and the questions still open. Reads like a research briefing or methods appendix.">
+<meta name="claude:search" content="An illustrated explainer of five tests of operational design (simultaneity, timing, tempo, phasing, depth) measured on Operation Typhoon, 28 September to 13 October 1941. Each test has an annotated figure, how it looks on the map, how it is computed, the result and its caveats, followed by a check of each request from a planning meeting against what was built and the questions still open. Reads like a research briefing or methods appendix.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -63,11 +63,11 @@ footer{font-size:14px;color:var(--soft)}
       <li><span class="n">1</span><b>84 km</b><span>Simultaneity: widest gap between the lines, 6 Oct. Headings 36°–85°, parallel, no pincer.</span></li>
       <li><span class="n">2</span><b>7 Oct</b><span>Timing: whole front tightest (190 km), one day after the attack share peaked (54%).</span></li>
       <li><span class="n">3</span><b>4 of 15</b><span>Tempo: days at the fastest speed for the southern lines 4 and 5. Lines 1 and 3: none.</span></li>
-      <li><span class="n">4</span><b>30 Sep · 2 Oct</b><span>Phasing (provisional): where posture and speed changed most.</span></li>
+      <li><span class="n">4</span><b>1 Oct · 8 Oct</b><span>Phasing (provisional): where posture and speed changed most, read from every division drawn.</span></li>
       <li><span class="n">5</span><b>463–861 km</b><span>Depth: where the pace would have carried them by 5 Dec, not a forecast.</span></li>
     </ol>
   </div>
-  <figure><img src="img/Typhoon_0_overview.png" alt="Overview of the five tests: for each, a diagram of how it is measured, what was asked, and the Typhoon result" width="2000" height="2636"><figcaption>How each test is measured. The full-size figure opens in its own section below each test.</figcaption></figure>
+  <figure><img src="img/Typhoon_0_overview.png" alt="Overview of the five tests: for each, a diagram of how it is measured, what was asked, and the Typhoon result" width="2000" height="2636"><figcaption>How each test is measured. Each test has its own section below, with its figure and how it looks on the map.</figcaption></figure>
 </div></header>
 
 <div class="band" style="padding-block:0"><div class="wrap"><nav class="scroll" aria-label="Sections">
@@ -94,6 +94,7 @@ footer{font-size:14px;color:var(--soft)}
 
 <section class="test band" id="timing"><div class="figs">
     <img src="img/Typhoon_4_timing.png" alt="Spread of the divisions by day, and posture as a share of the divisions drawn" loading="lazy" width="2000" height="2010">
+    <img src="img/Typhoon_7_on_the_map.png" alt="Timing rings and phase-coloured group paths as drawn on the map" loading="lazy" width="2000" height="2270">
   </div>
   <div>
     <div class="kicker"><span class="n">2</span>Timing</div>
@@ -104,7 +105,8 @@ footer{font-size:14px;color:var(--soft)}
     <p>Standard distance is the root-mean-square distance of the divisions from their common centre. The same 65 divisions are measured on the 9 days with every group on the map, so missing divisions cannot fake a tighter front. Counting every division drawn would name 9 October, only because the south is missing.</p>
     <ul><li>The share attacking peaks on 6 October (54%).</li>
       <li>No second concentration toward the 13th: 13 October is 195 km.</li>
-      <li>Posture is now shown as shares by default, on the Charts tab too.</li></ul>
+      <li>Posture is now shown as shares by default, on the Charts tab too.</li>
+      <li>On the map: one ring per comparable day around the divisions' centre, with that day's spread as its radius. The rings shrink to 7 Oct, drawn thickest, while the centres march east.</li></ul>
     <p class="caveat">Concentration can also mean divisions held up in combat (raised at 12:34). The test assumes a war of movement, as agreed.</p>
   </div>
 </section>
@@ -131,16 +133,18 @@ footer{font-size:14px;color:var(--soft)}
 </section>
 
 <section class="test band" id="phasing"><div class="figs">
-    <img src="img/Typhoon_6_phasing.png" alt="Three candidate phases with posture shares and mean speed" loading="lazy" width="2000" height="1026">
+    <img src="img/Typhoon_6_phasing.png" alt="Three candidate phases with posture shares and mean speed" loading="lazy" width="2000" height="1074">
+    <img src="img/Typhoon_7_on_the_map.png" alt="Timing rings and phase-coloured group paths as drawn on the map" loading="lazy" width="2000" height="2270">
   </div>
   <div>
     <div class="kicker"><span class="n">4</span>Phasing <span class="pill">provisional</span></div>
-    <h2>The character changed around 30 September and 2 October</h2>
-    <div class="big">15.2 → 20.9 → 15.5</div>
-    <p>Mean km/day of the three stretches: 28–29 Sep, 30 Sep–1 Oct, 2–7 Oct. The attack share rises from almost none to over a third.</p>
+    <h2>The character changed around 1 and 8 October</h2>
+    <div class="big">11.3 → 16.1 → 9.0</div>
+    <p>Mean km/day of the three stretches: 28–30 Sep, 1–7 Oct, 8–12 Oct. The attack share is 9%, then 35%, then 18% as moving takes over.</p>
     <h3>How it is measured</h3>
-    <p>The 8 complete days are split into three runs, so that posture shares and speed vary least within each. The change-point library ruptures finds the same breaks.</p>
-    <p class="caveat">Not asked for yet. What a phase should mean waits on Dr. Kirchubel (21:19), and three phases is an assumption. It is shown only so there is something concrete to react to.</p>
+    <p>Each day gives the posture shares of every division drawn and the median speed of the divisions moving, so no group has to be on the map. The days are split into stretches that vary least within each, and the data chooses how many: three, of up to five tried.</p>
+    <p>On the map, each group path is coloured by its phase, and a dashed line joins the groups placed on 1 Oct and on 8 Oct, where each new phase begins. On 8 Oct the southern groups are under half drawn, so that line stops short.</p>
+    <p class="caveat">The first version used only the 8 days with every group present and assumed three phases (breaks 30 Sep, 2 Oct). The last stretch rests on about 43 divisions a day. What a phase should mean waits on Dr. Kirchubel (21:19).</p>
   </div>
 </section>
 
@@ -161,7 +165,7 @@ footer{font-size:14px;color:var(--soft)}
 
 <section class="band" id="asked" style="border-top:1px solid var(--rule)"><div class="wrap">
   <h2>Every Typhoon request from 11 December is built</h2>
-  <p>Each request from the meeting transcript, checked against the app on 18 December. Four gaps were found and fixed today.</p>
+  <p>Each request from the meeting transcript, checked against the app on 18 December. Four gaps were found and fixed today, and Timing and Phasing were given map layers like the other three.</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Asked</th><th>When</th><th>Built</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
 </div></section>
 
@@ -169,7 +173,7 @@ footer{font-size:14px;color:var(--soft)}
   <h2>To settle on Friday</h2>
   <ul class="qs">
     <li><b>4 or 5 days</b>The lines use 4 days because 5-day lines land on days with the south missing. Keep 4?</li>
-    <li><b>What phasing means</b>The candidate phases are a placeholder until Dr. Kirchubel defines it.</li>
+    <li><b>What phasing means</b>The phases now come from the data, but how coarse a phase should be is open: Smolensk, computed but not shown yet, always takes the most phases allowed.</li>
     <li><b>Half the divisions or no position</b>A group is placed only when half its divisions are on the map. Is that the right bar for the thin maps of 8–12 Oct?</li>
     <li><b>Chapter figures</b>"Paper style" now turns both the map and the panel black and grey. Which charts go in the chapter, and which are the "circle charts"?</li>
     <li><b>Smolensk next</b>Same code with 2-week intervals, including depth to 5 Dec: how far without the August stop?</li>
@@ -190,10 +194,11 @@ footer{font-size:14px;color:var(--soft)}
     ["“Green over everything else”", "16:56", "Fast-or-fastest share added beside the fastest share", "fixed"],
     ["Average speed and segment length bar charts", "19:03–19:12", "Average speed and path length cards", "ok"],
     ["Path colours by natural breaks (“I will check that”)", "19:52–20:12", "Typhoon's cluster paths now coloured by the four Tempo classes", "fixed"],
-    ["Phasing: ask Dr. Kirchubel", "21:19", "Provisional candidate phases, marked as such", "ok"],
+    ["Phasing: ask Dr. Kirchubel", "21:19", "Provisional candidate phases from every division drawn; the data picks how many", "ok"],
     ["Depth: same bearing, average speed, 4-day lines to 5 Dec", "22:06–24:45", "Projection with net advance as the lower bound", "ok"],
     ["Black on white, greys, topo basemap", "24:55–25:54", "Paper style for the map and the panel", "ok"],
     ["Lines numbered 1–5 north to south", "email, 17 Dec", "Every Metrics card and map label; cluster ID on hover", "fixed"],
+    ["Every test visible on the map, not only in charts", "18 Dec (ours)", "Timing: daily spread rings; Phasing: paths by phase and lines where each began", "fixed"],
     ["Smolensk: 2-week lines and depth to 5 Dec", "28:15–29:54", "Lines and tempo shown; the rest after this review", "next"],
   ];
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

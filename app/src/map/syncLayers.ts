@@ -147,7 +147,8 @@ function specs(def: LayerDef, st: LayerStyle, s: State, src: string): LayerSpeci
   const label = labelText(def.id);
   if (label && st.labels !== false && (st.labels || def.id === "areas")) {
     out.push({ ...base, id: `${def.id}-labels`, type: "symbol",
-      layout: { ...layout, "symbol-placement": def.kind === "circle" || def.id === "spreadgroups" || def.id === "isolines" ? "point" : def.id === "divspans" || def.id === "depthlines" || def.id === "phaselines" ? "line-center" : "line", "text-field": label as never, "text-font": FONT, "text-size": 11, "text-letter-spacing": 0.05,
+      layout: { ...layout, "symbol-placement": def.kind === "circle" || def.id === "spreadgroups" || def.id === "isolines" ? "point" : def.id === "divspans" || def.id === "depthlines" || def.id === "phaselines" ? "line-center" : "line", "text-field": label as never, "symbol-spacing": def.id === "timingrings" ? 2000 : 250, // a ring is long: one or two labels, not ten
+         "text-font": FONT, "text-size": 11, "text-letter-spacing": 0.05,
         ...(def.id.endsWith("vec") || def.id === "phaseavg" || def.id === "checkpaths" || def.id === "matchreal" ? { "text-size": 22, "symbol-spacing": 70, "text-keep-upright": false, "text-allow-overlap": true } : {}),
         ...(def.id === "isolines" ? { "text-size": 13, "text-allow-overlap": true, "text-radial-offset": 0.6, "text-variable-anchor": ["right", "bottom", "left", "bottom-left", "top"] } : {}), // upright at the northern end (the first point), on whichever side is free
         ...(def.kind === "circle" ? { "text-offset": [0.9, 0.9], "text-allow-overlap": true } : {}) },
