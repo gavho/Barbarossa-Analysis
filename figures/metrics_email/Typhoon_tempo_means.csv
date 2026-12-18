@@ -1,0 +1,10 @@
+table,name,cluster_id,divisions,range_km_day,mean_km_day,group_days
+speed class,slowest,,,under 8.6,5.9,22
+speed class,slower,,,8.6-15.0,11.2,21
+speed class,fast,,,15.0-24.7,18.7,23
+speed class,fastest,,,over 24.7,30.9,9
+average line,1 (north),3,14,,12.8,15
+average line,2,0,36,,12.5,15
+average line,3,4,13,,13.9,15
+average line,4,1,10,,16.3,15
+average line,5 (south),2,10,,16.0,15

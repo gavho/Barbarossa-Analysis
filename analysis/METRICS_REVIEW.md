@@ -1,8 +1,8 @@
 # Operational-design tests: method and review (14 December 2026)
 
 Tests for Ch. 9, asked for at the 11 December meeting: simultaneity, timing, tempo, phasing, depth. All five are in
-`app/src/lib/opdesign.ts`. The app shows **Simultaneity and Tempo**; the others are switched on by adding their names to
-`SHOWN_METRICS` in `app/src/config/presets.ts`.
+`app/src/lib/opdesign.ts`. Since 17 December the app shows **all five for Typhoon** and only Simultaneity and Tempo for
+Smolensk, which waits for the Typhoon review (`SHOWN_METRICS` in `app/src/config/presets.ts`).
 
 ## Interval
 | Area | Interval | Source |
@@ -47,10 +47,25 @@ These confirm the arithmetic. They do not confirm that a measure is the right re
   the incomplete date. Balance: 36 divisions in group 0, 10 to 14 in the others.
 - **Tempo.** Days in the fastest class: groups 1 and 2, 4 of 15 each; group 0, 1; groups 3 and 4, none. Average 12.5 to 16.3
   km/day. Groups 1 and 2 have 6 days averaged over a gap.
-- **Timing (hidden).** Whole front tightest on 7 October (190 km), with 6 October 1 km behind. Within groups, 2 October (58 km).
+  Asked for by Dr. Matei, 17 December: the mean of each class (over all 75 group-days, each a median of its divisions), and
+  each average line, numbered north to south. Also in `figures/metrics_email/Typhoon_tempo_means.csv`.
+
+  | Class | Range, km/day | Mean | Group-days |
+  |---|---|---|---|
+  | slowest | under 8.6 | 5.9 | 22 |
+  | slower | 8.6-15.0 | 11.2 | 21 |
+  | fast | 15.0-24.7 | 18.7 | 23 |
+  | fastest | over 24.7 | 30.9 | 9 |
+
+  | Line (north to south) | 1 | 2 | 3 | 4 | 5 |
+  |---|---|---|---|---|---|
+  | Group (cluster ID) | 3 | 0 | 4 | 1 | 2 |
+  | Divisions | 14 | 36 | 13 | 10 | 10 |
+  | Mean km/day | 12.8 | 12.5 | 13.9 | 16.3 | 16.0 |
+- **Timing.** Whole front tightest on 7 October (190 km), with 6 October 1 km behind. Within groups, 2 October (58 km).
   The share attacking peaks on 6 October (54%).
-- **Depth (hidden).** To 5 December: 463 to 664 km at net advance, 664 to 861 km at average speed. Not a forecast.
-- **Phasing (hidden, provisional).** Breaks at 30 September and 2 October, assuming three phases.
+- **Depth.** To 5 December: 463 to 664 km at net advance, 664 to 861 km at average speed. Not a forecast.
+- **Phasing (provisional).** Breaks at 30 September and 2 October, assuming three phases.
 
 ## Open questions
 - Four or five days for Typhoon (Dr. Matei).

@@ -170,7 +170,8 @@ export type SpeedClass = (typeof SPEED_CLASSES)[number];
 /** `averaged`: that day's speed is mostly a mean over a gap of 3+ days without positions. */
 export interface TempoDay { date: string; speed: number; cls: SpeedClass; averaged: boolean }
 export interface TempoGroup { cid: number; divisions: number; days: TempoDay[]; fastest: number; share: number; avg: number; length: number; averaged: number }
-export interface Tempo { breaks: number[]; gvf: number; period: number; groups: TempoGroup[]; paths: FC }
+/** `means`: mean speed of the group-days in each class, in SPEED_CLASSES order (NaN for an empty class). */
+export interface Tempo { breaks: number[]; means: number[]; gvf: number; period: number; groups: TempoGroup[]; paths: FC }
 
 /** Speed of a group on a day = the median over its divisions of straight-line km between the positions either side of that
  * day, per day, given only when at least half of them have one. The four classes are Jenks natural breaks over every group's days together. */
@@ -200,7 +201,8 @@ export function tempo(points: FC, dv: FC, start: string, end: string): Tempo {
     const d = g.days.find((x) => x.date === String(f.properties?.Date).slice(0, 10));
     return d ? [{ type: "Feature" as const, geometry: f.geometry, properties: { Cluster_ID: g.cid, date: d.date, km_day: Math.round(d.speed * 10) / 10, speed: d.cls, rank: SPEED_CLASSES.indexOf(d.cls), averaged: d.averaged } }] : [];
   }));
-  return { breaks, gvf, period, groups, paths: fc(paths) };
+  const means = SPEED_CLASSES.map((c) => { const v = groups.flatMap((g) => g.days.filter((d) => d.cls === c).map((d) => d.speed)); return v.length ? mean(v) : NaN; });
+  return { breaks, means, gvf, period, groups, paths: fc(paths) };
 }
 
 // ---------------------------------------------------------------- phasing (provisional)

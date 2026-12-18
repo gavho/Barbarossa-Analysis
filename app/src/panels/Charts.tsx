@@ -16,6 +16,13 @@ const POSTURES = Object.keys(POSTURE_COLORS);
 const BRANCH_ORDER = BRANCH_COLORS.map((b) => String(b.value));
 const branchColor = (k: string) => BRANCH_COLORS.find((b) => b.value === k)?.color ?? "#8d8d8d";
 
+/** Share of each slice, written inside the ring so it is never clipped; slivers under 4% stay unlabelled. */
+const ringPercent = ({ cx, cy, midAngle = 0, innerRadius, outerRadius, percent = 0 }: { cx: number; cy: number; midAngle?: number; innerRadius: number; outerRadius: number; percent?: number }) => {
+  if (percent < 0.04) return null;
+  const r = (innerRadius + outerRadius) / 2, a = (-midAngle * Math.PI) / 180;
+  return <text x={cx + r * Math.cos(a)} y={cy + r * Math.sin(a)} textAnchor="middle" dominantBaseline="central" fontSize={10} fill="#fff" stroke="#000" strokeWidth={2} paintOrder="stroke">{Math.round(percent * 100)}%</text>;
+};
+
 export function Charts() {
   const s = useStore();
   if (s.page === "home") return <HomeStats s={s} />;
@@ -91,6 +98,7 @@ function RegionCharts({ s }: { s: State }) {
             <ResponsiveContainer key={i} width="100%" height={150}>
               <PieChart>
                 <Pie data={data} dataKey="count" nameKey="key" innerRadius={30} outerRadius={55} paddingAngle={1} isAnimationActive={false}
+                  label={ringPercent} labelLine={false}
                   onClick={(d) => filter("Posture", String((d as unknown as { key: string }).key))} cursor="pointer" stroke="var(--card)">
                   {data.map((d) => <Cell key={d.key} fill={POSTURE_COLORS[d.key] ?? "#8d8d8d"} />)}
                 </Pie>

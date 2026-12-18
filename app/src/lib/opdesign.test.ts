@@ -54,6 +54,9 @@ describe("operational design", () => {
     expect(top("slowest")).toBeLessThan(top("slower"));
     expect(top("slower")).toBeLessThan(top("fast"));
     expect(top("fast")).toBeLessThan(top("fastest"));
+    expect(t.means[0]).toBeLessThan(t.breaks[0]);
+    t.means.slice(1, 3).forEach((m, i) => { expect(m).toBeGreaterThan(t.breaks[i]); expect(m).toBeLessThan(t.breaks[i + 1]); });
+    expect(t.means[3]).toBeGreaterThan(t.breaks[2]);
     expect(t.groups.reduce((a, g) => a + g.divisions, 0)).toBe(83);
     const rows = simultaneity(r.points, "1941-09-28", "1941-10-13", 3).rows;
     expect(rows.map((x) => x.date)).toEqual(["1941-09-28", "1941-10-01", "1941-10-04", "1941-10-07", "1941-10-10", "1941-10-13"]);

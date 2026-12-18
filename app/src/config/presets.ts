@@ -94,13 +94,15 @@ export const PHASE_LAYERS: LayerDef[] = [
 ];
 
 /** The five tests of the operation (Ch. 9) and the map layers each owns. All are built; only those in SHOWN_METRICS
- * appear in the app, so showing another means adding its name there. */
+ * appear on that page, so showing another means adding its name there. Smolensk waits for the Typhoon review. */
 export type Metric = "simultaneity" | "timing" | "tempo" | "phasing" | "depth";
-export const SHOWN_METRICS: Metric[] = ["simultaneity", "tempo"];
+const ALL_METRICS: Metric[] = ["simultaneity", "timing", "tempo", "phasing", "depth"];
+const SHOWN: Partial<Record<PageId, Metric[]>> = { typhoon: ALL_METRICS, smolensk: ["simultaneity", "tempo"] };
+export const SHOWN_METRICS = (page: PageId): Metric[] => SHOWN[page] ?? [];
 export const METRIC_MAP: Record<Metric, LayerId[]> = {
   simultaneity: ["isopaths", "isolines", "isodots"], timing: [], tempo: ["tempopaths"], phasing: [], depth: ["depthpaths", "depthlines", "depthdots"],
 };
-export const hasMetrics = (page: PageId) => page === "typhoon" || page === "smolensk";
+export const hasMetrics = (page: PageId) => SHOWN_METRICS(page).length > 0;
 const METRIC_LAYERS: LayerDef[] = [
   { id: "tempopaths", title: "Tempo · Group Paths by Speed", kind: "line", time: "none", cluster: "dv", fields: ["Cluster_ID", "date", "km_day", "speed", "averaged"] },
   { id: "isopaths", title: "Simultaneity · Group Tracks", kind: "line", time: "none", cluster: "dv", fields: ["Cluster_ID"] },
@@ -110,7 +112,7 @@ const METRIC_LAYERS: LayerDef[] = [
   { id: "depthlines", title: "Depth · Projected Lines of Equal Time", kind: "line", time: "none", cluster: "none", fields: ["date"] },
   { id: "depthdots", title: "Depth · Projected End Points", kind: "circle", time: "none", cluster: "dv", fields: ["Cluster_ID", "date", "basis", "km"] },
 ];
-const SHOWN_LAYERS = METRIC_LAYERS.filter((d) => SHOWN_METRICS.some((m) => METRIC_MAP[m].includes(d.id)));
+const shownLayers = (page: PageId) => METRIC_LAYERS.filter((d) => SHOWN_METRICS(page).some((m) => METRIC_MAP[m].includes(d.id)));
 
 /** Which tab of the left bar a layer is listed under. */
 export type LayerGroup = "units" | "clusters" | "phases" | "plan";
@@ -121,7 +123,7 @@ export const groupOf = (id: string): LayerGroup =>
 
 export const layersFor = (page: PageId, plan: boolean): LayerDef[] =>
   page === "home" ? HOME_LAYERS
-    : [...REGION_LAYERS, ...(page === "frontier" ? PHASE_LAYERS : []), ...(hasMetrics(page) ? SHOWN_LAYERS : []), ...(page === "frontier" && plan ? PLAN_LAYERS : [])];
+    : [...REGION_LAYERS, ...(page === "frontier" ? PHASE_LAYERS : []), ...shownLayers(page), ...(page === "frontier" && plan ? PLAN_LAYERS : [])];
 
 export const BRANCH_COLORS: Category[] = [
   { value: "Armored", color: "#B55454" },

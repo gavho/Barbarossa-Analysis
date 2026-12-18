@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import type { FC } from "@/data";
 import { EMBEDDED, type Dataset } from "@/data";
-import { hasMetrics, layersFor, paperStyle, preset, styleKey, type LayerId, type LayerStyle, type Metric, type Mode } from "@/config/presets";
+import { hasMetrics, SHOWN_METRICS, layersFor, paperStyle, preset, styleKey, type LayerId, type LayerStyle, type Metric, type Mode } from "@/config/presets";
 import { timeWindow, type PageId, type RegionId } from "@/config/regions";
 import type { Filters } from "@/map/expressions";
 import type { ClusterSettings } from "@/lib/cluster";
@@ -159,7 +159,7 @@ export function goTo(page: PageId) {
   const { start, end } = timeWindow(page);
   const date = s.date < start || s.date > end ? start : s.date;
   set({
-    page, date, playing: false, selection: null,
+    page, date, playing: false, selection: null, metric: SHOWN_METRICS(page).includes(s.metric) ? s.metric : "simultaneity",
     filters: { geo: null, dv: null, chart: null },
     rightTab: page === "home" ? s.rightTab : s.rightTab === "plan" && page !== "frontier" ? "charts" : s.rightTab,
     unit: page === s.page ? s.unit : null,

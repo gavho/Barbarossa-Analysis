@@ -140,4 +140,15 @@ describe("one analysis view owns the map", () => {
     showDefaults();
     expect(ids.filter((id) => styleOf(get(), id).visible !== preset("frontier", get().mode, id).visible)).toEqual([]);
   });
+
+  it("shows all five tests for Typhoon, only two for Smolensk, and leaves a Typhoon-only test on the way there", async () => {
+    const { get, set, initialState, goTo } = await import("@/state/store");
+    const { SHOWN_METRICS, layersFor } = await import("@/config/presets");
+    expect(SHOWN_METRICS("typhoon")).toHaveLength(5);
+    expect(SHOWN_METRICS("smolensk")).toEqual(["simultaneity", "tempo"]);
+    expect(layersFor("smolensk", false).some((d) => d.id.startsWith("depth"))).toBe(false);
+    set({ ...initialState, page: "typhoon", metric: "depth" });
+    goTo("smolensk");
+    expect(get().metric).toBe("simultaneity");
+  });
 });

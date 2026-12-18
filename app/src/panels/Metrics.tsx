@@ -18,7 +18,11 @@ import { Flow, type FlowNode } from "./Flow";
 import { color, Swatch } from "./Phases";
 import { compass } from "./Vectors";
 
-const ITEMS = SHOWN_METRICS.map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }));
+/** Paper style: one grey ramp each, darker = faster / more aggressive, as in figures/make_posture_charts.py. */
+const GREY_SPEED: Record<string, string> = { slowest: "#d4d4d4", slower: "#9a9a9a", fast: "#555555", fastest: "#000000" };
+const GREY_POSTURE: Record<string, string> = { Attack: "#000000", Move: "#555555", Defend: "#9a9a9a", Reserve: "#d4d4d4" };
+const speedColors = (s: State) => (s.paper !== null ? GREY_SPEED : SPEED_CLASS_COLORS);
+const postureColors = (s: State) => (s.paper !== null ? GREY_POSTURE : POSTURE_COLORS);
 const VIEWS: Record<Metric, (p: { s: State; region: RegionId }) => ReactNode> = { simultaneity: Simultaneity, timing: Timing, tempo: Tempo, phasing: Phasing, depth: Depth };
 
 /** The tests of the operation (Ch. 9), one at a time, each owning the map. */
@@ -26,7 +30,7 @@ export function Metrics() {
   const s = useStore();
   if (s.page === "home" || !hasMetrics(s.page)) return null;
   const layers = METRIC_MAP[s.metric], visible = layers.length > 0 && styleOf(s, layers[0]).visible, View = VIEWS[s.metric];
-  const region = s.page;
+  const region = s.page, items = SHOWN_METRICS(region).map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }));
   /** The test's layers alone on the map, zoomed to what they draw. */
   const show = (metric: Metric) => {
     const ids = METRIC_MAP[metric];
@@ -42,17 +46,16 @@ export function Metrics() {
   const button = (on: boolean) => cn("flex items-center gap-1 rounded-[var(--radius)] border px-2 py-1 text-[12px]", on ? "border-primary bg-primary/15" : "border-border hover:bg-muted");
   return (
     <div className="flex flex-col gap-2.5">
-      <Segmented<Metric> size="sm" value={s.metric} onChange={open} items={ITEMS} className="flex-wrap" />
-      {layers.length > 0 && (
-        <div className="flex items-center gap-1.5">
-          <button onClick={() => (visible ? hide() : show(s.metric))} aria-pressed={visible} className={button(visible)}>
-            {visible ? <Eye size={13} /> : <EyeOff size={13} />} {visible ? "On map" : "Show on map"}
-          </button>
-          <button onClick={() => setPaper(s.paper === null)} aria-pressed={s.paper !== null} className={button(s.paper !== null)}><Printer size={13} /> Paper style</button>
-          <Help id="paper" />
-        </div>
-      )}
-      <View s={s} region={region} />
+      <Segmented<Metric> size="sm" value={s.metric} onChange={open} items={items} className="flex-wrap" />
+      <div className="flex items-center gap-1.5">
+        {layers.length > 0 && <button onClick={() => (visible ? hide() : show(s.metric))} aria-pressed={visible} className={button(visible)}>
+          {visible ? <Eye size={13} /> : <EyeOff size={13} />} {visible ? "On map" : "Show on map"}
+        </button>}
+        <button onClick={() => setPaper(s.paper === null)} aria-pressed={s.paper !== null} className={button(s.paper !== null)}><Printer size={13} /> Paper style</button>
+        <Help id="paper" />
+      </div>
+      {/* the paper look reaches the panel too: group colours go grey, the ramps above keep their order */}
+      <div className="flex flex-col gap-2.5" style={s.paper !== null ? { filter: "grayscale(1)" } : undefined}><View s={s} region={region} /></div>
     </div>
   );
 }
@@ -68,13 +71,13 @@ function Card({ title, help, children }: { title: string; help: string; children
 const Note = ({ children }: { children: ReactNode }) => <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">{children}</p>;
 
 /** One horizontal bar per group, north to south. */
-function Bars({ rows }: { rows: { cid: number; value: number; text: string }[] }) {
+function Bars({ rows }: { rows: { cid: number; value: number; text: string; label?: string }[] }) {
   const max = Math.max(...rows.map((r) => r.value), 1e-9);
   return (
     <ul className="flex flex-col gap-1 text-[12px]">
       {rows.map((r) => (
         <li key={r.cid} className="grid grid-cols-[4.75rem_1fr_6rem] items-center gap-2">
-          <span><Swatch cid={r.cid} /> Group {r.cid}</span>
+          <span title={`Group ${r.cid}`}><Swatch cid={r.cid} /> {r.label ?? `Group ${r.cid}`}</span>
           <span className="h-3 bg-muted"><span className="block h-full bg-foreground/70" style={{ width: `${(r.value / max) * 100}%` }} /></span>
           <span className="text-right font-mono text-[11px]">{r.text}</span>
         </li>
@@ -175,9 +178,9 @@ const Legend = ({ items }: { items: [string, string][] }) => (
   </ul>
 );
 /** One 100% bar of the posture shares. */
-const ShareBar = ({ shares, label }: { shares: PostureShare; label: string }) => {
+const ShareBar = ({ shares, label, colors }: { shares: PostureShare; label: string; colors: Record<string, string> }) => {
   const text = `${label}: ${Object.entries(shares).map(([k, v]) => `${k} ${Math.round(v * 100)}%`).join(", ")}`;
-  return <span role="img" aria-label={text} title={text} className="flex h-3.5">{Object.entries(shares).map(([k, v]) => <span key={k} style={{ width: `${v * 100}%`, background: POSTURE_COLORS[k] }} />)}</span>;
+  return <span role="img" aria-label={text} title={text} className="flex h-3.5">{Object.entries(shares).map(([k, v]) => <span key={k} style={{ width: `${v * 100}%`, background: colors[k] }} />)}</span>;
 };
 
 function Timing({ s, region }: { s: State; region: RegionId }) {
@@ -201,11 +204,11 @@ function Timing({ s, region }: { s: State; region: RegionId }) {
         <Note>Km from the common centre: whole front / within groups, for the same {t.fixed} of {t.divisions} divisions. Only {full.length} of {t.days.length} days have every group on the map; greyed days do not and cannot be compared.</Note>
       </Card>
       <Card title="Posture, as a share" help="postureShare">
-        <Legend items={Object.keys(t.days[0].shares).map((k) => [k, POSTURE_COLORS[k]])} />
+        <Legend items={Object.keys(t.days[0].shares).map((k) => [k, postureColors(s)[k]])} />
         <ul className="flex flex-col gap-0.5 text-[12px]">
           {t.days.map((d) => (
             <li key={d.date} className={cn("grid grid-cols-[3.5rem_1fr_3rem] items-center gap-2", d.front === null && "opacity-40")}>
-              <span className={cn(d.date === t.attackPeak && "font-bold text-primary")}>{fmtShort(d.date)}</span><ShareBar shares={d.shares} label={fmtShort(d.date)} />
+              <span className={cn(d.date === t.attackPeak && "font-bold text-primary")}>{fmtShort(d.date)}</span><ShareBar shares={d.shares} label={fmtShort(d.date)} colors={postureColors(s)} />
               <span className="text-right font-mono text-[11px]">{Math.round(d.shares.Attack * 100)}%</span>
             </li>
           ))}
@@ -221,16 +224,16 @@ function Phasing({ s, region }: { s: State; region: RegionId }) {
   return (
     <Card title="Candidate phases (provisional)" help="phasing">
       {!phases.length && <p className="text-[12px]">Too few days have every group on the map to look for phases.</p>}
-      {phases.length > 0 && <Legend items={Object.keys(phases[0].shares).map((k) => [k, POSTURE_COLORS[k]])} />}
+      {phases.length > 0 && <Legend items={Object.keys(phases[0].shares).map((k) => [k, postureColors(s)[k]])} />}
       <ol className="flex flex-col gap-2 text-[12px]">
         {phases.map((p, i) => (
           <li key={p.start}>
             <div className="flex justify-between"><span>{i + 1}. {fmtShort(p.start)} – {fmtShort(p.end)}</span><span className="font-mono text-[11px]">{p.speed.toFixed(1)} km/day</span></div>
-            <ShareBar shares={p.shares} label={`Phase ${i + 1}`} />
+            <ShareBar shares={p.shares} label={`Phase ${i + 1}`} colors={postureColors(s)} />
           </li>
         ))}
       </ol>
-      <Note>Places to look, not phases: where posture and speed changed most, on days with every group on the map. Three is assumed.</Note>
+      <Note>Places to look, not phases: where posture and speed changed most, on days with every group on the map. Three is assumed, until Dr. Kirchubel says what phasing should mean here.</Note>
     </Card>
   );
 }
@@ -267,35 +270,35 @@ function Tempo({ s, region }: { s: State; region: RegionId }) {
     <>
       <Card title="Speed by day" help="tempo">
         <ul className="mb-2 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px]">
-          {SPEED_CLASSES.map((c, i) => <li key={c} className="flex items-center gap-1"><span aria-hidden className="h-2.5 w-2.5 rounded-sm" style={{ background: SPEED_CLASS_COLORS[c] }} />{c} <span className="text-muted-foreground">{range[i]}</span></li>)}
+          {SPEED_CLASSES.map((c, i) => <li key={c} className="flex items-center gap-1"><span aria-hidden className="h-2.5 w-2.5 rounded-sm" style={{ background: speedColors(s)[c] }} />{c} <span className="text-muted-foreground">{range[i]}{Number.isFinite(t.means[i]) && `, mean ${t.means[i].toFixed(1)}`}</span></li>)}
           <li className="text-muted-foreground">km/day</li>
         </ul>
         <div className="flex flex-col gap-1">
-          {t.groups.map((g) => (
+          {t.groups.map((g, i) => (
             <div key={g.cid} className="grid grid-cols-[4.75rem_1fr] items-center gap-2 text-[12px]">
-              <span><Swatch cid={g.cid} /> Group {g.cid}</span>
+              <span title={`Group ${g.cid}`}><Swatch cid={g.cid} /> Line {i + 1}</span>
               <ol className="flex gap-px" aria-label={`Group ${g.cid} speed by day`}>
                 {dates.map((date) => {
                   const d = g.days.find((x) => x.date === date);
                   if (!d) return <li key={date} title={`${fmtShort(date)}: too few divisions`} aria-label={`${fmtShort(date)}: too few divisions`} className="h-5 flex-1 bg-muted" />;
                   const text = `${fmtShort(d.date)}: ${d.speed.toFixed(1)} km/day, ${d.cls}${d.averaged ? " (averaged over a gap in the maps)" : ""}`;
-                  return <li key={d.date} title={text} aria-label={text} className="h-5 flex-1" style={{ background: SPEED_CLASS_COLORS[d.cls], opacity: d.averaged ? 0.35 : 1 }} />;
+                  return <li key={d.date} title={text} aria-label={text} className="h-5 flex-1" style={{ background: speedColors(s)[d.cls], opacity: d.averaged ? 0.35 : 1 }} />;
                 })}
               </ol>
             </div>
           ))}
         </div>
-        <Note>{t.period} days from {fmtShort(start)}. Faded days are averages over a gap of three or more days in the maps, so a fast day inside the gap would not show. Blank days had a speed for fewer than half the group's divisions.</Note>
+        <Note>Lines 1–5 run north to south ({t.groups.map((g, i) => `${i + 1} = group ${g.cid}`).join(", ")}). {t.period} days from {fmtShort(start)}. Faded days are averages over a gap of three or more days in the maps, so a fast day inside the gap would not show. Blank days had a speed for fewer than half the group's divisions.</Note>
       </Card>
       <Card title="Share of days at the fastest speed" help="fastShare">
-        <Bars rows={t.groups.map((g) => ({ cid: g.cid, value: g.share, text: `${g.fastest}/${t.period} (${Math.round(g.share * 100)}%)` }))} />
+        <Bars rows={t.groups.map((g, i) => ({ cid: g.cid, label: `Line ${i + 1}`, value: g.share, text: `${g.fastest}/${t.period} (${Math.round(g.share * 100)}%)` }))} />
       </Card>
       <Card title="Average speed" help="avgSpeed">
-        <Bars rows={t.groups.map((g) => ({ cid: g.cid, value: g.avg, text: `${g.avg.toFixed(1)} km/day` }))} />
-        {partial.length > 0 && <Note>{partial.map((g) => `Group ${g.cid}: ${g.days.length} of ${t.period} days`).join("; ")}. An average over part of the period cannot be ranked against the full ones.</Note>}
+        <Bars rows={t.groups.map((g, i) => ({ cid: g.cid, label: `Line ${i + 1}`, value: g.avg, text: `${g.avg.toFixed(1)} km/day` }))} />
+        {partial.length > 0 && <Note>{partial.map((g) => `Line ${t.groups.indexOf(g) + 1}: ${g.days.length} of ${t.period} days`).join("; ")}. An average over part of the period cannot be ranked against the full ones.</Note>}
       </Card>
       <Card title="Path length" help="pathLength">
-        <Bars rows={t.groups.map((g) => ({ cid: g.cid, value: g.length, text: `${Math.round(g.length)} km` }))} />
+        <Bars rows={t.groups.map((g, i) => ({ cid: g.cid, label: `Line ${i + 1}`, value: g.length, text: `${Math.round(g.length)} km` }))} />
       </Card>
     </>
   );
