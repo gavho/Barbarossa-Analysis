@@ -38,7 +38,7 @@ code{font:8.5pt Consolas,monospace}
   <div><span class="n">5</span><b>463–861 km</b><span>Depth: where the pace would have carried them by 5 Dec.</span></div>
 </div>
 
-<p><b>Where things stand.</b> Every Typhoon item from 11 December is built and visible in the app, and all five tests now draw on the map as well as in charts. A review of the transcript today found four places where what was built did not match what was asked; all four are fixed (section 2). Smolensk shows simultaneity and tempo only and waits for this review. Phasing is a placeholder until Dr. Kirchubel says what it should mean.</p>
+<p><b>Where things stand.</b> Every Typhoon item from 11 December is built and visible in the app, and all five tests now draw on the map as well as in charts. A review of the transcript found places where what was built did not match what was asked: normalization, average speed and the natural-break colours were fixed on 16 December, the rest on 18 December (section 2). Smolensk shows simultaneity and tempo only and waits for this review. Phasing is a placeholder until Dr. Kirchubel says what it should mean.</p>
 
 <ol class="toc"><li>Request log since 11 December</li><li>What changed</li><li>The five tests</li><li>How the numbers were checked</li><li>Questions for today</li><li>Figures</li></ol>
 
@@ -50,8 +50,8 @@ code{font:8.5pt Consolas,monospace}
 <tr><td>11 Dec</td><td>Meeting, A2</td><td>Balance of forces: divisions per axis, one bar chart (5:35–6:53)</td><td>Balance card: 36 divisions in line 2, 10–14 in each of the others.</td><td class="s done">Done</td></tr>
 <tr><td>11 Dec</td><td>Meeting, A3</td><td>Flow chart from the starting groups, same intervals (7:16–8:24)</td><td>Flow chart; each division counted with its nearest published group, so a gap in the maps is not a switch.</td><td class="s done">Done</td></tr>
 <tr><td>11 Dec</td><td>Meeting, A4</td><td>Day of greatest concentration, compared with the 6 Oct posture peak (11:53–13:30)</td><td>Timing: 7 Oct on a fixed set of 65 divisions; attack share peaks 6 Oct. Map rings added 18 Dec.</td><td class="s done">Done</td></tr>
-<tr><td>11 Dec</td><td>Meeting, A5</td><td>Normalize the total posture chart (13:43–14:06)</td><td>The Timing card used shares, but the Charts-tab chart still showed counts until 18 Dec. It now shows shares by default.</td><td class="s done">Fixed 18 Dec</td></tr>
-<tr><td>11 Dec</td><td>Meeting, A6</td><td>Four natural-break speed classes; fastest days ÷ all days; average speed and segment length; check how path colours are binned (16:56–19:12)</td><td>Tempo cards. Added 18 Dec: the fast-or-fastest share ("green over everything else"), and path colours by the four classes instead of the published one-division speed.</td><td class="s done">Fixed 18 Dec</td></tr>
+<tr><td>11 Dec</td><td>Meeting, A5</td><td>Normalize the total posture chart (13:43–14:06)</td><td>The Charts-tab chart shows each posture as a share of the divisions drawn, by default (Count on a toggle); the Timing card uses shares too.</td><td class="s done">Fixed 16 Dec</td></tr>
+<tr><td>11 Dec</td><td>Meeting, A6</td><td>Four natural-break speed classes; fastest days ÷ all days; average speed and segment length; check how path colours are binned (16:56–19:12)</td><td>Tempo cards: four natural-break classes, share of fastest and of fast-or-fastest days ("green over everything else"), average speed and segment length; path colours by the four classes instead of the published one-division speed.</td><td class="s done">Fixed 16 Dec</td></tr>
 <tr><td>11 Dec</td><td>Meeting, A7</td><td>Depth: projection to 5 Dec on each heading at average speed, 4-day lines (21:53–26:29)</td><td>Depth, with net advance per day as the lower bound.</td><td class="s done">Done</td></tr>
 <tr><td>11 Dec</td><td>Meeting, A8</td><td>Black on white over topo, greys (24:55–25:54)</td><td>Paper style turns the map and, since 17 Dec, the Metrics panel grey.</td><td class="s done">Done</td></tr>
 <tr><td>11 Dec</td><td>Meeting, A9</td><td>Smolensk, same code, 2-week intervals, depth to 5 Dec (27:01–29:54)</td><td>Lines and tempo shown; timing, phasing and depth after this review.</td><td class="s part">Next</td></tr>
@@ -77,15 +77,16 @@ code{font:8.5pt Consolas,monospace}
 <li>Paper style greys the Metrics panel as well as the map; pie charts carry percentage labels.</li>
 <li>Explainer figures 4–6 (timing, depth, phasing).</li>
 </ul>
-<h3>18 December: the four gaps from the transcript review</h3>
+<h3>16 December: normalization, average speed and natural breaks</h3>
 <ul>
 <li><b>Posture chart normalized.</b> The Charts tab shows each posture as a share of the divisions drawn that day, with Count on a toggle. The division count falls from 72 to about 29 on some days, so counts mislead (13:43).</li>
 <li><b>"Green over everything else."</b> Green in the app covers fast and fastest, but only fastest was counted. Fast-or-fastest days, lines 1–5: 4, 6, 6, 8, 8 of 15 (16:56).</li>
+<li><b>Average speed.</b> A group's speed on a day is the median of its divisions' own km/day, never the published speed, which is one member division's leg (19:03).</li>
 <li><b>Path colours.</b> The Progressive-mode cluster paths used the published speed, which is one member division's leg, on a continuous ramp. On Typhoon they now use the four Tempo classes (19:52, "I will check that").</li>
-<li><b>Lines 1–5.</b> Every Metrics card and map label numbers the groups north to south; the cluster ID is on hover. Key: 1 = group 3, 2 = 0, 3 = 4, 4 = 1, 5 = 2.</li>
 </ul>
-<h3>18 December: also</h3>
+<h3>18 December</h3>
 <ul>
+<li><b>Lines 1–5.</b> Every Metrics card and map label numbers the groups north to south; the cluster ID is on hover. Key: 1 = group 3, 2 = 0, 3 = 4, 4 = 1, 5 = 2.</li>
 <li>Timing and Phasing draw on the map (figures 4 and 6 now show both map and chart, like figures 1–3). All five tests now have map layers.</li>
 <li>Phasing reads every division drawn each day instead of only days with every group present, and the data chooses the number of phases. Typhoon's breaks moved from 30 Sep / 2 Oct to 1 / 8 Oct; Smolensk can now be phased (computed, not yet shown).</li>
 <li>The Depth note had the inner and outer bars the wrong way round; corrected.</li>

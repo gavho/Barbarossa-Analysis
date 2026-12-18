@@ -163,7 +163,7 @@ footer{font-size:14px;color:var(--soft)}
 
 <section class="band" id="asked" style="border-top:1px solid var(--rule)"><div class="wrap">
   <h2>Every Typhoon request from 11 December is built</h2>
-  <p>Each request from the meeting transcript, checked against the app on 18 December. Four gaps were found and fixed today, and Timing and Phasing were given map layers like the other three.</p>
+  <p>Each request from the meeting transcript, checked against the app on 18 December. Normalization, average speed and the natural-break colours were fixed on 16 December; the line numbers and the Timing and Phasing map layers on 18 December.</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Asked</th><th>When</th><th>Built</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
 </div></section>
 
@@ -187,11 +187,11 @@ footer{font-size:14px;color:var(--soft)}
     ["Balance of forces, one bar chart over the period", "5:52–6:53", "Balance card, divisions per line", "ok"],
     ["Flow from the starting groups, every N days", "7:16–8:24", "Flow chart: each division counted with its nearest published group", "ok"],
     ["Day of least dispersion, compared with the 6 Oct posture peak", "11:53–13:21", "7 Oct on a fixed set of 65 divisions; attack share peaks 6 Oct", "ok"],
-    ["Normalize the total-posture chart", "13:43", "Charts tab now shows shares by default (count on a toggle)", "fixed"],
-    ["Four natural-break speed classes; fastest days over all days", "16:56–18:55", "Tempo classes, class means, share of fastest days", "ok"],
-    ["“Green over everything else”", "16:56", "Fast-or-fastest share added beside the fastest share", "fixed"],
-    ["Average speed and segment length bar charts", "19:03–19:12", "Average speed and path length cards", "ok"],
-    ["Path colours by natural breaks (“I will check that”)", "19:52–20:12", "Typhoon's cluster paths now coloured by the four Tempo classes", "fixed"],
+    ["Normalize the total-posture chart", "13:43", "Charts tab now shows shares by default (count on a toggle)", "fixed16"],
+    ["Four natural-break speed classes; fastest days over all days", "16:56–18:55", "Tempo classes, class means, share of fastest days", "fixed16"],
+    ["“Green over everything else”", "16:56", "Fast-or-fastest share added beside the fastest share", "fixed16"],
+    ["Average speed and segment length bar charts", "19:03–19:12", "Average speed and path length cards, from each division's own km/day", "fixed16"],
+    ["Path colours by natural breaks (“I will check that”)", "19:52–20:12", "Typhoon's cluster paths now coloured by the four Tempo classes", "fixed16"],
     ["Phasing: ask Dr. Kirchubel", "21:19", "Provisional candidate phases from every division drawn; the data picks how many", "ok"],
     ["Depth: same bearing, average speed, 4-day lines to 5 Dec", "22:06–24:45", "Projection with net advance as the lower bound", "ok"],
     ["Black on white, greys, topo basemap", "24:55–25:54", "Paper style for the map and the panel", "ok"],
@@ -200,7 +200,7 @@ footer{font-size:14px;color:var(--soft)}
     ["Smolensk: 2-week lines and depth to 5 Dec", "28:15–29:54", "Lines and tempo shown; the rest after this review", "next"],
   ];
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const label = { ok: "Built", fixed: "Fixed 18 Dec", next: "Next" };
+  const label = { ok: "Built", fixed16: "Fixed 16 Dec", fixed: "Fixed 18 Dec", next: "Next" };
   document.getElementById("rows").innerHTML = rows.map(([a, t, b, s]) =>
     `<tr><td>${esc(a)}</td><td>${esc(t)}</td><td>${esc(b)}</td><td class="${s === "ok" ? "ok" : "fix"}">${label[s]}</td></tr>`).join("");
 }
